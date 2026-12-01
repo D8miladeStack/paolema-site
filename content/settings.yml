@@ -1,0 +1,29 @@
+siteName: PAOLEMA
+tagline: Discover. Compare. Choose.
+siteUrl: https://paolema.com
+description: Independent, clinician-reviewed reviews, comparisons and buying guides for medical products in Nigeria and beyond.
+heroEyebrow: Independent · Clinician-reviewed
+heroTitle: Buy medical devices with confidence — not guesswork.
+heroIntro: Honest reviews, side-by-side comparisons and plain-language buying guides for Nigerian homes, clinics and laboratories.
+featuredReview: best-blood-pressure-monitors-nigeria
+trustStrip:
+  - NAFDAC registration checked
+  - Clinician-reviewed content
+  - No sponsored rankings
+  - Every page dated & refreshed
+newsletter:
+  title: One honest buying brief, every fortnight
+  text: New reviews, fake-product alerts and price checks. No spam, unsubscribe anytime.
+  formAction: ""
+  emailField: fields[email]
+affiliateMode: false
+ga4Id: ""
+social:
+  - label: YouTube
+    url: ""
+  - label: Instagram
+    url: ""
+  - label: TikTok
+    url: ""
+  - label: Pinterest
+    url: ""

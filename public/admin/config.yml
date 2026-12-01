@@ -1,0 +1,265 @@
+# PAOLEMA admin dashboard — Decap CMS configuration
+# Docs: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/paolema # ← change to your repo, e.g. ernest/paolema
+  branch: main
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+# Run `npm run cms` alongside `npm run dev` to edit local files without logging in.
+local_backend: true
+
+# Draft → In review → Ready → Publish. Each post is a branch + pull request until published.
+publish_mode: editorial_workflow
+
+site_url: https://paolema.com
+display_url: https://paolema.com
+logo_url: /admin/logo.svg
+locale: en
+
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ------------------------------------------------------------------ Reviews
+  - name: reviews
+    label: Reviews
+    label_singular: Review
+    description: Product reviews with picks, testing method, comparison table, pros and cons, and FAQs.
+    folder: content/reviews
+    create: true
+    slug: "{{slug}}"
+    preview_path: "reviews/{{slug}}"
+    summary: "{{title}} — {{date | date('D MMM YYYY')}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Featured, field: featured, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Lead with the search phrase, e.g. “Best blood pressure monitors for home use in Nigeria”." }
+      - { label: Category, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Summary (dek), name: dek, widget: text, hint: "One or two sentences shown under the title and on cards." }
+      - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
+      - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
+      - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Feature on home page, name: featured, widget: boolean, default: false, required: false }
+      - { label: NAFDAC registration checked for all picks, name: nafdacChecked, widget: boolean, default: false, required: false }
+      - label: Our picks
+        name: picks
+        widget: list
+        summary: "{{fields.badge}} — {{fields.name}}"
+        fields:
+          - { label: Badge, name: badge, widget: string, hint: "e.g. Best overall, Best value, Best for travel" }
+          - { label: Product name, name: name, widget: string }
+          - { label: Why it wins (one line), name: why, widget: string }
+          - { label: Product image, name: image, widget: image, required: false, choose_url: false }
+          - { label: NAFDAC registration number, name: nafdacNumber, widget: string, required: false }
+          - label: Sellers (phase 2 — shown only when affiliate mode is on)
+            name: sellers
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Seller name, name: name, widget: string, hint: "e.g. Jumia, Konga, a verified pharmacy" }
+              - { label: Affiliate link, name: url, widget: string }
+              - { label: Price (₦), name: priceNgn, widget: string, required: false, hint: "Digits and commas only, e.g. 45,000" }
+              - { label: Price (US$), name: priceUsd, widget: string, required: false }
+              - { label: Date seller was checked, name: verified, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: How we tested, name: howWeTested, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list] }
+      - label: Testing criteria
+        name: criteria
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: Criterion, name: title, widget: string }
+          - { label: What we checked, name: text, widget: string }
+      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents." }
+      - label: Comparison table
+        name: comparison
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Column headings, name: columns, widget: list, field: { label: Heading, name: heading, widget: string } }
+          - label: Rows
+            name: rows
+            widget: list
+            summary: "{{fields.cells}}"
+            fields:
+              - { label: Cells (one per column, first is the product), name: cells, widget: list, field: { label: Cell, name: cell, widget: string } }
+      - { label: What we liked, name: pros, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: Watch out for, name: cons, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - label: FAQs
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.q}}"
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - { label: SEO title (optional), name: seoTitle, widget: string, required: false, hint: "Under 60 characters. Leave blank to use the title." }
+      - { label: SEO description (optional), name: seoDescription, widget: text, required: false, hint: "Under 155 characters. Leave blank to use the summary." }
+
+  # ------------------------------------------------------------------ Buying guides
+  - name: guides
+    label: Buying guides
+    label_singular: Buying guide
+    folder: content/guides
+    create: true
+    slug: "{{slug}}"
+    preview_path: "guides/{{slug}}"
+    summary: "{{title}} — {{date | date('D MMM YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Category, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Summary (dek), name: dek, widget: text }
+      - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
+      - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
+      - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Key points, name: keyPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: Body, name: body, widget: markdown }
+      - label: FAQs
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.q}}"
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - { label: SEO title (optional), name: seoTitle, widget: string, required: false }
+      - { label: SEO description (optional), name: seoDescription, widget: text, required: false }
+
+  # ------------------------------------------------------------------ Health updates
+  - name: updates
+    label: Health updates
+    label_singular: Health update
+    folder: content/updates
+    create: true
+    slug: "{{slug}}"
+    preview_path: "updates/{{slug}}"
+    summary: "{{topic}}: {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Topic, name: topic, widget: select, options: [Regulation, Home care, Labs, Safety notice, Industry, Events] }
+      - { label: Summary (dek), name: dek, widget: text }
+      - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: Body, name: body, widget: markdown }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Source name, name: label, widget: string }
+          - { label: Link, name: url, widget: string }
+
+  # ------------------------------------------------------------------ Categories
+  - name: categories
+    label: Categories
+    label_singular: Category
+    folder: content/categories
+    create: true
+    slug: "{{fields.name}}"
+    identifier_field: name
+    sortable_fields: [order, name]
+    summary: "{{order}}. {{name}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Icon, name: icon, widget: select, options: [diagnostic, hospital, laboratory, consumables, clinical, personal] }
+      - { label: Short line (on home tiles), name: short, widget: string, hint: "e.g. BP monitors, oximeters" }
+      - { label: Description, name: description, widget: text }
+      - { label: Who it serves, name: audience, widget: string, required: false }
+      - { label: Device types, name: devices, widget: list, field: { label: Device, name: device, widget: string } }
+      - { label: Featured “Start here” guide, name: featuredGuide, widget: relation, collection: guides, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+      - { label: Order, name: order, widget: number, value_type: int, min: 1 }
+
+  # ------------------------------------------------------------------ Authors
+  - name: authors
+    label: Authors & reviewers
+    label_singular: Author
+    folder: content/authors
+    create: true
+    slug: "{{fields.name}}"
+    identifier_field: name
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, hint: "e.g. Senior product writer, Medical reviewer" }
+      - { label: Photo, name: photo, widget: image, required: false, choose_url: false }
+      - { label: Credentials, name: credentials, widget: string, required: false, hint: "e.g. RN, MBBS, BMLS" }
+      - { label: Clinician reviewer, name: clinician, widget: boolean, default: false }
+      - { label: Bio, name: bio, widget: text }
+
+  # ------------------------------------------------------------------ Trust & legal pages
+  - name: pages
+    label: Trust & legal pages
+    label_singular: Page
+    folder: content/pages
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    preview_path: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Last updated, name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Body, name: body, widget: markdown }
+
+  # ------------------------------------------------------------------ Site settings
+  - name: settings
+    label: Site settings
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Site settings
+        file: content/settings.yml
+        fields:
+          - { label: Site name, name: siteName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Site URL, name: siteUrl, widget: string, hint: "e.g. https://paolema.com — used for canonical links and the sitemap." }
+          - { label: Site description (SEO), name: description, widget: text }
+          - { label: Home hero — eyebrow, name: heroEyebrow, widget: string }
+          - { label: Home hero — headline, name: heroTitle, widget: string }
+          - { label: Home hero — intro, name: heroIntro, widget: text }
+          - { label: Featured review, name: featuredReview, widget: relation, collection: reviews, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+          - { label: Trust strip (4 items), name: trustStrip, widget: list, max: 4, field: { label: Item, name: item, widget: string } }
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Form URL from MailerLite or Brevo, name: formAction, widget: string, required: false, hint: "Paste the form's action URL. Leave blank until the newsletter is set up." }
+              - { label: Email field name, name: emailField, widget: string, default: "fields[email]", hint: "MailerLite: fields[email] · Brevo: EMAIL" }
+          - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: reviews show “Where to buy — coming soon” with Notify me. On: sellers added to picks are shown with the disclosure label." }
+          - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX" }
+          - label: Social links
+            name: social
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Network, name: label, widget: string }
+              - { label: Profile URL, name: url, widget: string, required: false }

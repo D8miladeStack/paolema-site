@@ -1,0 +1,79 @@
+/* PAOLEMA design tokens — taken from the approved UI canvas and the business plan palette. */
+:root {
+  /* Brand */
+  --navy: #09213d;
+  --navy-deep: #071a31;
+  --navy-glow: #12355f;
+  --blue: #2258f2;
+  --blue-dark: #1740b8;
+  --cyan: #2fc6ea;
+
+  /* Text */
+  --ink: #0b1b33;
+  --ink-soft: #24365a;
+  --muted: #4a5d80;
+  --muted-2: #5a6e91;
+  --on-navy: #b9c8e6;
+  --on-navy-muted: #8fa6cf;
+  --on-navy-link: #c9d6f2;
+  --on-blue: #dce6ff;
+
+  /* Surfaces */
+  --bg: #f5f7fc;
+  --surface: #ffffff;
+  --tint: #eef3ff;
+  --tint-strong: #dce6ff;
+  --chip: #e4ecff;
+  --line: #e3e9f5;
+  --line-soft: #eef2f9;
+  --line-strong: #d5def0;
+  --line-on-navy: rgba(255, 255, 255, 0.12);
+
+  /* Status */
+  --good: #1c8a5a;
+  --good-ink: #145c3d;
+  --good-bg: #eaf7f0;
+  --bad-ink: #8a2323;
+  --bad-bg: #fdeeee;
+  --note-ink: #6b5320;
+  --note-bg: #fff8ea;
+  --note-line: #f3dfb4;
+
+  /* Type */
+  --font: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: clamp(2rem, 1.4rem + 2.4vw, 2.875rem);
+  --fs-hero: clamp(2rem, 1.2rem + 3.2vw, 3.375rem);
+
+  /* Space, radius, depth */
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 24px;
+  --gap-6: 32px;
+  --gap-7: 48px;
+  --gap-8: 72px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --shadow-hover: 0 12px 32px rgba(9, 33, 61, 0.12);
+  --container: 1240px;
+  --gutter: 32px;
+  --header-h: 80px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+    --gap-8: 48px;
+  }
+}

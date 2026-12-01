@@ -1,0 +1,18 @@
+body { margin: 0; background: #f5f7fc; color: #0b1b33; font-family: "Lato", system-ui, sans-serif; }
+.pv { max-width: 760px; margin: 0 auto; padding: 40px 28px 64px; }
+.pv-chip { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e4ecff; color: #1740b8; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pv h1 { margin: 18px 0 14px; font-size: 40px; line-height: 1.12; font-weight: 900; letter-spacing: -.01em; }
+.pv-dek { margin: 0 0 28px; font-size: 19px; line-height: 1.6; color: #4a5d80; }
+.pv-panel { margin-bottom: 32px; padding: 24px 26px; background: #fff; border: 1px solid #e3e9f5; border-radius: 20px; }
+.pv-panel h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.pv-pick { display: flex; flex-direction: column; gap: 3px; padding: 14px 0; border-top: 1px solid #eef2f9; color: #4a5d80; font-size: 14px; }
+.pv-pick strong { color: #0b1b33; font-size: 18px; font-weight: 900; }
+.pv-badge { color: #2258f2; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pv-body { font-size: 18px; line-height: 1.75; color: #24365a; }
+.pv-body h2 { margin: 1.8em 0 .5em; font-size: 30px; font-weight: 900; color: #0b1b33; }
+.pv-body h3 { margin: 1.5em 0 .5em; font-size: 22px; font-weight: 900; color: #0b1b33; }
+.pv-body a { color: #2258f2; }
+.pv-body table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+.pv-body th { background: #09213d; color: #fff; text-align: left; padding: 12px 16px; }
+.pv-body td { padding: 12px 16px; border-top: 1px solid #eef2f9; }
+.pv-body img { max-width: 100%; border-radius: 14px; }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>PAOLEMA · Admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" />
+  </head>
+  <body>
+    <!-- Decap CMS: the admin dashboard. It reads config.yml from this folder. -->
+    <script src="https://unpkg.com/decap-cms@^3.18.0/dist/decap-cms.js"></script>
+    <script>
+      // Show entries in the editor preview with PAOLEMA's own type and colours.
+      CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap");
+      CMS.registerPreviewStyle("/admin/preview.css");
+
+      // A preview that mirrors the article header, picks and body.
+      var h = window.h;
+      var ArticlePreview = createClass({
+        render: function () {
+          var e = this.props.entry;
+          var get = function (k) { return e.getIn(["data", k]); };
+          var picks = get("picks");
+          return h("article", { className: "pv" },
+            h("span", { className: "pv-chip" }, this.props.collection.get("label_singular") || "Article"),
+            h("h1", {}, get("title") || "Untitled"),
+            get("dek") ? h("p", { className: "pv-dek" }, get("dek")) : null,
+            picks && picks.size ? h("section", { className: "pv-panel" },
+              h("h2", {}, "Our picks at a glance"),
+              picks.map(function (p, i) {
+                return h("div", { className: "pv-pick", key: i },
+                  h("span", { className: "pv-badge" }, p.get("badge")),
+                  h("strong", {}, p.get("name")),
+                  h("span", {}, p.get("why")));
+              })) : null,
+            h("div", { className: "pv-body" }, this.props.widgetFor("body"))
+          );
+        }
+      });
+      ["reviews", "guides", "updates", "pages"].forEach(function (c) {
+        CMS.registerPreviewTemplate(c, ArticlePreview);
+      });
+    </script>
+  </body>
+</html>
