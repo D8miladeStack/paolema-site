@@ -18,7 +18,7 @@ local_backend: true
 # Draft → In review → Ready → Publish. Each post is a branch + pull request until published.
 publish_mode: editorial_workflow
 
-site_url: https://paolema.com
+site_url: https://paolema.netlify.app
 display_url: https://paolema.com
 logo_url: /admin/logo.svg
 locale: en
