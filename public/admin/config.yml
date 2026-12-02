@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/paolema # ← change to your repo, e.g. ernest/paolema
+  repo: D8miladeStack/paolema-site # ← change to your repo, e.g. ernest/paolema
   branch: main
   commit_messages:
     create: "Create {{collection}} “{{slug}}”"
