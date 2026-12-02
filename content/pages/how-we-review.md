@@ -1,7 +1,7 @@
 ---
 title: How we review
 description: The method behind every PAOLEMA review, comparison and buying guide.
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 Every review follows the same process, so you can judge our recommendations for yourself.
@@ -14,13 +14,13 @@ We pick products Nigerian buyers are actually searching for and can actually buy
 
 Before we recommend a device to Nigerian buyers, we check its NAFDAC registration. Reviews show a "NAFDAC registration checked" mark only when that check was done.
 
-## 3. Research and test
+## 3. Research and compare
 
-[Describe your testing method: hands-on testing, reference devices, how long, and who carries it out.]
+We compare products on the specifications that matter for each device, such as accuracy standards, build quality, running costs and after-sales support, using manufacturer data, published studies and buyer reports. Each review's “How we chose” section explains exactly what we checked. We only say a product was tested when we have used it ourselves.
 
-## 4. Clinician review
+## 4. Check the facts
 
-A qualified clinician reviews medical content before it is published. Their name appears on the article.
+We base our reviews on manufacturer specifications, regulator records such as NAFDAC's, and published studies, and we link to our sources. We do not yet have a medical professional reviewing articles; when we do, their name and credentials will appear on each article they have checked.
 
 ## 5. Date and refresh
 

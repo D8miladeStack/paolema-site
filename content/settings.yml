@@ -1,14 +1,14 @@
 siteName: PAOLEMA
 tagline: Discover. Compare. Choose.
 siteUrl: https://paolema.netlify.app
-description: Independent, clinician-reviewed reviews, comparisons and buying guides for medical products in Nigeria and beyond.
-heroEyebrow: Independent · Clinician-reviewed
+description: Independent, research-based reviews, comparisons and buying guides for medical products in Nigeria and beyond.
+heroEyebrow: Independent · Research-based
 heroTitle: Buy medical devices with confidence — not guesswork.
 heroIntro: Honest reviews, side-by-side comparisons and plain-language buying guides for Nigerian homes, clinics and laboratories.
-featuredReview: best-blood-pressure-monitors-nigeria
+featuredReview: fingertip-pulse-oximeters
 trustStrip:
   - NAFDAC registration checked
-  - Clinician-reviewed content
+  - Sources cited, claims checked
   - No sponsored rankings
   - Every page dated & refreshed
 newsletter:
@@ -18,6 +18,7 @@ newsletter:
   emailField: fields[email]
 affiliateMode: false
 ga4Id: ""
+cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
 social:
   - label: YouTube
     url: ""
@@ -27,3 +28,8 @@ social:
     url: ""
   - label: Pinterest
     url: ""
+contact:
+  email: "paolemahq@gmail.com"
+  whatsapp: "+234 802 383 5697"
+  whatsappMessage: "Hello PAOLEMA, I have a question."
+  whatsappChannel: ""

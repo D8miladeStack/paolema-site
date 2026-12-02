@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { formatDate, initials } from "~/lib/format";
+import { formatDate, initials, img } from "~/lib/format";
 import type { Article, Author, Comparison, Faq, Heading, Pick, Settings } from "~/lib/types";
 import { Icon } from "./Icon";
-import { NewsletterForm } from "./NewsletterForm";
 import s from "./article.module.css";
 
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
@@ -22,7 +21,7 @@ export function Breadcrumbs({ items }: { items: { label: string; to?: string }[]
 
 function Avatar({ person, size = 44 }: { person: Author; size?: number }) {
   return person.photo ? (
-    <img src={person.photo} alt="" width={size} height={size} className={s.avatar} />
+    <img src={img(person.photo, size * 2)} alt="" width={size} height={size} className={s.avatar} />
   ) : (
     <span className={s.avatar} style={{ width: size, height: size }} aria-hidden="true">
       {initials(person.name)}
@@ -70,14 +69,17 @@ export function Byline({ a }: { a: Article }) {
   );
 }
 
-export function DisclosureNote({ affiliateMode }: { affiliateMode: boolean }) {
+/** True only when this page actually shows seller links (affiliate mode on and at least one pick has sellers). */
+export function hasLiveSellers(a: Article, settings: Settings): boolean {
+  return settings.affiliateMode && a.picks.some((p) => p.sellers?.length);
+}
+
+/** Shown only on pages that contain affiliate links. Until then the footer's Affiliate disclosure page covers the site. */
+export function DisclosureNote() {
   return (
     <aside className={s.disclosure}>
-      <strong>How we make money:</strong>{" "}
-      {affiliateMode
-        ? "Some links on this page are affiliate links. If you buy through them we may earn a commission, at no cost to you. It never affects our rankings."
-        : "PAOLEMA is reader-supported. In future, some links may earn us a commission at no cost to you. It never affects our rankings."}{" "}
-      <Link to="/disclosure">Read our disclosure</Link>.
+      <strong>How we make money:</strong> Some links on this page are affiliate links. If you buy through them we may earn a
+      commission, at no cost to you. It never affects our rankings. <Link to="/disclosure">Read our disclosure</Link>.
     </aside>
   );
 }
@@ -108,20 +110,14 @@ export function PicksBox({ picks, affiliateMode }: { picks: Pick[]; affiliateMod
       </h2>
       {picks.map((p, i) => (
         <div key={i} className={s.pick}>
-          <span className={s.pickThumb}>{p.image ? <img src={p.image} alt="" loading="lazy" /> : <Icon name="diagnostic" size={30} strokeWidth={1.4} />}</span>
+          <span className={s.pickThumb}>{p.image ? <img src={img(p.image, 240)} alt="" loading="lazy" /> : <Icon name="diagnostic" size={30} strokeWidth={1.4} />}</span>
           <span className={s.pickText}>
             <span className={s.pickBadge}>{p.badge}</span>
             <span className={s.pickName}>{p.name}</span>
             <span className={s.pickWhy}>{p.why}</span>
             {p.nafdacNumber && <span className={s.pickNafdac}>NAFDAC reg. no. {p.nafdacNumber}</span>}
           </span>
-          {affiliateMode && p.sellers?.length ? (
-            <SellerLinks pick={p} />
-          ) : (
-            <a href="#where-to-buy" className="btn btn--outline">
-              Where to buy
-            </a>
-          )}
+          {affiliateMode && p.sellers?.length ? <SellerLinks pick={p} /> : null}
         </div>
       ))}
     </section>
@@ -131,7 +127,7 @@ export function PicksBox({ picks, affiliateMode }: { picks: Pick[]; affiliateMod
 export function HowWeTested({ html, criteria }: { html?: string; criteria: { title: string; text: string }[] }) {
   return (
     <section id="how-we-tested" className={s.block} aria-labelledby="how-title">
-      <h2 id="how-title">How we tested</h2>
+      <h2 id="how-title">How we chose</h2>
       {html && <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />}
       {criteria.length > 0 && (
         <ul className={s.criteria}>
@@ -210,30 +206,20 @@ export function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   );
 }
 
+/** Seller list, rendered only when the page has live seller links. Nothing is shown before then. */
 export function WhereToBuy({ a, settings }: { a: Article; settings: Settings }) {
+  if (!hasLiveSellers(a, settings)) return null;
   const withSellers = a.picks.filter((p) => p.sellers?.length);
-  if (settings.affiliateMode && withSellers.length) {
-    return (
-      <section id="where-to-buy" className={s.block} aria-labelledby="wtb-title">
-        <h2 id="wtb-title">Where to buy</h2>
-        <p className={s.wtbIntro}>Sellers we have checked for genuine, registered stock. Prices change; confirm on the seller's page.</p>
-        {withSellers.map((p) => (
-          <div key={p.name} className={s.wtbRow}>
-            <strong>{p.name}</strong>
-            <SellerLinks pick={p} />
-          </div>
-        ))}
-      </section>
-    );
-  }
   return (
-    <section id="where-to-buy" className={s.wtbSoon} aria-labelledby="wtb-title">
-      <div className={s.wtbCopy}>
-        <span className="eyebrow eyebrow--cyan">Where to buy · coming soon</span>
-        <h2 id="wtb-title">We're vetting sellers before we recommend any</h2>
-        <p>Get notified when our verified-seller list for these products is live.</p>
-      </div>
-      <NewsletterForm newsletter={settings.newsletter} variant="dark" buttonLabel="Notify me" source={`notify:${a.slug}`} />
+    <section id="where-to-buy" className={s.block} aria-labelledby="wtb-title">
+      <h2 id="wtb-title">Where to buy</h2>
+      <p className={s.wtbIntro}>Sellers we have checked for genuine, registered stock. Prices change; confirm on the seller's page.</p>
+      {withSellers.map((p) => (
+        <div key={p.name} className={s.wtbRow}>
+          <strong>{p.name}</strong>
+          <SellerLinks pick={p} />
+        </div>
+      ))}
     </section>
   );
 }
@@ -282,11 +268,15 @@ export function Sources({ sources }: { sources: { label: string; url: string }[]
         Sources
       </h2>
       <ul className={s.sources}>
-        {sources.map((x) => (
-          <li key={x.url}>
-            <a href={x.url} rel="noopener" target="_blank">
-              {x.label}
-            </a>
+        {sources.map((x, i) => (
+          <li key={x.url || i}>
+            {x.url ? (
+              <a href={x.url} rel="noopener" target="_blank">
+                {x.label}
+              </a>
+            ) : (
+              x.label
+            )}
           </li>
         ))}
       </ul>
@@ -355,5 +345,24 @@ export function AuthorBox({ person, label }: { person: Author; label: string }) 
         <span className={s.authorBio}>{person.bio}</span>
       </span>
     </Link>
+  );
+}
+
+/** Visible corrections log, as promised in the Editorial policy. */
+export function Corrections({ items }: { items: { date: string; note: string }[] }) {
+  return (
+    <section className={s.block} aria-labelledby="corrections-title">
+      <h2 id="corrections-title" className={s.smallH}>
+        Updates to this article
+      </h2>
+      <ul className={s.sources}>
+        {items.map((c, i) => (
+          <li key={i}>
+            {c.date && <strong>{formatDate(c.date)}: </strong>}
+            {c.note}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,14 +1,20 @@
 import { Link } from "react-router";
 import type { Category, Settings } from "~/lib/types";
+import { whatsappChatUrl } from "./Contact";
+import { LogoMark } from "./LogoMark";
 import s from "./layout.module.css";
 
 export function SiteFooter({ settings, categories }: { settings: Settings; categories: Category[] }) {
   const social = settings.social.filter((x) => x.url);
+  const chat = whatsappChatUrl(settings.contact);
   return (
     <footer className={s.footer}>
       <div className={`container ${s.footerGrid}`}>
         <div className={s.footerBrand}>
-          <span className={s.footerWord}>{settings.siteName}</span>
+          <span className={s.footerWordRow}>
+            <LogoMark className={s.footerMark} height={36} />
+            <span className={s.footerWord}>{settings.siteName}</span>
+          </span>
           <p>Independent research for buyers of medical products in Nigeria and beyond.</p>
           <p className={s.footerTagline}>{settings.tagline}</p>
           {social.length > 0 && (
@@ -37,6 +43,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <Link to="/guides">Buying guides</Link>
           <Link to="/updates">Health updates</Link>
           <Link to="/search">Search</Link>
+          <a href="/feed.xml">RSS feed</a>
         </nav>
         <nav aria-label="Trust" className={s.footerCol}>
           <span className={s.footerHead}>Trust</span>
@@ -49,7 +56,14 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <span className={s.footerHead}>Company</span>
           <Link to="/about">About us</Link>
           <Link to="/contact">Contact</Link>
+          {chat && (
+            <a href={chat} target="_blank" rel="noopener">
+              WhatsApp us
+            </a>
+          )}
+          {settings.contact.email && <a href={`mailto:${settings.contact.email}`}>{settings.contact.email}</a>}
           <Link to="/privacy">Privacy policy</Link>
+          <Link to="/terms">Terms of use</Link>
         </nav>
       </div>
       <div className={`container ${s.footerLegal}`}>
@@ -57,7 +71,9 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <strong>Medical disclaimer:</strong> {settings.siteName} content is for information only and is not medical
           advice. Always consult a qualified health professional.
         </p>
-        <p>© {new Date().getFullYear()} {settings.siteName} · Lagos, Nigeria</p>
+        <p>
+          © {new Date().getFullYear()} {settings.siteName}. All rights reserved. · <Link to="/terms">Terms of use</Link> · Lagos, Nigeria
+        </p>
       </div>
     </footer>
   );

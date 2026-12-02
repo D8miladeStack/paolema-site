@@ -5,7 +5,6 @@ dek: "Noise, portability and running costs, explained without the jargon."
 hero: ""
 heroAlt: ""
 author: paolema-editorial
-reviewer: clinical-reviewer
 date: 2026-11-16
 lastReviewed: 2026-11-16
 featured: false
@@ -24,7 +23,7 @@ picks:
     nafdacNumber: ""
     sellers: []
 howWeTested: |
-  [Method: how many products, how long, against which reference device and who took the readings. Keep this honest and specific — it is the strongest trust signal on the page.]
+  [How you chose: which products you considered, the specifications, NAFDAC records and published sources you checked, and any hands-on use. Say only what you actually did.]
 criteria:
   - title: Accuracy
     text: Clinically validated protocol listed?
@@ -46,7 +45,7 @@ cons:
   - "[Weakness two]"
 faqs:
   - q: "[Question readers ask]"
-    a: "[Answer, reviewed by the clinician.]"
+    a: "[Answer.]"
   - q: "How do I check a device is NAFDAC-registered?"
     a: "[Step-by-step answer.]"
 seoTitle: ""

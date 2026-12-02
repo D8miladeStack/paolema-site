@@ -1,0 +1,25 @@
+# Runs on every push and pull request: type-checks and builds the site, so a broken change shows a red X on
+# GitHub before anyone relies on it. It does not deploy anything; Netlify still does that.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

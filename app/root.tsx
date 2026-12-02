@@ -23,15 +23,46 @@ export const links: Route.LinksFunction = () => [
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap",
   },
+  { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "manifest", href: "/site.webmanifest" },
+  { rel: "alternate", type: "application/rss+xml", title: "PAOLEMA", href: "/feed.xml" },
 ];
 
 export async function loader() {
   return { settings: getSettings(), categories: getCategories() };
 }
 
+/**
+ * Content Security Policy for the public site. Scripts may only come from this site, Google Analytics and
+ * Cloudflare's analytics beacon; forms may only post here, to MailerLite or to Brevo. Inline scripts stay allowed
+ * because React Router's pre-rendered pages use them; article HTML is escaped at build time (content.server.ts).
+ * The admin at /admin has its own page and is not covered by this tag.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https:",
+  "form-action 'self' https://*.mailerlite.com https://*.sibforms.com https://*.brevo.com",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 export function useRootData() {
   return useRouteLoaderData<typeof loader>("root")!;
+}
+
+function CloudflareAnalytics({ token }: { token?: string }) {
+  if (!token) return null;
+  return (
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })} />
+  );
 }
 
 function Analytics({ id }: { id?: string }) {
@@ -56,9 +87,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#09213D" />
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <Meta />
         <Links />
         <Analytics id={data?.settings.ga4Id} />
+        <CloudflareAnalytics token={data?.settings.cfAnalyticsToken} />
       </head>
       <body>
         <a href="#main" className="skip-link">

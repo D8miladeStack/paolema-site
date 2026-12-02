@@ -130,7 +130,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
           <div className={s.sideNavy}>
             <Icon name="shield" size={28} />
             <strong>How we review</strong>
-            <span>Every review is fact-checked, clinician-reviewed and re-dated when refreshed. We never accept payment for rankings.</span>
+            <span>Every review is researched, sourced and re-dated when refreshed. We never accept payment for rankings.</span>
             <Link to="/editorial-policy">Our editorial policy →</Link>
           </div>
           <div className={s.sideCard}>

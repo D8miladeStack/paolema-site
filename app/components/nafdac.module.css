@@ -1,0 +1,73 @@
+.panel {
+  margin: var(--gap-6) 0;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 14px 14px 0;
+  background: var(--tint);
+}
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--blue);
+}
+.title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--ink);
+}
+.lead {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.numbers {
+  margin: var(--gap-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.numbers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+.numbers code,
+.steps code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--navy);
+}
+.steps {
+  margin: var(--gap-4) 0 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.steps a {
+  color: var(--blue);
+  font-weight: 700;
+}

@@ -508,6 +508,16 @@
 .medicalNote strong {
   color: var(--ink);
 }
+.copyrightNote {
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+.copyrightNote a {
+  color: inherit;
+  text-decoration: underline;
+}
 .authorRow {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

@@ -5,7 +5,6 @@ dek: "Packaging, NAFDAC numbers and seller red flags."
 hero: ""
 heroAlt: ""
 author: paolema-editorial
-reviewer: clinical-reviewer
 date: 2026-11-26
 lastReviewed: 2026-11-26
 keyPoints:

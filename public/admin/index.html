@@ -10,7 +10,13 @@
   </head>
   <body>
     <!-- Decap CMS: the admin dashboard. It reads config.yml from this folder. -->
-    <script src="https://unpkg.com/decap-cms@^3.18.0/dist/decap-cms.js"></script>
+    <!-- Pinned to an exact version with an integrity hash: the browser refuses the file if it was ever changed.
+         To upgrade: change the version and replace the hash (sha384 of dist/decap-cms.js from the npm package). -->
+    <script
+      src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
+      integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
+      crossorigin="anonymous"
+    ></script>
     <script>
       // Show entries in the editor preview with PAOLEMA's own type and colours.
       CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap");

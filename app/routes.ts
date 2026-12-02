@@ -22,6 +22,7 @@ export default [
   route("privacy", "routes/page.tsx", { id: "page-privacy" }),
   route("medical-disclaimer", "routes/page.tsx", { id: "page-medical-disclaimer" }),
   route("contact", "routes/page.tsx", { id: "page-contact" }),
+  route("terms", "routes/page.tsx", { id: "page-terms" }),
 
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

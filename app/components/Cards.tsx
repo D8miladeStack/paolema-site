@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { formatDate } from "~/lib/format";
+import { formatDate, img } from "~/lib/format";
 import type { ArticleSummary, Category, CategoryIcon } from "~/lib/types";
 import { KIND_LABEL } from "~/lib/types";
 import { Icon } from "./Icon";
@@ -24,7 +24,7 @@ export function Media({
   return (
     <div className={`${s.media} ${className ?? ""}`}>
       {src ? (
-        <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
+        <img src={img(src, 1200)} alt={alt ?? ""} loading="lazy" decoding="async" />
       ) : (
         <span className={s.mediaIcon}>
           <Icon name={icon ?? "diagnostic"} size={iconSize} strokeWidth={1.2} />

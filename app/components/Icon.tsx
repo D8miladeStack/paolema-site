@@ -2,7 +2,6 @@ import type { CategoryIcon } from "~/lib/types";
 
 type Name =
   | CategoryIcon
-  | "logo"
   | "search"
   | "arrow"
   | "shield"
@@ -12,10 +11,12 @@ type Name =
   | "menu"
   | "close"
   | "check"
-  | "external";
+  | "external"
+  | "mail"
+  | "whatsapp"
+  | "link";
 
 const PATHS: Record<Name, React.ReactNode> = {
-  logo: <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />,
   diagnostic: (
     <>
       <rect x="3" y="4" width="18" height="13" rx="2" />
@@ -81,6 +82,19 @@ const PATHS: Record<Name, React.ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h10" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12 5 5 9-10" />,
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  whatsapp: (
+    <>
+      <path d="M3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 8 19.3z" />
+      <path d="M9.2 8.3c-.4.9-.1 2.4 1 3.7s2.6 2 3.6 1.7l.7-1.2-1.6-.9-.7.6c-.7-.3-1.4-1-1.7-1.7l.6-.7-.8-1.6z" />
+    </>
+  ),
+  link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
 };
 

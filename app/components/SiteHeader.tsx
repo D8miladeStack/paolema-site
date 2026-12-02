@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Form, Link, NavLink, useLocation } from "react-router";
 import { Icon } from "./Icon";
+import { LogoMark } from "./LogoMark";
 import s from "./layout.module.css";
 
 const NAV = [
@@ -14,9 +15,7 @@ const NAV = [
 export function Logo({ siteName }: { siteName: string }) {
   return (
     <Link to="/" className={s.logo} aria-label={`${siteName} home`}>
-      <span className={s.logoMark}>
-        <Icon name="logo" size={22} />
-      </span>
+      <LogoMark className={s.logoMark} />
       <span className={s.logoWord}>{siteName}</span>
     </Link>
   );

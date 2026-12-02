@@ -5,7 +5,6 @@ dek: "Flow rate, power backup and service support."
 hero: ""
 heroAlt: ""
 author: paolema-editorial
-reviewer: clinical-reviewer
 date: 2026-11-22
 lastReviewed: 2026-11-22
 keyPoints:

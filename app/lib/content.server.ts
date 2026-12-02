@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { img } from "./format";
 import { Marked, type Tokens } from "marked";
 import type {
   Article,
@@ -32,6 +33,32 @@ export function slugify(text: string): string {
     .replace(/-+/g, "-");
 }
 
+/* ---------- safety ---------- */
+
+const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export function escapeHtml(s: string): string {
+  return String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+}
+
+/** Links in content may only be https/http, mailto, tel, site-relative or in-page. Anything else (javascript:, data:) is dropped. */
+export function safeHref(href: unknown): string | undefined {
+  const h = String(href ?? "").trim();
+  if (!h) return undefined;
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(h)) return h;
+  if (/^(\/(?!\/)|#|\.{0,2}\/?[\w-])/.test(h) && !/^[a-z][a-z0-9+.-]*:/i.test(h)) return h;
+  return undefined;
+}
+
+/** Outbound links that must be web pages (sellers, sources, social profiles). */
+export function safeWebUrl(url: unknown): string {
+  const u = String(url ?? "").trim();
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+
+/**
+ * Markdown to HTML for content written in the admin. Raw HTML in the Markdown is shown as text, never run,
+ * and links/images are limited to safe URLs, so a compromised or careless editor account cannot inject scripts.
+ */
 function markdown(src: string): { html: string; headings: Heading[] } {
   const headings: Heading[] = [];
   const md = new Marked({
@@ -44,17 +71,28 @@ function markdown(src: string): { html: string; headings: Heading[] } {
         return `<h${token.depth} id="${id}">${inner}</h${token.depth}>\n`;
       },
       table(this: unknown, token: Tokens.Table) {
-        const head = token.header.map((c) => `<th>${c.text}</th>`).join("");
+        const p = (this as { parser: { parseInline(t: Tokens.Generic[]): string } }).parser;
+        const head = token.header.map((c) => `<th>${p.parseInline(c.tokens)}</th>`).join("");
         const body = token.rows
-          .map((r) => `<tr>${r.map((c) => `<td>${c.text}</td>`).join("")}</tr>`)
+          .map((r) => `<tr>${r.map((c) => `<td>${p.parseInline(c.tokens)}</td>`).join("")}</tr>`)
           .join("");
         return `<div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
       },
       link(this: { parser: { parseInline(t: Tokens.Generic[]): string } }, token: Tokens.Link) {
         const text = this.parser.parseInline(token.tokens);
-        const external = /^https?:\/\//.test(token.href);
+        const href = safeHref(token.href);
+        if (!href) return text;
+        const external = /^https?:\/\//.test(href);
         const rel = external ? ' rel="noopener" target="_blank"' : "";
-        return `<a href="${token.href}"${rel}>${text}</a>`;
+        return `<a href="${escapeHtml(href)}"${rel}>${text}</a>`;
+      },
+      image(token: Tokens.Image) {
+        const src = safeHref(token.href);
+        if (!src) return escapeHtml(token.text);
+        return `<img src="${escapeHtml(img(src, 1200) ?? src)}" alt="${escapeHtml(token.text)}" loading="lazy" decoding="async" />`;
+      },
+      html(token: Tokens.HTML | Tokens.Tag) {
+        return escapeHtml(token.text);
       },
     },
   });
@@ -91,6 +129,13 @@ function readDir(folder: string) {
 /* ---------- settings, categories, authors ---------- */
 
 let settingsCache: Settings | undefined;
+/** Accepts "+234 801 234 5678", "0801 234 5678" or "2348012345678" and returns digits for wa.me links. */
+function normaliseWhatsApp(v: unknown): string | undefined {
+  let n = String(v ?? "").replace(/\D/g, "");
+  if (/^0\d{10}$/.test(n)) n = "234" + n.slice(1); // Nigerian local format
+  return /^\d{8,15}$/.test(n) ? n : undefined;
+}
+
 export function getSettings(): Settings {
   if (settingsCache && !import.meta.env.DEV) return settingsCache;
   const raw = fs.readFileSync(path.join(ROOT, "settings.yml"), "utf8");
@@ -112,8 +157,17 @@ export function getSettings(): Settings {
       emailField: d.newsletter?.emailField || "email",
     },
     affiliateMode: Boolean(d.affiliateMode),
-    ga4Id: d.ga4Id || undefined,
-    social: arr(d.social),
+    cfAnalyticsToken: /^[a-f0-9]{32}$/i.test(String(d.cfAnalyticsToken ?? "").trim()) ? String(d.cfAnalyticsToken).trim() : undefined,
+    ga4Id: /^G-[A-Z0-9]{4,20}$/.test(String(d.ga4Id ?? "").trim()) ? String(d.ga4Id).trim() : undefined,
+    social: arr<any>(d.social).map((x) => ({ label: String(x?.label ?? ""), url: safeWebUrl(x?.url) })),
+    contact: {
+      email: String(d.contact?.email ?? "").trim() || undefined,
+      whatsapp: normaliseWhatsApp(d.contact?.whatsapp),
+      whatsappMessage: String(d.contact?.whatsappMessage ?? "").trim() || "Hello PAOLEMA, I have a question.",
+      whatsappChannel: /^https:\/\/(www\.)?whatsapp\.com\/channel\//.test(String(d.contact?.whatsappChannel ?? ""))
+        ? String(d.contact.whatsappChannel).trim()
+        : undefined,
+    },
   };
   return settingsCache;
 }
@@ -172,11 +226,11 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
     nafdacNumber: p.nafdacNumber || undefined,
     sellers: arr<any>(p.sellers).map((s) => ({
       name: s.name ?? "",
-      url: s.url ?? "",
+      url: safeWebUrl(s.url),
       priceNgn: s.priceNgn ? String(s.priceNgn) : undefined,
       priceUsd: s.priceUsd ? String(s.priceUsd) : undefined,
       verified: iso(s.verified) || undefined,
-    })),
+    })).filter((s) => s.url),
   }));
   const comparison =
     d.comparison && arr(d.comparison.columns).length
@@ -186,7 +240,7 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
   // Section headings the page renders itself, added to the table of contents.
   const toc: Heading[] = [];
   if (picks.length) toc.push({ id: "our-picks", text: "Our picks at a glance" });
-  if (tested || arr(d.criteria).length) toc.push({ id: "how-we-tested", text: "How we tested" });
+  if (tested || arr(d.criteria).length) toc.push({ id: "how-we-tested", text: "How we chose" });
   toc.push(...headings);
   if (comparison) toc.push({ id: "comparison", text: "Side-by-side comparison" });
   if (arr(d.pros).length || arr(d.cons).length) toc.push({ id: "pros-and-cons", text: "Pros and cons" });
@@ -224,7 +278,11 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
     cons: arr(d.cons),
     faqs: arr(d.faqs),
     keyPoints: arr(d.keyPoints),
-    sources: arr(d.sources),
+    sources: arr<any>(d.sources).map((x) => ({ label: String(x?.label ?? ""), url: safeWebUrl(x?.url) })),
+    corrections: arr<any>(d.corrections)
+      .map((x) => ({ date: iso(x?.date), note: String(x?.note ?? "").trim() }))
+      .filter((x) => x.note)
+      .sort((a, b) => b.date.localeCompare(a.date)),
   };
 }
 

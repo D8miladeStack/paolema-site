@@ -5,7 +5,6 @@ dek: "Acoustics, durability and value for money."
 hero: ""
 heroAlt: ""
 author: paolema-editorial
-reviewer: clinical-reviewer
 date: 2026-11-18
 lastReviewed: 2026-11-18
 keyPoints:

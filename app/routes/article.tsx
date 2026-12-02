@@ -6,7 +6,9 @@ import {
   Byline,
   ComparisonTable,
   DisclosureNote,
+  Corrections,
   FaqList,
+  hasLiveSellers,
   HowWeTested,
   KeyPoints,
   PicksBox,
@@ -17,6 +19,8 @@ import {
   WhereToBuy,
 } from "~/components/ArticleBlocks";
 import { Media } from "~/components/Cards";
+import { ShareLinks } from "~/components/Contact";
+import { NafdacCheck } from "~/components/NafdacCheck";
 import { NewsletterForm } from "~/components/NewsletterForm";
 import { Seo } from "~/components/Seo";
 import { getArticle, getArticles, getCategory, summary } from "~/lib/content.server";
@@ -68,6 +72,8 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
       author: a.authorProfile ? { "@type": "Person", name: a.authorProfile.name, url: absoluteUrl(settings.siteUrl, `/authors/${a.authorProfile.slug}`) } : undefined,
       reviewedBy: a.reviewerProfile ? { "@type": "Person", name: a.reviewerProfile.name } : undefined,
       publisher: { "@type": "Organization", name: settings.siteName, url: settings.siteUrl },
+      copyrightHolder: { "@type": "Organization", name: settings.siteName, url: settings.siteUrl },
+      copyrightYear: (a.date || "").slice(0, 4) || undefined,
     },
     {
       "@context": "https://schema.org",
@@ -118,7 +124,7 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
               <Media src={a.hero} alt={a.heroAlt} icon={category?.icon} className={s.articleHero} iconSize={120} />
             )}
 
-            {a.kind === "review" && <DisclosureNote affiliateMode={settings.affiliateMode} />}
+            {hasLiveSellers(a, settings) && <DisclosureNote />}
             {a.nafdacChecked && (
               <p className={s.nafdacNote}>NAFDAC registration of the recommended products was checked on {a.lastReviewed}.</p>
             )}
@@ -131,15 +137,25 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
 
             {a.comparison && <ComparisonTable data={a.comparison} />}
             {(a.pros.length > 0 || a.cons.length > 0) && <ProsCons pros={a.pros} cons={a.cons} />}
+            {a.kind !== "update" && <NafdacCheck picks={a.picks} />}
             {a.kind === "review" && <WhereToBuy a={a} settings={settings} />}
             {a.faqs.length > 0 && <FaqList faqs={a.faqs} />}
             {a.sources.length > 0 && <Sources sources={a.sources} />}
+            {a.corrections.length > 0 && <Corrections items={a.corrections} />}
 
             <p className={s.medicalNote}>
               <strong>Medical disclaimer:</strong> This {KIND_LABEL[a.kind].toLowerCase()} is for information only and is not medical
               advice. Speak to a doctor or pharmacist about readings or symptoms that concern you.{" "}
               <Link to="/medical-disclaimer">Read more</Link>.
             </p>
+
+            <p className={s.copyrightNote} data-pagefind-ignore>
+              © {(a.date || "").slice(0, 4) || new Date().getFullYear()} {settings.siteName}. All rights reserved. You may share a
+              link to this {KIND_LABEL[a.kind].toLowerCase()} or quote a short extract with credit, but do not republish it without
+              permission. <Link to="/terms">Terms of use</Link>.
+            </p>
+
+            <ShareLinks title={a.title} url={url} label={KIND_LABEL[a.kind].toLowerCase()} />
 
             <div className={s.authorRow} data-pagefind-ignore>
               {a.authorProfile && <AuthorBox person={a.authorProfile} label="Written by" />}

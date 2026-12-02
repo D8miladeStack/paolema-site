@@ -48,7 +48,7 @@ npm run preview      # serves build/client at http://localhost:4173
 5. **Domain:** Netlify → Domain management → add `paolema.com` (and/or `paolema.com.ng`). HTTPS is automatic.
 6. Visit `https://your-site/admin/`, click **Login with GitHub**, and start writing.
 
-### Giving writers and the clinician access
+### Giving writers and reviewers access
 
 Add each person as a collaborator on the GitHub repo (they need a free GitHub account). If a writer cannot use GitHub, switch to email logins with Netlify Identity: enable Identity + Git Gateway in Netlify, set `backend.name: git-gateway` in `config.yml`, and add the Netlify Identity widget script to `public/admin/index.html`.
 
@@ -56,7 +56,7 @@ Add each person as a collaborator on the GitHub repo (they need a free GitHub ac
 
 | Collection | What it controls |
 | --- | --- |
-| Reviews | Product reviews: picks, how we tested, comparison table, pros/cons, FAQs |
+| Reviews | Product reviews: picks, how we chose, comparison table, pros/cons, FAQs |
 | Buying guides | Guides with key points and FAQs |
 | Health updates | Short news items with sources |
 | Categories | The 6 category hubs, their icons, device lists and "Start here" guide |
@@ -64,15 +64,15 @@ Add each person as a collaborator on the GitHub repo (they need a free GitHub ac
 | Trust & legal pages | About, How we review, Editorial policy, Disclosure, Privacy, Medical disclaimer, Contact |
 | Site settings | Home hero, featured review, trust strip, newsletter, affiliate mode, Google Analytics |
 
-**Publishing flow:** posts move through **Drafts → In review → Ready → Publish** on the *Workflow* tab. Each stage is a branch and pull request, so the clinician can check medical content before it goes live. Publishing merges it, and the site is live about a minute later.
+**Publishing flow:** posts move through **Drafts → In review → Ready → Publish** on the *Workflow* tab. Each stage is a branch and pull request, so a reviewer can check content before it goes live. Publishing merges it, and the site is live about a minute later.
 
 **Newsletter:** create a form in MailerLite or Brevo, copy its form *action URL* into *Site settings → Newsletter → Form URL*, and set the email field name (`fields[email]` for MailerLite, `EMAIL` for Brevo). Until then, the forms show a "sign-ups open soon" message.
 
-**Phase 2 — affiliate links:** add sellers to each pick in a review (name, affiliate link, ₦ price, date checked), then turn on *Site settings → Affiliate mode*. Reviews swap "Where to buy — coming soon" for seller buttons with `rel="sponsored"` and the disclosure wording.
+**Phase 2 — affiliate links:** add sellers to each pick in a review (name, affiliate link, ₦ price, date checked), then turn on *Site settings → Affiliate mode*. Reviews then show seller buttons with `rel="sponsored"` and the disclosure wording.
 
 ## Before launch: replace the placeholder content
 
-The starter articles, author bios and the clinician name use **[square-bracket placeholders]** so the layout can be checked. Replace them in the dashboard (or delete the samples) before going live. The privacy policy is a template — have it checked for the Nigeria Data Protection Act 2023.
+The starter articles and author bios use **[square-bracket placeholders]** so the layout can be checked. Replace them in the dashboard (or delete the samples) before going live. The privacy policy is a template — have it checked for the Nigeria Data Protection Act 2023.
 
 ## Project structure
 
@@ -93,3 +93,11 @@ netlify.toml       build settings and headers
 ## SEO built in
 
 Every page is static HTML with its own title, description, canonical URL and Open Graph tags. Articles include Article, BreadcrumbList and FAQPage structured data. `sitemap.xml` and `robots.txt` are generated on every build from the Site URL in settings.
+
+## Claims policy
+
+The site currently describes its reviews as **research-based**. There is no medical reviewer yet, so "Clinician-reviewed" has been removed everywhere (hero, trust strip, listing intro, category sidebar, How we review, Editorial policy). The reviewer feature is still in the code: when a real, named health professional checks articles, add them under *Authors & reviewers*, set them as *Medical reviewer* on those articles, and restore the claim in *Site settings*.
+
+Reviews use a **How we chose** section. Only say a product was tested when it was used hands-on.
+
+Legal pages: *Terms of use* (`/terms`, copyright and what PAOLEMA does not do), *Affiliate disclosure*, *Medical disclaimer*, *Editorial policy*, *Privacy policy*. Have the Terms and Privacy pages checked by a Nigerian lawyer.

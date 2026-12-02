@@ -4,7 +4,7 @@ import { Breadcrumbs } from "~/components/ArticleBlocks";
 import { ArticleCard } from "~/components/Cards";
 import { Seo } from "~/components/Seo";
 import { getArticles, getAuthor, summary } from "~/lib/content.server";
-import { absoluteUrl, initials } from "~/lib/format";
+import { absoluteUrl, initials, img } from "~/lib/format";
 import type { ArticleKind } from "~/lib/types";
 import { useRootData } from "~/root";
 import s from "./pages.module.css";
@@ -45,7 +45,7 @@ export default function AuthorPage({ loaderData }: Route.ComponentProps) {
       <section className={s.pageHero}>
         <div className={`container ${s.authorHero}`}>
           {author.photo ? (
-            <img src={author.photo} alt="" className={s.authorPhoto} width={112} height={112} />
+            <img src={img(author.photo, 224)} alt="" className={s.authorPhoto} width={112} height={112} />
           ) : (
             <span className={s.authorPhoto} aria-hidden="true">
               {initials(author.name)}

@@ -13,7 +13,7 @@ const META: Record<string, { kind: ArticleKind; title: string; intro: string }> 
   reviews: {
     kind: "review",
     title: "Product reviews",
-    intro: "Tested, compared and clinician-reviewed reviews of medical devices sold to Nigerian buyers.",
+    intro: "Researched, compared and plainly explained reviews of medical devices sold to Nigerian buyers.",
   },
   guides: {
     kind: "guide",

@@ -19,7 +19,7 @@ local_backend: true
 publish_mode: editorial_workflow
 
 site_url: https://paolema.netlify.app
-display_url: https://paolema.com
+display_url: https://paolema.netlify.app
 logo_url: /admin/logo.svg
 locale: en
 
@@ -36,7 +36,7 @@ collections:
   - name: reviews
     label: Reviews
     label_singular: Review
-    description: Product reviews with picks, testing method, comparison table, pros and cons, and FAQs.
+    description: Product reviews with picks, how we chose them, comparison table, pros and cons, and FAQs.
     folder: content/reviews
     create: true
     slug: "{{slug}}"
@@ -52,7 +52,7 @@ collections:
       - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
       - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
-      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Feature on home page, name: featured, widget: boolean, default: false, required: false }
@@ -78,8 +78,8 @@ collections:
               - { label: Price (₦), name: priceNgn, widget: string, required: false, hint: "Digits and commas only, e.g. 45,000" }
               - { label: Price (US$), name: priceUsd, widget: string, required: false }
               - { label: Date seller was checked, name: verified, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: How we tested, name: howWeTested, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list] }
-      - label: Testing criteria
+      - { label: How we chose, name: howWeTested, widget: markdown, required: false, hint: "Describe only what you actually did: sources, specs and records checked, and any hands-on use. Do not say tested unless you tested.", buttons: [bold, italic, link, bulleted-list, numbered-list] }
+      - label: Selection criteria
         name: criteria
         widget: list
         required: false
@@ -111,6 +111,15 @@ collections:
         fields:
           - { label: Question, name: q, widget: string }
           - { label: Answer, name: a, widget: text }
+      - label: Corrections and updates
+        name: corrections
+        widget: list
+        required: false
+        summary: "{{fields.date}} — {{fields.note}}"
+        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        fields:
+          - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - { label: What changed, name: note, widget: string }
       - { label: SEO title (optional), name: seoTitle, widget: string, required: false, hint: "Under 60 characters. Leave blank to use the title." }
       - { label: SEO description (optional), name: seoDescription, widget: text, required: false, hint: "Under 155 characters. Leave blank to use the summary." }
 
@@ -131,7 +140,7 @@ collections:
       - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
       - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
-      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Key points, name: keyPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
@@ -144,6 +153,15 @@ collections:
         fields:
           - { label: Question, name: q, widget: string }
           - { label: Answer, name: a, widget: text }
+      - label: Corrections and updates
+        name: corrections
+        widget: list
+        required: false
+        summary: "{{fields.date}} — {{fields.note}}"
+        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        fields:
+          - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - { label: What changed, name: note, widget: string }
       - { label: SEO title (optional), name: seoTitle, widget: string, required: false }
       - { label: SEO description (optional), name: seoDescription, widget: text, required: false }
 
@@ -162,7 +180,7 @@ collections:
       - { label: Topic, name: topic, widget: select, options: [Regulation, Home care, Labs, Safety notice, Industry, Events] }
       - { label: Summary (dek), name: dek, widget: text }
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
-      - { label: Medical reviewer, name: reviewer, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: Body, name: body, widget: markdown }
@@ -174,6 +192,16 @@ collections:
         fields:
           - { label: Source name, name: label, widget: string }
           - { label: Link, name: url, widget: string }
+
+      - label: Corrections and updates
+        name: corrections
+        widget: list
+        required: false
+        summary: "{{fields.date}} — {{fields.note}}"
+        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        fields:
+          - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - { label: What changed, name: note, widget: string }
 
   # ------------------------------------------------------------------ Categories
   - name: categories
@@ -253,8 +281,18 @@ collections:
               - { label: Text, name: text, widget: text }
               - { label: Form URL from MailerLite or Brevo, name: formAction, widget: string, required: false, hint: "Paste the form's action URL. Leave blank until the newsletter is set up." }
               - { label: Email field name, name: emailField, widget: string, default: "fields[email]", hint: "MailerLite: fields[email] · Brevo: EMAIL" }
-          - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: reviews show “Where to buy — coming soon” with Notify me. On: sellers added to picks are shown with the disclosure label." }
-          - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX" }
+          - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: no seller links, affiliate note or Where to buy section appear. On: sellers added to picks are shown with the disclosure label." }
+          - { label: Cloudflare Web Analytics token (recommended), name: cfAnalyticsToken, widget: string, required: false, hint: "Cookie-free visitor counts, no cookie banner needed. Free at dash.cloudflare.com → Web Analytics → Add a site → copy the token from the snippet." }
+          - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX. Uses cookies: if you turn this on, add a cookie notice and mention it in the privacy policy." }
+          - label: Contact
+            name: contact
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Company email, name: email, widget: string, required: false, hint: "Shown on the Contact page and in the footer. Leave blank to hide." }
+              - { label: WhatsApp number, name: whatsapp, widget: string, required: false, hint: "With country code, e.g. +234 801 234 5678. Leave blank to hide the WhatsApp buttons." }
+              - { label: WhatsApp greeting, name: whatsappMessage, widget: string, required: false, default: "Hello PAOLEMA, I have a question.", hint: "Pre-filled message when someone opens the chat." }
+              - { label: WhatsApp channel link (optional), name: whatsappChannel, widget: string, required: false, hint: "https://whatsapp.com/channel/… Leave blank if you don't have a channel." }
           - label: Social links
             name: social
             widget: list

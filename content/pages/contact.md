@@ -1,9 +1,9 @@
 ---
 title: Contact us
 description: How to reach the PAOLEMA team.
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
-For corrections, partnership enquiries or questions about a review, email **[your-email@paolema.com]**.
+Reach us on WhatsApp or by email for corrections, partnership enquiries or questions about a review.
 
 We read every message. Please note that we cannot give personal medical advice.

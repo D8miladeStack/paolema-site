@@ -117,7 +117,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="section-head">
           <div>
             <span className="eyebrow">Latest reviews</span>
-            <h2 id="latest-title">Tested, compared, explained</h2>
+            <h2 id="latest-title">Researched, compared, explained</h2>
           </div>
           <div className="pill-row" role="group" aria-label="Filter reviews by category">
             <button type="button" className="pill" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>

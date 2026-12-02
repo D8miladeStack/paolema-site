@@ -89,6 +89,8 @@ export interface Article extends ArticleSummary {
   faqs: Faq[];
   keyPoints: string[];
   sources: { label: string; url: string }[];
+  /** Dated notes of what changed after publication (Editorial policy: visible corrections). */
+  corrections: { date: string; note: string }[];
 }
 
 export interface Category {
@@ -131,7 +133,19 @@ export interface Settings {
   };
   affiliateMode: boolean;
   ga4Id?: string;
+  /** Cloudflare Web Analytics token: cookie-free visitor counts. */
+  cfAnalyticsToken?: string;
   social: { label: string; url: string }[];
+  contact: {
+    /** Company email shown on the Contact page and in the footer. */
+    email?: string;
+    /** WhatsApp number as international digits only, e.g. 2348012345678. */
+    whatsapp?: string;
+    /** Message pre-filled when a visitor opens the WhatsApp chat. */
+    whatsappMessage: string;
+    /** Optional WhatsApp channel link (https://whatsapp.com/channel/...). */
+    whatsappChannel?: string;
+  };
 }
 
 export interface Page {

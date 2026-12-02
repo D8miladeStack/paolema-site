@@ -20,13 +20,11 @@
   flex: none;
 }
 .logoMark {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--blue);
+  display: block;
+  height: 44px;
+  width: auto;
   color: #fff;
-  display: grid;
-  place-items: center;
+  flex: none;
 }
 .logoWord {
   color: #fff;
@@ -173,9 +171,7 @@
     min-height: 50px;
   }
   .logoMark {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    height: 38px;
   }
   .logoWord {
     font-size: 0.8125rem;
@@ -204,6 +200,18 @@
   gap: 12px;
   line-height: 1.6;
   max-width: 320px;
+}
+.footerWordRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footerMark {
+  display: block;
+  height: 36px;
+  width: auto;
+  color: #fff;
+  flex: none;
 }
 .footerWord {
   color: #fff;

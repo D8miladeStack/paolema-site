@@ -18,6 +18,16 @@ export function initials(name: string): string {
     .join("");
 }
 
+/**
+ * Uploaded images are served through Netlify's Image CDN in production: resized to `width` and converted to
+ * WebP/AVIF for browsers that support them, so a 4 MB phone photo arrives as ~100 KB. Other images pass through.
+ */
+export function img(src: string | undefined, width: number): string | undefined {
+  if (!src) return src;
+  if (!import.meta.env.PROD || !src.startsWith("/uploads/")) return src;
+  return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+}
+
 export function absoluteUrl(siteUrl: string, path: string): string {
   if (/^https?:\/\//.test(path)) return path;
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
