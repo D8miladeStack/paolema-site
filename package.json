@@ -10,20 +10,20 @@
     "preview": "npx serve build/client -l 4173"
   },
   "dependencies": {
-    "@react-router/node": "^8.5.3",
+    "@react-router/node": "^8.5.4",
     "gray-matter": "^4.0.3",
-    "marked": "^18.3.0",
+    "marked": "^18.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@react-router/dev": "^8.5.3",
+    "@react-router/dev": "^8.5.4",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "pagefind": "^1.6.0",
     "typescript": "^5.9.3",
-    "vite": "^8.0.3"
+    "vite": "^8.4.2"
   }
 }
