@@ -1,0 +1,15 @@
+# Research pipeline: topics shown on the home page ("Coming up next") and on /research-pipeline.
+# Edited in /admin → Research pipeline. Drag to reorder; the first topics appear on the home page.
+topics:
+  - title: "How to get an accurate blood pressure reading at home"
+    summary: "Monitor type, cuff size and how to sit for a reliable reading."
+    status: published
+    article: /updates/accurate-blood-pressure-readings-at-home
+  - title: "How to make sure your glucometer and test strips are genuine"
+    summary: "What to check on the box, the strips and the seller."
+    status: published
+    article: /guides/how-to-spot-a-fake-glucometer
+  - title: "Pulse oximeter readings: what affects accuracy"
+    summary: "Cold hands, nail polish, movement and skin tone."
+    status: published
+    article: /guides/pulse-oximeter-readings-what-affects-accuracy

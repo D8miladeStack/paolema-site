@@ -6,6 +6,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteLoaderData,
 } from "react-router";
 
@@ -107,13 +108,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App({ loaderData }: Route.ComponentProps) {
   const { settings, categories } = loaderData;
+  // The comments admin screen is a tool, not a page of the publication: no site header, newsletter or footer.
+  const pathname = useLocation().pathname;
+  if (pathname.startsWith("/admin/")) return <Outlet />;
+  // Article pages already have the signup in their sidebar, so the bottom band is left out there to avoid showing it twice.
+  const isArticle = /^\/(reviews|guides|updates)\/[^/]+/.test(pathname);
   return (
     <>
-      <SiteHeader siteName={settings.siteName} />
+      <SiteHeader siteName={settings.siteName} showSubscribe={settings.features.emailUpdates} />
       <main id="main">
         <Outlet />
       </main>
-      <NewsletterBand newsletter={settings.newsletter} />
+      {settings.features.emailUpdates && !isArticle && <NewsletterBand newsletter={settings.newsletter} />}
       <SiteFooter settings={settings} categories={categories} />
     </>
   );

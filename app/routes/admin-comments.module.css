@@ -1,0 +1,344 @@
+.shell {
+  min-height: 100vh;
+  background: var(--bg);
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  background: var(--navy);
+  color: #fff;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 900;
+}
+.barNav {
+  display: flex;
+  gap: 18px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.barNav a {
+  color: var(--on-navy-muted);
+  text-decoration: none;
+}
+.barNav a:hover {
+  color: #fff;
+}
+.barActive {
+  color: #fff;
+  border-bottom: 2px solid var(--cyan);
+}
+.barButton {
+  margin-left: auto;
+  border: 1px solid var(--line-on-navy);
+  background: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.centerNote,
+.login {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+.login {
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.login h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.login p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.login label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.login input,
+.tools input,
+.textarea {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  font-weight: 400;
+  background: var(--surface);
+  color: var(--ink);
+}
+.board {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100vh - 52px);
+}
+.side {
+  padding: 18px 14px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.side h2 {
+  margin: 16px 8px 6px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.side h2:first-child {
+  margin-top: 0;
+}
+.sideItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+}
+.sideItem:hover {
+  background: var(--bg);
+}
+.sideActive {
+  background: var(--tint);
+  color: var(--blue);
+  font-weight: 700;
+}
+.toneBad {
+  color: var(--bad-ink);
+  font-weight: 700;
+}
+.toneNote {
+  color: var(--note-ink);
+  font-weight: 700;
+}
+.clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main {
+  padding: 20px 24px 48px;
+  min-width: 0;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tools input {
+  flex: 1;
+}
+.group {
+  margin-bottom: 24px;
+}
+.groupTitle {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: var(--fs-sm);
+}
+.groupTitle a {
+  color: var(--ink-soft);
+}
+.groupTitle span {
+  color: var(--muted);
+}
+.card {
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.cardBad {
+  border-color: #f3c6c6;
+}
+.cardNote {
+  border-color: var(--note-line);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+}
+.chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.chipTeam {
+  background: var(--blue);
+  color: #fff;
+}
+.chipQ {
+  background: var(--note-bg);
+  color: var(--note-ink);
+}
+.chipOk {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.chipBad {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+.time,
+.email {
+  color: var(--muted-2);
+  font-size: var(--fs-xs);
+}
+.why {
+  margin: 6px 0 0;
+  color: var(--bad-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.body {
+  margin: 8px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.textarea {
+  width: 100%;
+  margin-top: 8px;
+  resize: vertical;
+}
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cardActions :global(.btn) {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: var(--fs-xs);
+}
+.danger {
+  color: var(--bad-ink) !important;
+}
+.dangerFill {
+  background: var(--bad-ink) !important;
+  border-color: var(--bad-ink) !important;
+}
+.confirm {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--bad-ink);
+}
+.error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+  font-size: var(--fs-sm);
+}
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.words h2 {
+  margin: 0 0 4px;
+}
+.wordList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.wordList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-sm);
+}
+.wordList button {
+  border: 0;
+  background: var(--line-soft);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .barNav {
+    display: none;
+  }
+}
+.insightTitle {
+  margin: 24px 0 8px;
+  font-size: var(--fs-md);
+}
+.insightList {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  padding: 0;
+  list-style: none;
+}
+.insightList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.insightList strong {
+  color: var(--blue);
+}

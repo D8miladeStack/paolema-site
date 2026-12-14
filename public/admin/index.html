@@ -49,5 +49,36 @@
         CMS.registerPreviewTemplate(c, ArticlePreview);
       });
     </script>
+    <script>
+      // "Comments" button in the admin top bar, next to Workflow. It opens the comments moderation screen
+      // (/admin/comments). If Decap's top bar changes in a future version, a small floating button is used instead.
+      (function () {
+        var added = false;
+        function addButton() {
+          if (added || document.getElementById("paolema-comments-link")) return;
+          var workflow = document.querySelector('header a[href*="#/workflow"]');
+          if (!workflow) return;
+          var link = workflow.cloneNode(true);
+          link.id = "paolema-comments-link";
+          link.href = "/admin/comments/";
+          link.removeAttribute("aria-current");
+          var label = link.querySelector("span:last-child") || link;
+          label.textContent = "Comments";
+          workflow.parentNode.insertBefore(link, workflow.nextSibling);
+          added = true;
+        }
+        new MutationObserver(addButton).observe(document.documentElement, { childList: true, subtree: true });
+        setTimeout(function () {
+          if (added) return;
+          var a = document.createElement("a");
+          a.id = "paolema-comments-link";
+          a.href = "/admin/comments/";
+          a.textContent = "Comments";
+          a.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#2258f2;color:#fff;font:700 14px Lato,system-ui,sans-serif;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(9,33,61,.25)";
+          document.body.appendChild(a);
+          added = true;
+        }, 8000);
+      })();
+    </script>
   </body>
 </html>

@@ -42,6 +42,11 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <Link to="/reviews">Reviews</Link>
           <Link to="/guides">Explainers</Link>
           <Link to="/updates">Research updates</Link>
+          {settings.features.library && <Link to="/library">Research library</Link>}
+          {settings.features.glossary && <Link to="/glossary">Glossary</Link>}
+          {settings.features.saveForLater && <Link to="/saved">Saved for later</Link>}
+          <Link to="/research-pipeline">Research pipeline</Link>
+          <Link to="/request-research">Request research</Link>
           <Link to="/search">Search</Link>
           <a href="/feed.xml">RSS feed</a>
         </nav>
@@ -49,6 +54,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <span className={s.footerHead}>Trust</span>
           <Link to="/methodology">How we research</Link>
           <Link to="/disclosure">Commercial disclosure</Link>
+          <Link to="/community-guidelines">Community guidelines</Link>
           <Link to="/medical-disclaimer">Medical disclaimer</Link>
         </nav>
         <nav aria-label="Company" className={s.footerCol}>

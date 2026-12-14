@@ -128,8 +128,8 @@ export function ContactForm() {
         </label>
         <label className={`${s.field} ${s.full}`}>
           <span>What is it about?</span>
-          <select name="topic" defaultValue="Question about a review">
-            <option>Question about a review</option>
+          <select name="topic" defaultValue="Question about an article">
+            <option>Question about an article</option>
             <option>Correction</option>
             <option>Partnership or advertising</option>
             <option>Something else</option>

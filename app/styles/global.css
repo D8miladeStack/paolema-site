@@ -338,3 +338,44 @@ input {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- glossary pop-ups (first mention of each term in an article) ---------- */
+.gloss {
+  position: relative;
+  border-bottom: 2px dotted var(--blue);
+  cursor: help;
+  outline-offset: 2px;
+}
+.gloss-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: min(300px, 80vw);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.gloss-pop strong {
+  display: block;
+  color: var(--cyan);
+}
+.gloss-pop a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--cyan);
+  font-weight: 700;
+}
+.gloss:hover .gloss-pop,
+.gloss:focus .gloss-pop,
+.gloss:focus-within .gloss-pop {
+  visibility: visible;
+  opacity: 1;
+}

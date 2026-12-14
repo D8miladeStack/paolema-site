@@ -4,7 +4,8 @@ import type { Route } from "./+types/home";
 import { ArticleCard, CategoryTile, GuideRow, Media, TrustStrip, UpdateItem } from "~/components/Cards";
 import { Icon } from "~/components/Icon";
 import { Seo } from "~/components/Seo";
-import { getAllSummaries, getArticles, getCategories, getSettings, summary } from "~/lib/content.server";
+import { ComingUpNext } from "~/components/Research";
+import { getAllSummaries, getArticles, getCategories, getPipeline, getSettings, summary } from "~/lib/content.server";
 import { useRootData } from "~/root";
 import s from "./pages.module.css";
 
@@ -29,12 +30,15 @@ export async function loader() {
     guides: getArticles("guide").map(summary).slice(0, 3),
     updates: getArticles("update").map(summary).slice(0, 3),
     categories: getCategories(),
+    comingUp: getPipeline()
+      .filter((t) => t.status !== "published")
+      .slice(0, 3),
   };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { settings } = useRootData();
-  const { featured, featuredBy, featuredReviewer, reviews, guides, updates, categories } = loaderData;
+  const { featured, featuredBy, featuredReviewer, reviews, guides, updates, categories, comingUp } = loaderData;
   const iconOf = (slug?: string) => categories.find((c) => c.slug === slug)?.icon;
 
   const filters = useMemo(() => {
@@ -78,8 +82,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   Read the latest research <Icon name="arrow" size={18} />
                 </Link>
               )}
-              <Link to="/guides" className="btn btn--ghost-light btn--lg">
-                Browse explainers
+              <Link to="/request-research" className="btn btn--ghost-light btn--lg">
+                Suggest a topic
               </Link>
             </div>
           </div>
@@ -104,6 +108,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       </section>
 
       <TrustStrip items={settings.trustStrip} />
+
+      <ComingUpNext topics={comingUp} />
 
       <section className="container section" aria-labelledby="cat-title">
         <div className="section-head">

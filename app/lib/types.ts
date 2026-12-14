@@ -12,6 +12,18 @@ export const KIND_LABEL: Record<ArticleKind, string> = {
   update: "Research update",
 };
 
+/** On/off switches set in admin → Site settings → Features. Off means the feature's pages, links and buttons don't appear. */
+export interface Features {
+  comments: boolean;
+  library: boolean;
+  glossary: boolean;
+  voting: boolean;
+  saveForLater: boolean;
+  feedback: boolean;
+  emailUpdates: boolean;
+  readingProgress: boolean;
+}
+
 export type ResearchBasis = "desk" | "hands-on" | "lab";
 
 export const RESEARCH_BASIS_LABEL: Record<ResearchBasis, string> = {
@@ -148,6 +160,10 @@ export interface Settings {
     emailField: string;
   };
   affiliateMode: boolean;
+  /** On/off switches for optional features (admin → Site settings → Features). */
+  features: Features;
+  /** Public connection details for the comments database (Supabase). Both values are designed to be public. */
+  community?: { supabaseUrl: string; supabaseKey: string };
   ga4Id?: string;
   /** Cloudflare Web Analytics token: cookie-free visitor counts. */
   cfAnalyticsToken?: string;
@@ -170,4 +186,40 @@ export interface Page {
   description: string;
   updated?: string;
   html: string;
+}
+
+/* ---------- research pipeline ---------- */
+
+export type PipelineStatus = "backlog" | "planned" | "research" | "review" | "published";
+
+export const PIPELINE_LABEL: Record<Exclude<PipelineStatus, "backlog">, string> = {
+  planned: "Planned",
+  research: "In research",
+  review: "Under review",
+  published: "Published",
+};
+
+export interface PipelineTopic {
+  /** Stable id from the title, used for votes. */
+  key: string;
+  title: string;
+  summary: string;
+  status: Exclude<PipelineStatus, "backlog">;
+  categoryName?: string;
+  /** Link to the published article, when there is one. */
+  url?: string;
+}
+
+/* ---------- glossary ---------- */
+
+export interface GlossaryTerm {
+  slug: string;
+  term: string;
+  aliases: string[];
+  /** One- or two-sentence definition, shown in pop-ups. */
+  short: string;
+  /** Optional longer explanation for the glossary page. */
+  html: string;
+  /** Articles that mention the term. */
+  usedIn: { url: string; title: string }[];
 }
