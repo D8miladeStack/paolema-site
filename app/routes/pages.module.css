@@ -723,3 +723,14 @@
   border: 1px solid var(--line-strong);
   border-radius: 12px;
 }
+
+.emptyNote {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted);
+}
+.emptyNoteLight {
+  margin: 0;
+  padding: 14px 0;
+  color: rgba(255, 255, 255, 0.72);
+}

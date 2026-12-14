@@ -20,7 +20,7 @@ publish_mode: editorial_workflow
 
 site_url: https://paolema.netlify.app
 display_url: https://paolema.netlify.app
-logo_url: /admin/logo.svg
+logo_url: /admin/logo.svg?v=20261209
 locale: en
 
 media_folder: public/uploads
@@ -46,7 +46,7 @@ collections:
     view_filters:
       - { label: Featured, field: featured, pattern: true }
     fields:
-      - { label: Title, name: title, widget: string, hint: "Lead with the search phrase, e.g. “Best blood pressure monitors for home use in Nigeria”." }
+      - { label: Title, name: title, widget: string, hint: "Lead with the search phrase, e.g. “Best blood pressure monitors for home use”." }
       - { label: Category, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
       - { label: Summary (dek), name: dek, widget: text, hint: "One or two sentences shown under the title and on cards." }
       - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
@@ -54,6 +54,7 @@ collections:
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
       - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Feature on home page, name: featured, widget: boolean, default: false, required: false }
       - { label: NAFDAC registration checked for all picks, name: nafdacChecked, widget: boolean, default: false, required: false }
@@ -73,9 +74,9 @@ collections:
             required: false
             summary: "{{fields.name}}"
             fields:
-              - { label: Seller name, name: name, widget: string, hint: "e.g. Jumia, Konga, a verified pharmacy" }
+              - { label: Seller name, name: name, widget: string, hint: "e.g. an online marketplace or a verified pharmacy" }
               - { label: Affiliate link, name: url, widget: string }
-              - { label: Price (₦), name: priceNgn, widget: string, required: false, hint: "Digits and commas only, e.g. 45,000" }
+              - { label: Price, name: priceNgn, widget: string, required: false, hint: "Include the currency symbol, as shoppers will see it" }
               - { label: Price (US$), name: priceUsd, widget: string, required: false }
               - { label: Date seller was checked, name: verified, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: How we chose, name: howWeTested, widget: markdown, required: false, hint: "Describe only what you actually did: sources, specs and records checked, and any hands-on use. Do not say tested unless you tested.", buttons: [bold, italic, link, bulleted-list, numbered-list] }
@@ -142,6 +143,7 @@ collections:
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
       - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Key points, name: keyPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
       - { label: Body, name: body, widget: markdown }
@@ -182,6 +184,7 @@ collections:
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
       - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
       - { label: Body, name: body, widget: markdown }
       - label: Sources

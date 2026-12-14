@@ -1,14 +1,12 @@
 ---
 title: Privacy policy
 description: What data PAOLEMA collects and how it is used.
-updated: 2026-12-02
+updated: 2026-12-09
 ---
-
-[This is a starting template. Have it reviewed by a lawyer for compliance with the Nigeria Data Protection Act 2023 before launch.]
 
 ## What we collect
 
-- **Analytics:** pages viewed, approximate location and device type, collected through Google Analytics.
+- **Analytics:** pages viewed, the site that referred you, your approximate country and your device and browser type. These are counted without cookies by Cloudflare Web Analytics and by our website host, Netlify.
 - **Newsletter:** your email address, only if you subscribe. It is stored by our email provider.
 - **When you contact us:** if you message us on WhatsApp or by email, we receive your phone number or email address and what you send us. We use it only to reply to you, and WhatsApp and Google (Gmail) also process these messages under their own privacy policies.
 

@@ -20,7 +20,7 @@ export function NafdacCheck({ picks }: { picks: Pick[] }) {
           <h2 id="nafdac-title" className={s.title}>
             Check it's registered with NAFDAC
           </h2>
-          <p className={s.lead}>Every medical device sold in Nigeria must be registered. It takes a minute to check before you pay.</p>
+          <p className={s.lead}>Genuine medical devices carry a NAFDAC registration number. It takes a minute to check before you pay.</p>
         </div>
       </div>
 

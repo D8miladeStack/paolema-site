@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Choosing an oxygen concentrator for a small clinic"
 category: hospital
 dek: "Flow rate, power backup and service support."

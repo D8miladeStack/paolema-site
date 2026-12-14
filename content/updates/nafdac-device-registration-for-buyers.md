@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "What NAFDAC device registration means for buyers"
 topic: Regulation
 dek: "What the registration number on a device box tells you."

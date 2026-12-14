@@ -15,7 +15,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
             <LogoMark className={s.footerMark} height={36} />
             <span className={s.footerWord}>{settings.siteName}</span>
           </span>
-          <p>Independent research for buyers of medical products in Nigeria and beyond.</p>
+          <p>Independent research for buyers of medical products.</p>
           <p className={s.footerTagline}>{settings.tagline}</p>
           {social.length > 0 && (
             <ul className={s.social}>
@@ -72,7 +72,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           advice. Always consult a qualified health professional.
         </p>
         <p>
-          © {new Date().getFullYear()} {settings.siteName}. All rights reserved. · <Link to="/terms">Terms of use</Link> · Lagos, Nigeria
+          © {new Date().getFullYear()} {settings.siteName}. All rights reserved. · <Link to="/terms">Terms of use</Link>
         </p>
       </div>
     </footer>

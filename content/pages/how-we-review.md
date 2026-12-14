@@ -1,18 +1,18 @@
 ---
 title: How we review
 description: The method behind every PAOLEMA review, comparison and buying guide.
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Every review follows the same process, so you can judge our recommendations for yourself.
 
 ## 1. Choose what to cover
 
-We pick products Nigerian buyers are actually searching for and can actually buy.
+We pick products buyers are actually searching for and can actually buy.
 
 ## 2. Check that the product is genuine
 
-Before we recommend a device to Nigerian buyers, we check its NAFDAC registration. Reviews show a "NAFDAC registration checked" mark only when that check was done.
+Before we recommend a device, we check its NAFDAC registration. Reviews show a "NAFDAC registration checked" mark only when that check was done.
 
 ## 3. Research and compare
 

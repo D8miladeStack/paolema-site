@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Stethoscopes for nursing students: what matters"
 category: clinical
 dek: "Acoustics, durability and value for money."

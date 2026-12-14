@@ -1,7 +1,7 @@
 ---
 title: Terms of use
 description: The terms for using PAOLEMA, including copyright, what we do not do, and the limits of our responsibility.
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 By using this website you agree to these terms. If you do not agree, please do not use the site.
@@ -38,7 +38,7 @@ Links to sellers and other websites are provided for convenience. We do not cont
 
 ## Accuracy and limits of our responsibility
 
-We work hard to keep our content accurate and up to date, but prices, availability, specifications and regulations change. Content is provided “as is”, without any guarantee. To the fullest extent allowed by law, PAOLEMA is not liable for any loss or harm arising from your use of the site or from any product you buy after reading it. Nothing in these terms limits any right you have under Nigerian consumer protection law.
+We work hard to keep our content accurate and up to date, but prices, availability, specifications and regulations change. Content is provided “as is”, without any guarantee. To the fullest extent allowed by law, PAOLEMA is not liable for any loss or harm arising from your use of the site or from any product you buy after reading it. Nothing in these terms limits any right you have under consumer protection law that applies to you.
 
 ## Changes to these terms
 
@@ -46,4 +46,4 @@ We may update these terms from time to time. The date at the top of this page sh
 
 ## Governing law
 
-These terms are governed by the laws of the Federal Republic of Nigeria.
+These terms are governed by the laws of the country in which PAOLEMA is registered.

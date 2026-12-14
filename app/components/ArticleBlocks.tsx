@@ -92,7 +92,7 @@ function SellerLinks({ pick }: { pick: Pick }) {
         <li key={sl.name + sl.url}>
           <a href={sl.url} rel="sponsored nofollow noopener" target="_blank" className="btn btn--primary">
             {sl.name}
-            {sl.priceNgn ? ` · ₦${sl.priceNgn}` : ""}
+            {sl.priceNgn ? ` · ${sl.priceNgn}` : ""}
             <Icon name="external" size={16} />
           </a>
           {sl.verified && <span className={s.verified}>Seller checked {formatDate(sl.verified)}</span>}

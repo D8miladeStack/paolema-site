@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Fingertip pulse oximeters: which readings can you trust?"
 category: diagnostic
 dek: "We compared accuracy, display and battery life across popular models sold in Lagos."

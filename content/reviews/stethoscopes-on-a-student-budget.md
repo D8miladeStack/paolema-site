@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Five stethoscopes worth buying on a student budget"
 category: clinical
 dek: "Acoustic quality, build and where genuine units are actually sold."

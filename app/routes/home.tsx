@@ -4,15 +4,21 @@ import type { Route } from "./+types/home";
 import { ArticleCard, CategoryTile, GuideRow, Media, TrustStrip, UpdateItem } from "~/components/Cards";
 import { Icon } from "~/components/Icon";
 import { Seo } from "~/components/Seo";
-import { getArticles, getCategories, getSettings, summary } from "~/lib/content.server";
+import { getAllSummaries, getArticles, getCategories, getSettings, summary } from "~/lib/content.server";
 import { useRootData } from "~/root";
 import s from "./pages.module.css";
 
 export async function loader() {
   const settings = getSettings();
   const reviews = getArticles("review").map(summary);
-  const featured = reviews.find((r) => r.slug === settings.featuredReview) ?? reviews.find((r) => r.featured) ?? reviews[0];
-  const featuredFull = featured ? getArticles("review").find((r) => r.slug === featured.slug) : undefined;
+  // Feature the chosen review; with no reviews published yet, feature the newest guide or update instead.
+  const featured =
+    reviews.find((r) => r.slug === settings.featuredReview) ??
+    reviews.find((r) => r.featured) ??
+    reviews[0] ??
+    getArticles("guide").map(summary)[0] ??
+    getAllSummaries()[0];
+  const featuredFull = featured ? getArticles(featured.kind).find((r) => r.slug === featured.slug) : undefined;
   return {
     featured,
     featuredBy: featuredFull?.authorProfile?.name,
@@ -43,7 +49,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <Seo
         siteUrl={settings.siteUrl}
         siteName={settings.siteName}
-        title={`${settings.siteName} — ${settings.tagline} Medical product reviews for Nigeria`}
+        title={`${settings.siteName} — ${settings.tagline} Independent medical product reviews`}
         description={settings.description}
         path="/"
         jsonLd={{
@@ -69,7 +75,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <div className={s.heroActions}>
               {featured && (
                 <Link to={featured.url} className="btn btn--primary btn--lg">
-                  Read the latest review <Icon name="arrow" size={18} />
+                  {featured.kind === "review" ? "Read the latest review" : "Read the latest article"} <Icon name="arrow" size={18} />
                 </Link>
               )}
               <Link to="/guides" className="btn btn--ghost-light btn--lg">
@@ -81,10 +87,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {featured && (
             <Link to={featured.url} className={s.featureCard} prefetch="intent">
               <Media src={featured.hero} alt={featured.heroAlt} icon={iconOf(featured.category)} className={s.featureMedia} iconSize={120}>
-                <span className={s.featureTag}>Featured review</span>
+                <span className={s.featureTag}>{featured.kind === "review" ? "Featured review" : featured.kind === "guide" ? "Featured guide" : "Featured update"}</span>
               </Media>
               <div className={s.featureBody}>
-                <span className={s.featureCat}>{featured.categoryName}</span>
+                <span className={s.featureCat}>{featured.categoryName ?? featured.topic}</span>
                 <h2>{featured.title}</h2>
                 <div className={s.featureMeta}>
                   {featuredBy && <span>By {featuredBy}</span>}
@@ -113,32 +119,34 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </div>
       </section>
 
-      <section className="container section" aria-labelledby="latest-title">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Latest reviews</span>
-            <h2 id="latest-title">Researched, compared, explained</h2>
-          </div>
-          <div className="pill-row" role="group" aria-label="Filter reviews by category">
-            <button type="button" className="pill" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
-              All
-            </button>
-            {filters.map((c) => (
-              <button key={c.slug} type="button" className="pill" aria-pressed={filter === c.slug} onClick={() => setFilter(c.slug)}>
-                {c.name}
+      {reviews.length > 0 && (
+        <section className="container section" aria-labelledby="latest-title">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Latest reviews</span>
+              <h2 id="latest-title">Researched, compared, explained</h2>
+            </div>
+            <div className="pill-row" role="group" aria-label="Filter reviews by category">
+              <button type="button" className="pill" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
+                All
               </button>
+              {filters.map((c) => (
+                <button key={c.slug} type="button" className="pill" aria-pressed={filter === c.slug} onClick={() => setFilter(c.slug)}>
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={s.cardGrid}>
+            {shown.map((r) => (
+              <ArticleCard key={r.slug} a={r} icon={iconOf(r.category)} />
             ))}
           </div>
-        </div>
-        <div className={s.cardGrid}>
-          {shown.map((r) => (
-            <ArticleCard key={r.slug} a={r} icon={iconOf(r.category)} />
-          ))}
-        </div>
-        <Link to="/reviews" className={`section-link ${s.moreLink}`}>
-          All reviews →
-        </Link>
-      </section>
+          <Link to="/reviews" className={`section-link ${s.moreLink}`}>
+            All reviews →
+          </Link>
+        </section>
+      )}
 
       <section className={`container section ${s.split}`}>
         <div className={s.splitMain} aria-labelledby="guides-title">
@@ -150,6 +158,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             {guides.map((g, i) => (
               <GuideRow key={g.slug} a={g} index={i} />
             ))}
+            {guides.length === 0 && <p className={s.emptyNote}>More buying guides are on the way.</p>}
           </div>
         </div>
         <aside className={s.updatesPanel} aria-labelledby="updates-title">
@@ -158,6 +167,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {updates.map((u) => (
             <UpdateItem key={u.slug} a={u} />
           ))}
+          {updates.length === 0 && <p className={s.emptyNoteLight}>New health updates are on the way.</p>}
           <Link to="/updates" className={s.updatesAll}>
             All health updates →
           </Link>
