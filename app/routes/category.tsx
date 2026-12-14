@@ -40,7 +40,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
       <Seo
         siteUrl={settings.siteUrl}
         siteName={settings.siteName}
-        title={`${category.name} equipment reviews and buying guides`}
+        title={`${category.name} equipment: research, explainers and reviews`}
         description={category.description}
         path={`/category/${category.slug}`}
       />
@@ -87,7 +87,7 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
             <Link to={featuredGuide.url} className={s.startHere} prefetch="intent">
               <Media src={featuredGuide.hero} alt={featuredGuide.heroAlt} icon={category.icon} className={s.startMedia} iconSize={96} />
               <div className={s.startBody}>
-                <span className="eyebrow">Start here · Buying guide</span>
+                <span className="eyebrow">Start here · Explainer</span>
                 <h2>{featuredGuide.title}</h2>
                 {featuredGuide.dek && <p>{featuredGuide.dek}</p>}
                 <span className={s.startCta}>Read the guide →</span>
@@ -129,9 +129,9 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
           )}
           <div className={s.sideNavy}>
             <Icon name="shield" size={28} />
-            <strong>How we review</strong>
-            <span>Every review is researched, sourced and re-dated when refreshed. We never accept payment for rankings.</span>
-            <Link to="/editorial-policy">Our editorial policy →</Link>
+            <strong>How we research</strong>
+            <span>Every article is sourced, labelled with how it was researched and re-dated when refreshed. No sponsors, no paid rankings.</span>
+            <Link to="/methodology">Our research methodology →</Link>
           </div>
           <div className={s.sideCard}>
             <span className={s.sideLabel}>Other categories</span>

@@ -36,7 +36,7 @@ collections:
   - name: reviews
     label: Reviews
     label_singular: Review
-    description: Product reviews with picks, how we chose them, comparison table, pros and cons, and FAQs.
+    description: Evidence-aware reviews with the models discussed, how we chose them, comparison table, pros and cons, evidence box and references.
     folder: content/reviews
     create: true
     slug: "{{slug}}"
@@ -57,17 +57,28 @@ collections:
       - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Feature on home page, name: featured, widget: boolean, default: false, required: false }
-      - { label: NAFDAC registration checked for all picks, name: nafdacChecked, widget: boolean, default: false, required: false }
-      - label: Our picks
+      - label: Research basis
+        name: researchBasis
+        widget: select
+        multiple: true
+        default: [desk]
+        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
+        options:
+          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
+          - { label: "Hands-on use", value: hands-on }
+          - { label: "Independent lab testing", value: lab }
+      - { label: Regulatory status checked for all models discussed, name: regChecked, widget: boolean, default: false, required: false }
+      - label: Models discussed
         name: picks
         widget: list
-        summary: "{{fields.badge}} — {{fields.name}}"
+        summary: "{{fields.name}}"
         fields:
-          - { label: Badge, name: badge, widget: string, hint: "e.g. Best overall, Best value, Best for travel" }
+          - { label: Label (optional), name: badge, widget: string, required: false, hint: "e.g. Best for travel. Only use a ranking such as Best overall when the evidence supports a fair comparison." }
           - { label: Product name, name: name, widget: string }
           - { label: Why it wins (one line), name: why, widget: string }
           - { label: Product image, name: image, widget: image, required: false, choose_url: false }
-          - { label: NAFDAC registration number, name: nafdacNumber, widget: string, required: false }
+          - { label: Regulator, name: regulator, widget: string, required: false, hint: "e.g. US FDA, EU (EUDAMED), UK MHRA, TGA, NAFDAC" }
+          - { label: Registration or clearance number, name: regNumber, widget: string, required: false, hint: "Only enter a number you have checked in the regulator's database." }
           - label: Sellers (phase 2 — shown only when affiliate mode is on)
             name: sellers
             widget: list
@@ -88,7 +99,7 @@ collections:
         fields:
           - { label: Criterion, name: title, widget: string }
           - { label: What we checked, name: text, widget: string }
-      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents." }
+      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Typical sections (use only what fits): Introduction, What it is, How it works, Applications, Specifications, Capabilities and limits, Comparison, Evidence, Things to consider. To label a manufacturer claim, start a quote with: > Manufacturer claim: ..." }
       - label: Comparison table
         name: comparison
         widget: object
@@ -104,6 +115,18 @@ collections:
               - { label: Cells (one per column, first is the product), name: cells, widget: list, field: { label: Cell, name: cell, widget: string } }
       - { label: What we liked, name: pros, widget: list, required: false, field: { label: Point, name: point, widget: string } }
       - { label: Watch out for, name: cons, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: what we know", name: evidenceKnown, widget: list, required: false, hint: "Shown in the 'What the evidence shows' box. One point per line, each backed by a reference.", field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: still uncertain", name: evidenceUncertain, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: not tested by us", name: evidenceUntested, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - label: References
+        name: sources
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        hint: "Prefer manuals, standards, regulators and peer-reviewed research. Every fact in the article should trace to one of these."
+        fields:
+          - { label: Source name, name: label, widget: string }
+          - { label: Link, name: url, widget: string }
       - label: FAQs
         name: faqs
         widget: list
@@ -117,17 +140,18 @@ collections:
         widget: list
         required: false
         summary: "{{fields.date}} — {{fields.note}}"
-        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        hint: "Add a line whenever you change a fact, figure or model after publishing. Shown at the end of the article."
         fields:
           - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
           - { label: What changed, name: note, widget: string }
       - { label: SEO title (optional), name: seoTitle, widget: string, required: false, hint: "Under 60 characters. Leave blank to use the title." }
       - { label: SEO description (optional), name: seoDescription, widget: text, required: false, hint: "Under 155 characters. Leave blank to use the summary." }
 
-  # ------------------------------------------------------------------ Buying guides
+  # ------------------------------------------------------------------ Explainers (stored in content/guides)
   - name: guides
-    label: Buying guides
-    label_singular: Buying guide
+    label: Explainers
+    label_singular: Explainer
+    description: How equipment works, what affects its accuracy and what to check.
     folder: content/guides
     create: true
     slug: "{{slug}}"
@@ -145,8 +169,30 @@ collections:
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Research basis
+        name: researchBasis
+        widget: select
+        multiple: true
+        default: [desk]
+        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
+        options:
+          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
+          - { label: "Hands-on use", value: hands-on }
+          - { label: "Independent lab testing", value: lab }
       - { label: Key points, name: keyPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
-      - { label: Body, name: body, widget: markdown }
+      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Typical sections (use only what fits): Introduction, What it is, How it works, Applications, Specifications, Capabilities and limits, Comparison, Evidence, Things to consider. To label a manufacturer claim, start a quote with: > Manufacturer claim: ..." }
+      - { label: "Evidence box: what we know", name: evidenceKnown, widget: list, required: false, hint: "Shown in the 'What the evidence shows' box. One point per line, each backed by a reference.", field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: still uncertain", name: evidenceUncertain, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: not tested by us", name: evidenceUntested, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - label: References
+        name: sources
+        widget: list
+        required: false
+        summary: "{{fields.label}}"
+        hint: "Prefer manuals, standards, regulators and peer-reviewed research. Every fact in the article should trace to one of these."
+        fields:
+          - { label: Source name, name: label, widget: string }
+          - { label: Link, name: url, widget: string }
       - label: FAQs
         name: faqs
         widget: list
@@ -160,17 +206,17 @@ collections:
         widget: list
         required: false
         summary: "{{fields.date}} — {{fields.note}}"
-        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        hint: "Add a line whenever you change a fact, figure or model after publishing. Shown at the end of the article."
         fields:
           - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
           - { label: What changed, name: note, widget: string }
       - { label: SEO title (optional), name: seoTitle, widget: string, required: false }
       - { label: SEO description (optional), name: seoDescription, widget: text, required: false }
 
-  # ------------------------------------------------------------------ Health updates
+  # ------------------------------------------------------------------ Research updates (stored in content/updates)
   - name: updates
-    label: Health updates
-    label_singular: Health update
+    label: Research updates
+    label_singular: Research update
     folder: content/updates
     create: true
     slug: "{{slug}}"
@@ -186,12 +232,26 @@ collections:
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - { label: Body, name: body, widget: markdown }
-      - label: Sources
+      - label: Research basis
+        name: researchBasis
+        widget: select
+        multiple: true
+        default: [desk]
+        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
+        options:
+          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
+          - { label: "Hands-on use", value: hands-on }
+          - { label: "Independent lab testing", value: lab }
+      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Typical sections (use only what fits): Introduction, What it is, How it works, Applications, Specifications, Capabilities and limits, Comparison, Evidence, Things to consider. To label a manufacturer claim, start a quote with: > Manufacturer claim: ..." }
+      - { label: "Evidence box: what we know", name: evidenceKnown, widget: list, required: false, hint: "Shown in the 'What the evidence shows' box. One point per line, each backed by a reference.", field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: still uncertain", name: evidenceUncertain, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - { label: "Evidence box: not tested by us", name: evidenceUntested, widget: list, required: false, field: { label: Point, name: point, widget: string } }
+      - label: References
         name: sources
         widget: list
         required: false
         summary: "{{fields.label}}"
+        hint: "Prefer manuals, standards, regulators and peer-reviewed research. Every fact in the article should trace to one of these."
         fields:
           - { label: Source name, name: label, widget: string }
           - { label: Link, name: url, widget: string }
@@ -201,7 +261,7 @@ collections:
         widget: list
         required: false
         summary: "{{fields.date}} — {{fields.note}}"
-        hint: "Add a line whenever you change a fact, price or pick after publishing. Shown at the end of the article."
+        hint: "Add a line whenever you change a fact, figure or model after publishing. Shown at the end of the article."
         fields:
           - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
           - { label: What changed, name: note, widget: string }
@@ -223,7 +283,7 @@ collections:
       - { label: Description, name: description, widget: text }
       - { label: Who it serves, name: audience, widget: string, required: false }
       - { label: Device types, name: devices, widget: list, field: { label: Device, name: device, widget: string } }
-      - { label: Featured “Start here” guide, name: featuredGuide, widget: relation, collection: guides, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+      - { label: Featured “Start here” explainer, name: featuredGuide, widget: relation, collection: guides, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
       - { label: Order, name: order, widget: number, value_type: int, min: 1 }
 
   # ------------------------------------------------------------------ Authors
@@ -275,7 +335,7 @@ collections:
           - { label: Home hero — headline, name: heroTitle, widget: string }
           - { label: Home hero — intro, name: heroIntro, widget: text }
           - { label: Featured review, name: featuredReview, widget: relation, collection: reviews, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
-          - { label: Trust strip (4 items), name: trustStrip, widget: list, max: 4, field: { label: Item, name: item, widget: string } }
+          - { label: Trust strip (4 items), name: trustStrip, widget: list, max: 4, hint: "Each item links to the Research methodology page.", field: { label: Item, name: item, widget: string } }
           - label: Newsletter
             name: newsletter
             widget: object

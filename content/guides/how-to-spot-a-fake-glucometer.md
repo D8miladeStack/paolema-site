@@ -11,6 +11,14 @@ keyPoints:
   - "Buy strips made for your exact meter model, new and sealed, from a seller you can trace."
   - "Check the registration number, expiry date and lot number on every box."
   - "Unusually cheap, opened or second-hand strips are the biggest warning sign."
+researchBasis: [desk]
+evidenceKnown:
+  - "ISO 15197:2013 requires at least 95% of meter readings to fall within 15 mg/dL of a lab result below 100 mg/dL, and within 15% above that."
+  - "The US FDA warns that pre-owned or unauthorised strips can give inaccurate results and may carry an infection risk."
+evidenceUncertain:
+  - "How common fake or repackaged strips are in any particular market: little published data exists."
+evidenceUntested:
+  - "We have not tested any meter or strip brand, or checked any strips in a laboratory."
 sources:
   - label: "FDA: Risks of using home-use test strips that are pre-owned or not authorised for sale"
     url: "https://www.fda.gov/news-events/press-announcements/fda-warns-about-risks-using-home-use-test-strips-are-pre-owned-or-not-authorized-sale-us-including"
@@ -37,7 +45,7 @@ Medicines regulators warn that strips which have been previously owned, or which
 
 - **Pick a meter you can get strips for.** The meter is a one-off cost; strips are a running cost. Check that genuine strips for that exact model are widely available before you choose it.
 - **Look for the accuracy standard.** Reputable meters state that they meet **ISO 15197:2013**, the international accuracy standard for home glucose meters. It requires at least 95% of readings to fall within 15 mg/dL (0.8 mmol/L) of a laboratory result when glucose is below 100 mg/dL (5.6 mmol/L), and within 15% at higher levels.
-- **Check the registration number** on the box against the regulator's database. The NAFDAC check at the end of this guide shows how.
+- **Check the registration number** on the box against the regulator's database. The regulatory check at the end of this explainer shows how.
 
 ## Every time you buy strips
 
@@ -56,4 +64,4 @@ Medicines regulators warn that strips which have been previously owned, or which
 
 ## If you think your strips are wrong
 
-Use the control solution that comes with most meters to check the meter and strips together. If readings still don't match how you feel, or you get a very high or very low number, follow your care plan and contact a doctor or pharmacist; don't change your medicine based on a reading you don't trust. Report suspect products to the regulator, as the NAFDAC check below explains.
+Use the control solution that comes with most meters to check the meter and strips together. If readings still don't match how you feel, or you get a very high or very low number, follow your care plan and contact a doctor or pharmacist; don't change your medicine based on a reading you don't trust. Report suspect products to the regulator, as the regulatory check below explains.

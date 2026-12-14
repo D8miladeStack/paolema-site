@@ -13,17 +13,17 @@ const META: Record<string, { kind: ArticleKind; title: string; intro: string }> 
   reviews: {
     kind: "review",
     title: "Product reviews",
-    intro: "Researched, compared and plainly explained reviews of medical devices.",
+    intro: "Evidence-aware reviews of medical devices: what they do, what the specifications mean and what the evidence shows.",
   },
   guides: {
     kind: "guide",
-    title: "Buying guides",
-    intro: "How to choose, what to avoid and how to spot fakes — before you pay.",
+    title: "Explainers",
+    intro: "How medical equipment works, what affects its accuracy and what to check, in plain language.",
   },
   updates: {
     kind: "update",
-    title: "Health updates",
-    intro: "Regulation, safety notices and practical updates on using medical devices well.",
+    title: "Research updates",
+    intro: "Regulation, safety notices, new evidence and practical notes on using medical equipment well.",
   },
 };
 

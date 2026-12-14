@@ -49,7 +49,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <Seo
         siteUrl={settings.siteUrl}
         siteName={settings.siteName}
-        title={`${settings.siteName} — ${settings.tagline} Independent medical product reviews`}
+        title={`${settings.siteName} — ${settings.tagline} Independent medical equipment research`}
         description={settings.description}
         path="/"
         jsonLd={{
@@ -75,11 +75,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <div className={s.heroActions}>
               {featured && (
                 <Link to={featured.url} className="btn btn--primary btn--lg">
-                  {featured.kind === "review" ? "Read the latest review" : "Read the latest article"} <Icon name="arrow" size={18} />
+                  Read the latest research <Icon name="arrow" size={18} />
                 </Link>
               )}
               <Link to="/guides" className="btn btn--ghost-light btn--lg">
-                Browse buying guides
+                Browse explainers
               </Link>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {featured && (
             <Link to={featured.url} className={s.featureCard} prefetch="intent">
               <Media src={featured.hero} alt={featured.heroAlt} icon={iconOf(featured.category)} className={s.featureMedia} iconSize={120}>
-                <span className={s.featureTag}>{featured.kind === "review" ? "Featured review" : featured.kind === "guide" ? "Featured guide" : "Featured update"}</span>
+                <span className={s.featureTag}>{featured.kind === "review" ? "Featured review" : featured.kind === "guide" ? "Featured explainer" : "Featured update"}</span>
               </Media>
               <div className={s.featureBody}>
                 <span className={s.featureCat}>{featured.categoryName ?? featured.topic}</span>
@@ -124,7 +124,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <div className="section-head">
             <div>
               <span className="eyebrow">Latest reviews</span>
-              <h2 id="latest-title">Researched, compared, explained</h2>
+              <h2 id="latest-title">Researched, explained, sourced</h2>
             </div>
             <div className="pill-row" role="group" aria-label="Filter reviews by category">
               <button type="button" className="pill" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
@@ -150,26 +150,26 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <section className={`container section ${s.split}`}>
         <div className={s.splitMain} aria-labelledby="guides-title">
-          <span className="eyebrow">Buying guides</span>
+          <span className="eyebrow">Explainers</span>
           <h2 id="guides-title" className={s.splitTitle}>
-            Know what to look for
+            How the equipment works
           </h2>
           <div className={s.guideList}>
             {guides.map((g, i) => (
               <GuideRow key={g.slug} a={g} index={i} />
             ))}
-            {guides.length === 0 && <p className={s.emptyNote}>More buying guides are on the way.</p>}
+            {guides.length === 0 && <p className={s.emptyNote}>More explainers are on the way.</p>}
           </div>
         </div>
         <aside className={s.updatesPanel} aria-labelledby="updates-title">
-          <span className="eyebrow eyebrow--cyan">Health updates</span>
+          <span className="eyebrow eyebrow--cyan">Research updates</span>
           <h2 id="updates-title">What's changing in medical devices</h2>
           {updates.map((u) => (
             <UpdateItem key={u.slug} a={u} />
           ))}
-          {updates.length === 0 && <p className={s.emptyNoteLight}>New health updates are on the way.</p>}
+          {updates.length === 0 && <p className={s.emptyNoteLight}>New research updates are on the way.</p>}
           <Link to="/updates" className={s.updatesAll}>
-            All health updates →
+            All research updates →
           </Link>
         </aside>
       </section>

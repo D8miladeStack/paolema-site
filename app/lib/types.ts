@@ -8,8 +8,16 @@ export const KIND_PATH: Record<ArticleKind, string> = {
 
 export const KIND_LABEL: Record<ArticleKind, string> = {
   review: "Product review",
-  guide: "Buying guide",
-  update: "Health update",
+  guide: "Explainer",
+  update: "Research update",
+};
+
+export type ResearchBasis = "desk" | "hands-on" | "lab";
+
+export const RESEARCH_BASIS_LABEL: Record<ResearchBasis, string> = {
+  desk: "Desk research",
+  "hands-on": "Hands-on use",
+  lab: "Independent lab testing",
 };
 
 export type CategoryIcon =
@@ -33,7 +41,10 @@ export interface Pick {
   name: string;
   why: string;
   image?: string;
-  nafdacNumber?: string;
+  /** Regulator that registered or cleared the model, e.g. "US FDA". */
+  regulator?: string;
+  /** Registration, clearance or certificate number from that regulator. */
+  regNumber?: string;
   sellers?: Seller[];
 }
 
@@ -79,7 +90,12 @@ export interface Article extends ArticleSummary {
   reviewerProfile?: Author;
   seoTitle?: string;
   seoDescription?: string;
-  nafdacChecked?: boolean;
+  /** Regulatory status of every model discussed was checked on the last-reviewed date. */
+  regChecked?: boolean;
+  /** How the article was researched: desk, hands-on, lab. */
+  researchBasis: ResearchBasis[];
+  /** "What the evidence shows" box. */
+  evidence: { known: string[]; uncertain: string[]; untested: string[] };
   picks: Pick[];
   howWeTestedHtml?: string;
   criteria: { title: string; text: string }[];

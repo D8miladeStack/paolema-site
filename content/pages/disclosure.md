@@ -1,18 +1,20 @@
 ---
-title: Affiliate disclosure
-description: How PAOLEMA earns money and how that is kept separate from our recommendations.
-updated: 2026-12-09
+title: Commercial disclosure
+description: How PAOLEMA is funded, and the rules that keep money separate from our research.
+updated: 2026-12-14
 ---
 
-PAOLEMA is reader-supported. Some links on this site may be affiliate links: if you buy through them, we may earn a commission from the seller at no extra cost to you.
+PAOLEMA currently has **no sponsors, no advertisers and no affiliate links**. No company has paid for coverage, placement or a conclusion on this site.
 
-## What this means for you
+## If that changes
 
-- Commissions never affect which products we recommend or how we rank them.
-- We only link to sellers we have checked for genuine, registered products and reliable delivery.
-- Pages that contain affiliate links say so near the top.
-- We do not sell products ourselves. Any purchase is between you and the seller. See our [terms of use](/terms).
+PAOLEMA may later add affiliate links to outside sellers as a way to fund its research. If we do:
 
-## Programmes we may join
+- every page with affiliate links will say so clearly, near the top;
+- commission rates will never decide our conclusions, comparisons or rankings;
+- we will list our active programmes on this page;
+- we still will not sell products ourselves. Any purchase is between you and the seller.
 
-These may include online marketplace affiliate programmes and direct referral agreements with medical suppliers. We will list active partners here.
+## Our research rules
+
+How we research and handle evidence is explained on our [research methodology](/methodology) page. See also our [terms of use](/terms).

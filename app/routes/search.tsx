@@ -73,7 +73,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <Seo siteUrl={settings.siteUrl} siteName={settings.siteName} title={q ? `Search: ${q}` : "Search"} description="Search PAOLEMA reviews, buying guides and health updates." path="/search" noindex />
+      <Seo siteUrl={settings.siteUrl} siteName={settings.siteName} title={q ? `Search: ${q}` : "Search"} description="Search PAOLEMA research, explainers, reviews and research updates." path="/search" noindex />
       <section className={s.pageHero}>
         <div className={`container ${s.pageHeroInner}`}>
           <div className={s.pageHeroCopy}>

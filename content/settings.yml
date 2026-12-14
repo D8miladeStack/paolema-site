@@ -1,19 +1,19 @@
 siteName: PAOLEMA
 tagline: A new light for every choice.
 siteUrl: https://paolema.netlify.app
-description: Independent, research-based reviews, comparisons and buying guides for medical products.
-heroEyebrow: Independent · Research-based
-heroTitle: Buy medical devices with confidence — not guesswork.
-heroIntro: Honest reviews, side-by-side comparisons and plain-language buying guides for homes, clinics and laboratories.
+description: Independent research, explainers and evidence-aware reviews of medical equipment.
+heroEyebrow: Research · Understand · Choose better
+heroTitle: Understand medical equipment before you choose it.
+heroIntro: "Independent research on medical equipment: what it is, how it works, what the specifications mean and what the evidence does and doesn't show."
 featuredReview: ""
 trustStrip:
-  - How to check NAFDAC registration
-  - Sources cited, claims checked
-  - No sponsored rankings
-  - Every page dated & refreshed
+  - How we use evidence
+  - Sources cited, claims labelled
+  - No sponsors, no affiliate links
+  - Every page dated & corrected
 newsletter:
-  title: One honest buying brief, every fortnight
-  text: New reviews, fake-product alerts and price checks. No spam, unsubscribe anytime.
+  title: Research updates by email
+  text: New research, explainers and corrections. No spam, unsubscribe anytime.
   formAction: ""
   emailField: fields[email]
 affiliateMode: false

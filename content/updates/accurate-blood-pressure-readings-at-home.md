@@ -5,6 +5,15 @@ dek: "The right monitor, the right cuff and a few minutes of calm make the diffe
 author: paolema-editorial
 date: 2026-12-09
 lastReviewed: 2026-12-09
+researchBasis: [desk]
+evidenceKnown:
+  - "Heart organisations recommend automatic upper-arm cuff monitors over wrist and finger monitors."
+  - "A cuff that is too small tends to read high, and one that is too large tends to read low."
+  - "Free registries such as STRIDE BP and validatebp.org list monitors that passed independent validation."
+evidenceUncertain:
+  - "The accuracy of models that are not on a validation list is unproven."
+evidenceUntested:
+  - "We have not tested any blood pressure monitor model."
 sources:
   - label: "American Heart Association: Monitoring your blood pressure at home"
     url: "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"

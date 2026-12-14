@@ -11,6 +11,14 @@ keyPoints:
   - "A pulse oximeter estimates oxygen in the blood. Treat it as a guide, not a final answer."
   - "Warm, still hands, no nail polish and a steady reading give the most reliable number."
   - "How you feel matters more than any single number. Never ignore symptoms because the reading looks normal."
+researchBasis: [desk]
+evidenceKnown:
+  - "Cold fingers, movement and nail polish can reduce the accuracy of readings (US FDA)."
+  - "Some oximeters are less accurate in people with darker skin and can show oxygen levels higher than they really are (US FDA)."
+evidenceUncertain:
+  - "How much accuracy differs between low-cost fingertip models and clinical devices; regulators are still updating test requirements."
+evidenceUntested:
+  - "We have not tested any specific pulse oximeter model."
 sources:
   - label: "FDA: Pulse oximeter basics"
     url: "https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics"
@@ -53,4 +61,4 @@ Watch for changes over time rather than reacting to one reading. More importantl
 
 ## Before you buy one
 
-Check the box for a registration number and a stated accuracy figure, and prefer models sold as medical devices rather than for "sports" or "wellness" use. The NAFDAC check below shows how to verify a registration number.
+Check the box for a registration number and a stated accuracy figure, and prefer models sold as medical devices rather than for "sports" or "wellness" use. The regulatory check below shows how to verify a registration number.

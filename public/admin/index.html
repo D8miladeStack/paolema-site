@@ -34,10 +34,10 @@
             h("h1", {}, get("title") || "Untitled"),
             get("dek") ? h("p", { className: "pv-dek" }, get("dek")) : null,
             picks && picks.size ? h("section", { className: "pv-panel" },
-              h("h2", {}, "Our picks at a glance"),
+              h("h2", {}, "Models discussed"),
               picks.map(function (p, i) {
                 return h("div", { className: "pv-pick", key: i },
-                  h("span", { className: "pv-badge" }, p.get("badge")),
+                  p.get("badge") ? h("span", { className: "pv-badge" }, p.get("badge")) : null,
                   h("strong", {}, p.get("name")),
                   h("span", {}, p.get("why")));
               })) : null,

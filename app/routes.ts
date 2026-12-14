@@ -31,8 +31,7 @@ export default [
   route("search", "routes/search.tsx"),
 
   route("about", "routes/page.tsx", { id: "page-about" }),
-  route("how-we-review", "routes/page.tsx", { id: "page-how-we-review" }),
-  route("editorial-policy", "routes/page.tsx", { id: "page-editorial-policy" }),
+  route("methodology", "routes/page.tsx", { id: "page-methodology" }),
   route("disclosure", "routes/page.tsx", { id: "page-disclosure" }),
   route("privacy", "routes/page.tsx", { id: "page-privacy" }),
   route("medical-disclaimer", "routes/page.tsx", { id: "page-medical-disclaimer" }),

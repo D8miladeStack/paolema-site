@@ -6,8 +6,8 @@ import s from "./layout.module.css";
 
 const NAV = [
   { to: "/reviews", label: "Reviews" },
-  { to: "/guides", label: "Buying guides" },
-  { to: "/updates", label: "Health updates" },
+  { to: "/guides", label: "Explainers" },
+  { to: "/updates", label: "Research updates" },
   { to: "/category/diagnostic", label: "Categories", match: "/category" },
   { to: "/about", label: "About us" },
 ];
@@ -62,7 +62,7 @@ export function SiteHeader({ siteName }: { siteName: string }) {
               <label htmlFor="header-q" className="visually-hidden">
                 Search reviews and guides
               </label>
-              <input id="header-q" name="q" type="search" placeholder="Search reviews & guides" />
+              <input id="header-q" name="q" type="search" placeholder="Search research" />
             </Form>
             <a href="#newsletter" className={`btn btn--primary ${s.subscribe}`} onClick={() => setOpen(false)}>
               Subscribe

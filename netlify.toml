@@ -27,4 +27,15 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# The two older method pages were merged into the Research Methodology page.
+[[redirects]]
+  from = "/how-we-review"
+  to = "/methodology"
+  status = 301
+
+[[redirects]]
+  from = "/editorial-policy"
+  to = "/methodology"
+  status = 301
+
 # Unknown URLs get the pre-rendered 404.html automatically (no redirect rule needed).

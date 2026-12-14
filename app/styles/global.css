@@ -269,6 +269,25 @@ input {
   border-left: 4px solid var(--cyan);
   color: var(--muted);
 }
+.prose blockquote.claim {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--on-navy-muted);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink-soft);
+}
+.prose blockquote.claim p {
+  margin: 0.4em 0 0;
+}
+.claim-label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .prose img {
   border-radius: var(--radius);
 }

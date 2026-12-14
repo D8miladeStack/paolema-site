@@ -70,8 +70,8 @@ fs.writeFileSync(
 const esc = (s) => String(s ?? "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]);
 const feedItems = [
   ["reviews", "/reviews", "Review"],
-  ["guides", "/guides", "Buying guide"],
-  ["updates", "/updates", "Health update"],
+  ["guides", "/guides", "Explainer"],
+  ["updates", "/updates", "Research update"],
 ]
   .flatMap(([folder, prefix, kind]) => {
     const dir = path.join(CONTENT, folder);

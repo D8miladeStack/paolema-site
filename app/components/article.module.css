@@ -477,3 +477,82 @@
   line-height: 1.55;
   color: var(--muted);
 }
+
+/* ---------- evidence label (under the title) ---------- */
+.evidenceLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 14px 0 0;
+  font-size: var(--fs-xs);
+}
+.evidenceChip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+.evidenceChipMuted {
+  background: var(--line-soft);
+  color: var(--muted);
+}
+.evidenceMeta {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.evidenceMeta:hover {
+  text-decoration: underline;
+}
+
+/* ---------- what the evidence shows ---------- */
+.evidenceBox {
+  margin: var(--gap-6, 32px) 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.evidenceTitle {
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--fs-md);
+}
+.evidenceCols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.evidenceCol {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+}
+.evidenceCol + .evidenceCol {
+  border-left: 1px solid var(--line);
+}
+.evidenceColTitle {
+  margin: 0 0 6px;
+  font-size: var(--fs-sm);
+}
+.evidenceCol ul {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.evKnown {
+  color: var(--good-ink);
+}
+.evUncertain {
+  color: var(--note-ink);
+}
+.evUntested {
+  color: var(--muted);
+}

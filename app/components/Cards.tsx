@@ -102,12 +102,14 @@ export function CategoryTile({ c, active }: { c: Category; active?: boolean }) {
 export function TrustStrip({ items }: { items: string[] }) {
   const icons = ["shield", "person", "plus-box", "clock"] as const;
   return (
-    <section className={s.trust} aria-label="Why readers trust us">
+    <section className={s.trust} aria-label="How PAOLEMA researches">
       <ul className={`container ${s.trustList}`}>
         {items.map((t, i) => (
           <li key={t}>
-            <Icon name={icons[i % icons.length]} size={20} />
-            {t}
+            <Link to="/methodology" className={s.trustLink}>
+              <Icon name={icons[i % icons.length]} size={20} />
+              {t}
+            </Link>
           </li>
         ))}
       </ul>

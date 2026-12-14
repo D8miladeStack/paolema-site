@@ -15,7 +15,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
             <LogoMark className={s.footerMark} height={36} />
             <span className={s.footerWord}>{settings.siteName}</span>
           </span>
-          <p>Independent research for buyers of medical products.</p>
+          <p>Independent research on medical equipment.</p>
           <p className={s.footerTagline}>{settings.tagline}</p>
           {social.length > 0 && (
             <ul className={s.social}>
@@ -40,16 +40,15 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
         <nav aria-label="Read" className={s.footerCol}>
           <span className={s.footerHead}>Read</span>
           <Link to="/reviews">Reviews</Link>
-          <Link to="/guides">Buying guides</Link>
-          <Link to="/updates">Health updates</Link>
+          <Link to="/guides">Explainers</Link>
+          <Link to="/updates">Research updates</Link>
           <Link to="/search">Search</Link>
           <a href="/feed.xml">RSS feed</a>
         </nav>
         <nav aria-label="Trust" className={s.footerCol}>
           <span className={s.footerHead}>Trust</span>
-          <Link to="/how-we-review">How we review</Link>
-          <Link to="/editorial-policy">Editorial policy</Link>
-          <Link to="/disclosure">Affiliate disclosure</Link>
+          <Link to="/methodology">How we research</Link>
+          <Link to="/disclosure">Commercial disclosure</Link>
           <Link to="/medical-disclaimer">Medical disclaimer</Link>
         </nav>
         <nav aria-label="Company" className={s.footerCol}>

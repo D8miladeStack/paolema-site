@@ -7,6 +7,8 @@ import {
   ComparisonTable,
   DisclosureNote,
   Corrections,
+  EvidenceBox,
+  EvidenceLabel,
   FaqList,
   hasLiveSellers,
   HowWeTested,
@@ -20,11 +22,11 @@ import {
 } from "~/components/ArticleBlocks";
 import { Media } from "~/components/Cards";
 import { ShareLinks } from "~/components/Contact";
-import { NafdacCheck } from "~/components/NafdacCheck";
+import { RegulatoryCheck } from "~/components/RegulatoryCheck";
 import { NewsletterForm } from "~/components/NewsletterForm";
 import { Seo } from "~/components/Seo";
 import { getArticle, getArticles, getCategory, summary } from "~/lib/content.server";
-import { absoluteUrl, requestPath } from "~/lib/format";
+import { absoluteUrl, formatDate, requestPath } from "~/lib/format";
 import type { ArticleKind } from "~/lib/types";
 import { KIND_LABEL, KIND_PATH } from "~/lib/types";
 import { useRootData } from "~/root";
@@ -116,6 +118,7 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
           <h1>{a.title}</h1>
           {a.dek && <p className={s.articleDek}>{a.dek}</p>}
           <Byline a={a} />
+          <EvidenceLabel a={a} />
         </header>
 
         <div className={s.articleLayout}>
@@ -125,8 +128,8 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
             )}
 
             {hasLiveSellers(a, settings) && <DisclosureNote />}
-            {a.nafdacChecked && (
-              <p className={s.nafdacNote}>NAFDAC registration of the recommended products was checked on {a.lastReviewed}.</p>
+            {a.regChecked && (
+              <p className={s.nafdacNote}>The regulatory status of every model discussed was checked on {formatDate(a.lastReviewed)}.</p>
             )}
 
             {a.picks.length > 0 && <PicksBox picks={a.picks} affiliateMode={settings.affiliateMode} />}
@@ -137,7 +140,8 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
 
             {a.comparison && <ComparisonTable data={a.comparison} />}
             {(a.pros.length > 0 || a.cons.length > 0) && <ProsCons pros={a.pros} cons={a.cons} />}
-            {a.kind !== "update" && <NafdacCheck picks={a.picks} />}
+            <EvidenceBox evidence={a.evidence} />
+            {a.kind !== "update" && <RegulatoryCheck picks={a.picks} />}
             {a.kind === "review" && <WhereToBuy a={a} settings={settings} />}
             {a.faqs.length > 0 && <FaqList faqs={a.faqs} />}
             {a.sources.length > 0 && <Sources sources={a.sources} />}
@@ -167,8 +171,8 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
             <div className={s.sticky}>
               <Toc headings={a.headings} />
               <div className={s.sideNewsletter}>
-                <strong>Get the buying brief</strong>
-                <span>New reviews and fake-product alerts, every fortnight.</span>
+                <strong>Research updates by email</strong>
+                <span>New research and corrections. No spam.</span>
                 <NewsletterForm newsletter={settings.newsletter} variant="stack" />
               </div>
               {related.length > 0 && (

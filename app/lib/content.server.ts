@@ -16,6 +16,7 @@ import type {
   Category,
   Heading,
   Page,
+  ResearchBasis,
   Settings,
 } from "./types";
 import { KIND_PATH } from "./types";
@@ -91,6 +92,18 @@ function markdown(src: string): { html: string; headings: Heading[] } {
         if (!src) return escapeHtml(token.text);
         return `<img src="${escapeHtml(img(src, 1200) ?? src)}" alt="${escapeHtml(token.text)}" loading="lazy" decoding="async" />`;
       },
+      blockquote(this: { parser: { parse(t: Tokens.Generic[]): string } }, token: Tokens.Blockquote) {
+        const inner = this.parser.parse(token.tokens);
+        // A quote that starts with "Manufacturer claim:" is shown as a labelled claim box, so readers can tell
+        // a maker's statement from independently established facts (Research Methodology).
+        const claim = /^[*_\s]*manufacturer claim[*_\s]*:/i.test(token.text.trim());
+        return claim
+          ? `<blockquote class="claim"><span class="claim-label">Manufacturer claim · not independently verified</span>${inner.replace(
+              /^(<p>)\s*(?:<(?:strong|em)>)?\s*manufacturer claim\s*:?\s*(?:<\/(?:strong|em)>)?\s*:?\s*/i,
+              "$1",
+            )}</blockquote>\n`
+          : `<blockquote>${inner}</blockquote>\n`;
+      },
       html(token: Tokens.HTML | Tokens.Tag) {
         return escapeHtml(token.text);
       },
@@ -108,6 +121,10 @@ function iso(value: unknown): string {
 
 function readMinutes(text: string): number {
   return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+}
+
+function strings(v: unknown): string[] {
+  return arr<unknown>(v).map((x) => String(x ?? "").trim()).filter(Boolean);
 }
 
 function arr<T>(v: unknown): T[] {
@@ -223,7 +240,8 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
     name: p.name ?? "",
     why: p.why ?? "",
     image: p.image || undefined,
-    nafdacNumber: p.nafdacNumber || undefined,
+    regulator: p.regulator ? String(p.regulator) : p.nafdacNumber ? "NAFDAC" : undefined,
+    regNumber: p.regNumber ? String(p.regNumber) : p.nafdacNumber ? String(p.nafdacNumber) : undefined,
     sellers: arr<any>(p.sellers).map((s) => ({
       name: s.name ?? "",
       url: safeWebUrl(s.url),
@@ -239,11 +257,14 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
 
   // Section headings the page renders itself, added to the table of contents.
   const toc: Heading[] = [];
-  if (picks.length) toc.push({ id: "our-picks", text: "Our picks at a glance" });
+  if (picks.length) toc.push({ id: "our-picks", text: "Models discussed" });
   if (tested || arr(d.criteria).length) toc.push({ id: "how-we-tested", text: "How we chose" });
   toc.push(...headings);
   if (comparison) toc.push({ id: "comparison", text: "Side-by-side comparison" });
   if (arr(d.pros).length || arr(d.cons).length) toc.push({ id: "pros-and-cons", text: "Pros and cons" });
+  if (strings(d.evidenceKnown).length || strings(d.evidenceUncertain).length || strings(d.evidenceUntested).length)
+    toc.push({ id: "what-the-evidence-shows", text: "What the evidence shows" });
+  if (kind !== "update") toc.push({ id: "check-regulatory-status", text: "Check the regulatory status" });
   if (arr(d.faqs).length) toc.push({ id: "faqs", text: "Frequently asked questions" });
 
   return {
@@ -269,7 +290,16 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
     reviewerProfile: getAuthor(d.reviewer),
     seoTitle: d.seoTitle || undefined,
     seoDescription: d.seoDescription || undefined,
-    nafdacChecked: Boolean(d.nafdacChecked),
+    regChecked: Boolean(d.regChecked ?? d.nafdacChecked),
+    researchBasis: (() => {
+      const basis = arr<string>(d.researchBasis).filter((b): b is ResearchBasis => b === "desk" || b === "hands-on" || b === "lab");
+      return basis.length ? basis : (["desk"] as ResearchBasis[]);
+    })(),
+    evidence: {
+      known: strings(d.evidenceKnown),
+      uncertain: strings(d.evidenceUncertain),
+      untested: strings(d.evidenceUntested),
+    },
     picks,
     howWeTestedHtml: tested,
     criteria: arr(d.criteria),

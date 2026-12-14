@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { formatDate, initials, img } from "~/lib/format";
 import type { Article, Author, Comparison, Faq, Heading, Pick, Settings } from "~/lib/types";
+import { RESEARCH_BASIS_LABEL } from "~/lib/types";
 import { Icon } from "./Icon";
 import s from "./article.module.css";
 
@@ -69,12 +70,62 @@ export function Byline({ a }: { a: Article }) {
   );
 }
 
+/**
+ * Evidence label under the title: how the article was researched, whether it was tested hands-on, and when it was last
+ * reviewed (PAOLEMA trust promise: say where information came from and what has not been tested).
+ */
+export function EvidenceLabel({ a }: { a: Article }) {
+  const handsOn = a.researchBasis.includes("hands-on") || a.researchBasis.includes("lab");
+  return (
+    <p className={s.evidenceLabel} data-pagefind-ignore>
+      {a.researchBasis.map((b) => (
+        <span key={b} className={s.evidenceChip}>
+          {RESEARCH_BASIS_LABEL[b]}
+        </span>
+      ))}
+      {!handsOn && <span className={`${s.evidenceChip} ${s.evidenceChipMuted}`}>Not hands-on tested</span>}
+      <Link to="/methodology" className={s.evidenceMeta}>
+        How we research →
+      </Link>
+    </p>
+  );
+}
+
+/** "What the evidence shows": what is known, what remains uncertain, and what PAOLEMA has not tested. */
+export function EvidenceBox({ evidence }: { evidence: Article["evidence"] }) {
+  const cols = [
+    { key: "known", title: "What we know", items: evidence.known, tone: s.evKnown },
+    { key: "uncertain", title: "Still uncertain", items: evidence.uncertain, tone: s.evUncertain },
+    { key: "untested", title: "Not tested by us", items: evidence.untested, tone: s.evUntested },
+  ].filter((c) => c.items.length > 0);
+  if (!cols.length) return null;
+  return (
+    <section id="what-the-evidence-shows" className={s.evidenceBox} aria-labelledby="evidence-title">
+      <h2 id="evidence-title" className={s.evidenceTitle}>
+        What the evidence shows
+      </h2>
+      <div className={s.evidenceCols}>
+        {cols.map((c) => (
+          <div key={c.key} className={s.evidenceCol}>
+            <h3 className={`${s.evidenceColTitle} ${c.tone}`}>{c.title}</h3>
+            <ul>
+              {c.items.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** True only when this page actually shows seller links (affiliate mode on and at least one pick has sellers). */
 export function hasLiveSellers(a: Article, settings: Settings): boolean {
   return settings.affiliateMode && a.picks.some((p) => p.sellers?.length);
 }
 
-/** Shown only on pages that contain affiliate links. Until then the footer's Affiliate disclosure page covers the site. */
+/** Shown only on pages that contain affiliate links. Until then the Commercial disclosure page covers the site. */
 export function DisclosureNote() {
   return (
     <aside className={s.disclosure}>
@@ -106,16 +157,20 @@ export function PicksBox({ picks, affiliateMode }: { picks: Pick[]; affiliateMod
   return (
     <section id="our-picks" className={s.panel} aria-labelledby="our-picks-title">
       <h2 id="our-picks-title" className={s.panelTitle}>
-        Our picks at a glance
+        Models discussed
       </h2>
       {picks.map((p, i) => (
         <div key={i} className={s.pick}>
           <span className={s.pickThumb}>{p.image ? <img src={img(p.image, 240)} alt="" loading="lazy" /> : <Icon name="diagnostic" size={30} strokeWidth={1.4} />}</span>
           <span className={s.pickText}>
-            <span className={s.pickBadge}>{p.badge}</span>
+            {p.badge && <span className={s.pickBadge}>{p.badge}</span>}
             <span className={s.pickName}>{p.name}</span>
             <span className={s.pickWhy}>{p.why}</span>
-            {p.nafdacNumber && <span className={s.pickNafdac}>NAFDAC reg. no. {p.nafdacNumber}</span>}
+            {p.regNumber && (
+              <span className={s.pickNafdac}>
+                {p.regulator ? `${p.regulator} reg. no.` : "Reg. no."} {p.regNumber}
+              </span>
+            )}
           </span>
           {affiliateMode && p.sellers?.length ? <SellerLinks pick={p} /> : null}
         </div>
@@ -265,7 +320,7 @@ export function Sources({ sources }: { sources: { label: string; url: string }[]
   return (
     <section className={s.block} aria-labelledby="sources-title">
       <h2 id="sources-title" className={s.smallH}>
-        Sources
+        References
       </h2>
       <ul className={s.sources}>
         {sources.map((x, i) => (
