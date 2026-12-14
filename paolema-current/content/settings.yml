@@ -1,0 +1,35 @@
+siteName: PAOLEMA
+tagline: A new light for every choice.
+siteUrl: https://paolema.netlify.app
+description: Independent, research-based reviews, comparisons and buying guides for medical products.
+heroEyebrow: Independent · Research-based
+heroTitle: Buy medical devices with confidence — not guesswork.
+heroIntro: Honest reviews, side-by-side comparisons and plain-language buying guides for homes, clinics and laboratories.
+featuredReview: ""
+trustStrip:
+  - How to check NAFDAC registration
+  - Sources cited, claims checked
+  - No sponsored rankings
+  - Every page dated & refreshed
+newsletter:
+  title: One honest buying brief, every fortnight
+  text: New reviews, fake-product alerts and price checks. No spam, unsubscribe anytime.
+  formAction: ""
+  emailField: fields[email]
+affiliateMode: false
+ga4Id: ""
+cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
+social:
+  - label: YouTube
+    url: ""
+  - label: Instagram
+    url: ""
+  - label: TikTok
+    url: ""
+  - label: Pinterest
+    url: ""
+contact:
+  email: "paolemahq@gmail.com"
+  whatsapp: "+234 802 383 5697"
+  whatsappMessage: "Hello PAOLEMA, I have a question."
+  whatsappChannel: ""
