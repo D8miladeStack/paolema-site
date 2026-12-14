@@ -1,12 +1,19 @@
-# Weekly pull requests when a package the site uses has an update or a known security problem.
+# Monthly pull requests when a package the site uses has an update or a known security problem.
+# Updates are grouped into one pull request, so merging them costs one Netlify deploy (15 of the 300 free monthly credits).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
