@@ -1,10 +1,12 @@
 siteName: PAOLEMA
 tagline: A new light for every choice.
 siteUrl: https://paolema.netlify.app
-description: Independent research, explainers and evidence-aware reviews of medical equipment.
+description: Independent research, explainers and evidence-aware reviews of
+  medical equipment.
 heroEyebrow: Research · Understand · Choose better
 heroTitle: Understand medical equipment before you choose it.
-heroIntro: "Independent research on medical equipment: what it is, how it works, what the specifications mean and what the evidence does and doesn't show."
+heroIntro: "Independent research on medical equipment: what it is, how it works,
+  what the specifications mean and what the evidence does and doesn't show."
 featuredReview: ""
 trustStrip:
   - How we use evidence
@@ -16,21 +18,26 @@ newsletter:
   text: New research, explainers and corrections. No spam, unsubscribe anytime.
   formAction: ""
   emailField: fields[email]
-affiliateMode: false
 features:
   comments: true
-  library: false
-  glossary: false
-  voting: false
-  saveForLater: false
-  feedback: false
-  emailUpdates: false
+  library: true
+  glossary: true
+  voting: true
+  saveForLater: true
+  feedback: true
+  emailUpdates: true
   readingProgress: true
 community:
-  supabaseUrl: "https://eiwsdymefjdumngenmal.supabase.co"
-  supabaseKey: "sb_publishable_vc_YPizNmpMObTExVKe-GQ_0fzzsZzk"
+  supabaseUrl: https://eiwsdymefjdumngenmal.supabase.co
+  supabaseKey: sb_publishable_vc_YPizNmpMObTExVKe-GQ_0fzzsZzk
+affiliateMode: true
+cfAnalyticsToken: de74faef56d249719909dfc95b17ab80
 ga4Id: ""
-cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
+contact:
+  email: paolemahq@gmail.com
+  whatsapp: +234 802 383 5697
+  whatsappMessage: Hello PAOLEMA, I have a question.
+  whatsappChannel: ""
 social:
   - label: YouTube
     url: ""
@@ -40,8 +47,3 @@ social:
     url: ""
   - label: Pinterest
     url: ""
-contact:
-  email: "paolemahq@gmail.com"
-  whatsapp: "+234 802 383 5697"
-  whatsappMessage: "Hello PAOLEMA, I have a question."
-  whatsappChannel: ""
