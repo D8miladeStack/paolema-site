@@ -23,9 +23,13 @@ import {
 import { Media } from "~/components/Cards";
 import { ShareLinks } from "~/components/Contact";
 import { RegulatoryCheck } from "~/components/RegulatoryCheck";
+import { RequestPrompt } from "~/components/Research";
+import { SaveButton } from "~/components/SaveForLater";
+import { FeedbackBox } from "~/components/Engagement";
+import { Comments } from "~/components/Comments";
 import { NewsletterForm } from "~/components/NewsletterForm";
 import { Seo } from "~/components/Seo";
-import { getArticle, getArticles, getCategory, summary } from "~/lib/content.server";
+import { addGlossaryPopups, getArticle, getArticles, getCategory, getGlossary, getSettings, summary } from "~/lib/content.server";
 import { absoluteUrl, formatDate, requestPath } from "~/lib/format";
 import type { ArticleKind } from "~/lib/types";
 import { KIND_LABEL, KIND_PATH } from "~/lib/types";
@@ -46,7 +50,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     .filter((a) => a.url !== article.url && (article.category ? a.category === article.category : a.kind === article.kind))
     .slice(0, 3)
     .map(summary);
-  return { article, category, related };
+  const html = getSettings().features.glossary ? addGlossaryPopups(article.html, getGlossary()) : article.html;
+  return { article: { ...article, html }, category, related };
 }
 
 export default function ArticlePage({ loaderData }: Route.ComponentProps) {
@@ -108,7 +113,7 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
         type="article"
         jsonLd={jsonLd}
       />
-      <ReadingProgress />
+      {settings.features.readingProgress && <ReadingProgress />}
 
       <article className={`container ${s.article}`}>
         <Breadcrumbs items={crumbs} />
@@ -119,6 +124,7 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
           {a.dek && <p className={s.articleDek}>{a.dek}</p>}
           <Byline a={a} />
           <EvidenceLabel a={a} />
+          {settings.features.saveForLater && <SaveButton url={a.url} title={a.title} label={KIND_LABEL[a.kind]} />}
         </header>
 
         <div className={s.articleLayout}>
@@ -160,6 +166,9 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
             </p>
 
             <ShareLinks title={a.title} url={url} label={KIND_LABEL[a.kind].toLowerCase()} />
+            {settings.features.feedback && settings.community && <FeedbackBox cfg={settings.community} article={a.url} />}
+            <RequestPrompt />
+            {settings.features.comments && settings.community && <Comments cfg={settings.community} article={a.url} />}
 
             <div className={s.authorRow} data-pagefind-ignore>
               {a.authorProfile && <AuthorBox person={a.authorProfile} label="Written by" />}
@@ -170,11 +179,13 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
           <aside className={s.articleAside} data-pagefind-ignore>
             <div className={s.sticky}>
               <Toc headings={a.headings} />
-              <div className={s.sideNewsletter}>
-                <strong>Research updates by email</strong>
-                <span>New research and corrections. No spam.</span>
-                <NewsletterForm newsletter={settings.newsletter} variant="stack" />
-              </div>
+              {settings.features.emailUpdates && (
+                <div className={s.sideNewsletter}>
+                  <strong>Research updates by email</strong>
+                  <span>New research and corrections. No spam.</span>
+                  <NewsletterForm newsletter={settings.newsletter} variant="stack" />
+                </div>
+              )}
               {related.length > 0 && (
                 <nav aria-label="Related" className={s.related}>
                   <span className={s.sideLabel}>Related</span>

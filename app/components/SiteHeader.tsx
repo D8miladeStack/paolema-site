@@ -4,11 +4,11 @@ import { Icon } from "./Icon";
 import { LogoMark } from "./LogoMark";
 import s from "./layout.module.css";
 
-const NAV = [
+const NAV: { to: string; label: string; match?: string }[] = [
   { to: "/reviews", label: "Reviews" },
   { to: "/guides", label: "Explainers" },
   { to: "/updates", label: "Research updates" },
-  { to: "/category/diagnostic", label: "Categories", match: "/category" },
+  { to: "/research-pipeline", label: "Coming up" },
   { to: "/about", label: "About us" },
 ];
 
@@ -21,7 +21,7 @@ export function Logo({ siteName }: { siteName: string }) {
   );
 }
 
-export function SiteHeader({ siteName }: { siteName: string }) {
+export function SiteHeader({ siteName, showSubscribe = false }: { siteName: string; showSubscribe?: boolean }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
@@ -64,9 +64,11 @@ export function SiteHeader({ siteName }: { siteName: string }) {
               </label>
               <input id="header-q" name="q" type="search" placeholder="Search research" />
             </Form>
-            <a href="#newsletter" className={`btn btn--primary ${s.subscribe}`} onClick={() => setOpen(false)}>
-              Subscribe
-            </a>
+            {showSubscribe && (
+              <a href="#newsletter" className={`btn btn--primary ${s.subscribe}`} onClick={() => setOpen(false)}>
+                Subscribe
+              </a>
+            )}
           </div>
         </div>
       </div>

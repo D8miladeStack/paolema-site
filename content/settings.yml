@@ -17,6 +17,18 @@ newsletter:
   formAction: ""
   emailField: fields[email]
 affiliateMode: false
+features:
+  comments: true
+  library: false
+  glossary: false
+  voting: false
+  saveForLater: false
+  feedback: false
+  emailUpdates: false
+  readingProgress: true
+community:
+  supabaseUrl: "https://eiwsdymefjdumngenmal.supabase.co"
+  supabaseKey: "sb_publishable_vc_YPizNmpMObTExVKe-GQ_0fzzsZzk"
 ga4Id: ""
 cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
 social:

@@ -32,6 +32,8 @@ PAOLEMA is an independent medical-equipment research publication. We want to be 
 - **We do not accuse named sellers or brands without evidence.** Where we report that a product or seller is counterfeit or unsafe, we link to the evidence, such as a regulator's safety notice.
 - **We are not affiliated with the brands we review** unless we say so on the page. Brand names and trademarks belong to their owners and are used only to identify products.
 
+Comments, questions and research requests must follow our [community guidelines](/community-guidelines).
+
 If you believe any page falls short of these standards, [contact us](/contact) and we will review it promptly.
 
 ## Third-party websites

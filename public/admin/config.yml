@@ -267,6 +267,52 @@ collections:
           - { label: What changed, name: note, widget: string }
 
   # ------------------------------------------------------------------ Categories
+  # ------------------------------------------------------------------ Glossary
+  - name: glossary
+    label: Glossary
+    label_singular: Glossary term
+    description: "Terms shown on /glossary and as pop-ups at their first mention in articles (when the Glossary feature is switched on)."
+    folder: content/glossary
+    create: true
+    slug: "{{slug}}"
+    identifier_field: term
+    summary: "{{term}}"
+    fields:
+      - { label: Term, name: term, widget: string }
+      - { label: Other forms, name: aliases, widget: list, required: false, hint: "Other spellings or plurals that should also show the pop-up, e.g. SpO2, oxygen saturation." }
+      - { label: Short definition, name: short, widget: text, hint: "One or two plain sentences. Shown in the pop-up and on the glossary page." }
+      - { label: Longer explanation (optional), name: body, widget: markdown, required: false }
+
+  # ------------------------------------------------------------------ Research pipeline
+  - name: pipeline
+    label: Research pipeline
+    description: "Topics shown under \"Coming up next\" on the home page and on the Research pipeline page. Drag topics to reorder them: the first ones not yet published appear on the home page."
+    files:
+      - name: pipeline
+        label: Research pipeline
+        file: content/pipeline.yml
+        fields:
+          - label: Topics
+            name: topics
+            widget: list
+            summary: "{{fields.status}} · {{fields.title}}"
+            hint: "Backlog topics stay private. Statuses show progress, not publication dates."
+            fields:
+              - { label: Topic title, name: title, widget: string }
+              - { label: One-line summary, name: summary, widget: string, required: false }
+              - { label: Category, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+              - label: Status
+                name: status
+                widget: select
+                default: planned
+                options:
+                  - { label: "Backlog (hidden from the site)", value: backlog }
+                  - { label: Planned, value: planned }
+                  - { label: In research, value: research }
+                  - { label: Under review, value: review }
+                  - { label: Published, value: published }
+              - { label: Published article address, name: article, widget: string, required: false, hint: "When the status is Published, paste the article's address, e.g. /guides/how-to-spot-a-fake-glucometer. The topic then links to it." }
+
   - name: categories
     label: Categories
     label_singular: Category
@@ -344,6 +390,27 @@ collections:
               - { label: Text, name: text, widget: text }
               - { label: Form URL from MailerLite or Brevo, name: formAction, widget: string, required: false, hint: "Paste the form's action URL. Leave blank until the newsletter is set up." }
               - { label: Email field name, name: emailField, widget: string, default: "fields[email]", hint: "MailerLite: fields[email] · Brevo: EMAIL" }
+          - label: Features
+            name: features
+            widget: object
+            hint: "Switch features on or off. Off: their pages, links and buttons don't appear on the site."
+            fields:
+              - { label: "Comments and questions on articles", name: comments, widget: boolean, default: true, hint: "Moderate comments at /admin/comments (the Comments button at the top of this admin)." }
+              - { label: "Research Library (/library)", name: library, widget: boolean, default: false, hint: "Every article in one page, filterable by type and category, with search." }
+              - { label: "Glossary (/glossary and term pop-ups in articles)", name: glossary, widget: boolean, default: false, hint: "Add terms under Glossary in the left menu first." }
+              - { label: "Request voting on the research pipeline", name: voting, widget: boolean, default: false, hint: "\"I want this\" button on planned topics. Totals appear on the Comments screen." }
+              - { label: "Save for later (bookmark + /saved)", name: saveForLater, widget: boolean, default: false, hint: "Saved in each reader's own browser. No accounts." }
+              - { label: "\"Was this useful?\" feedback on articles", name: feedback, widget: boolean, default: false, hint: "Results and notes appear on the Comments screen." }
+              - { label: "Email research updates (signup forms)", name: emailUpdates, widget: boolean, default: false, hint: "Turn on only after the newsletter form URL is set below; until then the signup forms and Subscribe button stay hidden." }
+              - { label: "Reading progress bar on articles", name: readingProgress, widget: boolean, default: true }
+          - label: Comments database (Supabase)
+            name: community
+            widget: object
+            collapsed: true
+            hint: "Public connection details only. Never paste a secret or service_role key here."
+            fields:
+              - { label: Project URL, name: supabaseUrl, widget: string, required: false, hint: "e.g. https://abcd1234.supabase.co" }
+              - { label: Publishable key, name: supabaseKey, widget: string, required: false, hint: "Starts with sb_publishable_" }
           - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: no seller links, affiliate note or Where to buy section appear. On: sellers added to picks are shown with the disclosure label." }
           - { label: Cloudflare Web Analytics token (recommended), name: cfAnalyticsToken, widget: string, required: false, hint: "Cookie-free visitor counts, no cookie banner needed. Free at dash.cloudflare.com → Web Analytics → Add a site → copy the token from the snippet." }
           - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX. Uses cookies: if you turn this on, add a cookie notice and mention it in the privacy policy." }

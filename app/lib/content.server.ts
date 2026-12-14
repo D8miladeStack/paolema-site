@@ -15,7 +15,10 @@ import type {
   Author,
   Category,
   Heading,
+  Features,
+  GlossaryTerm,
   Page,
+  PipelineTopic,
   ResearchBasis,
   Settings,
 } from "./types";
@@ -123,6 +126,21 @@ function readMinutes(text: string): number {
   return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
 }
 
+/** Feature switches. Missing switches are off, except the reading progress bar, which was already live. */
+export function readFeatures(f: any): Features {
+  const on = (k: string, fallback = false) => (f && typeof f[k] === "boolean" ? f[k] : fallback);
+  return {
+    comments: on("comments"),
+    library: on("library"),
+    glossary: on("glossary"),
+    voting: on("voting"),
+    saveForLater: on("saveForLater"),
+    feedback: on("feedback"),
+    emailUpdates: on("emailUpdates"),
+    readingProgress: on("readingProgress", true),
+  };
+}
+
 function strings(v: unknown): string[] {
   return arr<unknown>(v).map((x) => String(x ?? "").trim()).filter(Boolean);
 }
@@ -174,6 +192,15 @@ export function getSettings(): Settings {
       emailField: d.newsletter?.emailField || "email",
     },
     affiliateMode: Boolean(d.affiliateMode),
+    features: readFeatures(d.features),
+    community: (() => {
+      const url = String(d.community?.supabaseUrl ?? "").trim().replace(/\/$/, "");
+      const key = String(d.community?.supabaseKey ?? "").trim();
+      // Only a Supabase project URL and a publishable (public) key are accepted, never a secret key.
+      if (!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url)) return undefined;
+      if (!/^(sb_publishable_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_.-]+)$/.test(key) || key.startsWith("sb_secret_")) return undefined;
+      return { supabaseUrl: url, supabaseKey: key };
+    })(),
     cfAnalyticsToken: /^[a-f0-9]{32}$/i.test(String(d.cfAnalyticsToken ?? "").trim()) ? String(d.cfAnalyticsToken).trim() : undefined,
     ga4Id: /^G-[A-Z0-9]{4,20}$/.test(String(d.ga4Id ?? "").trim()) ? String(d.ga4Id).trim() : undefined,
     social: arr<any>(d.social).map((x) => ({ label: String(x?.label ?? ""), url: safeWebUrl(x?.url) })),
@@ -187,6 +214,35 @@ export function getSettings(): Settings {
     },
   };
   return settingsCache;
+}
+
+/**
+ * Research pipeline topics from content/pipeline.yml, in the editor's order. Backlog topics are private and never
+ * leave the build. A published topic links to its article only when that article exists and is not a draft.
+ */
+export function getPipeline(): PipelineTopic[] {
+  const file = path.join(ROOT, "pipeline.yml");
+  if (!fs.existsSync(file)) return [];
+  const d = matter(`---\n${fs.readFileSync(file, "utf8")}\n---`).data as Record<string, any>;
+  const live = new Set(getAllSummaries().map((a) => a.url));
+  const categories = getCategories();
+  const statuses = ["planned", "research", "review", "published"] as const;
+  return arr<any>(d.topics)
+    .map((t): PipelineTopic | undefined => {
+      const status = statuses.find((x) => x === t?.status);
+      const title = String(t?.title ?? "").trim();
+      if (!status || !title) return undefined;
+      const url = String(t?.article ?? "").trim().replace(/\/$/, "");
+      return {
+        key: slugify(title).slice(0, 120) || "topic",
+        title,
+        summary: String(t?.summary ?? "").trim(),
+        status,
+        categoryName: categories.find((c) => c.slug === t?.category)?.name,
+        url: status === "published" && live.has(url) ? url : undefined,
+      };
+    })
+    .filter((t): t is PipelineTopic => Boolean(t));
 }
 
 export function getCategories(): Category[] {
@@ -336,6 +392,90 @@ export function getAllSummaries(): ArticleSummary[] {
 
 export function getArticle(kind: ArticleKind, slug: string): Article | undefined {
   return getArticles(kind).find((a) => a.slug === slug);
+}
+
+/* ---------- glossary ---------- */
+
+let glossaryCache: GlossaryTerm[] | undefined;
+
+/** Glossary terms from content/glossary, alphabetical, each with the published articles that mention it. */
+export function getGlossary(): GlossaryTerm[] {
+  if (glossaryCache) return glossaryCache;
+  const dir = path.join(ROOT, "glossary");
+  if (!fs.existsSync(dir)) return (glossaryCache = []);
+  const articles = (["review", "guide", "update"] as ArticleKind[]).flatMap((k) => getArticles(k));
+  glossaryCache = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const { data, content } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
+      const term = String(data.term ?? "").trim();
+      const aliases = strings(data.aliases);
+      const names = [term, ...aliases].filter(Boolean);
+      return {
+        slug: f.replace(/\.md$/, ""),
+        term,
+        aliases,
+        short: String(data.short ?? "").trim(),
+        html: content.trim() ? markdown(content).html : "",
+        usedIn: articles
+          .filter((a) => names.some((n) => termRegex(n).test(stripTags(a.html))))
+          .map((a) => ({ url: a.url, title: a.title })),
+      };
+    })
+    .filter((t) => t.term && t.short)
+    .sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
+  return glossaryCache;
+}
+
+function stripTags(html: string) {
+  return html.replace(/<[^>]+>/g, " ");
+}
+
+function termRegex(name: string, flags = "i") {
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\p{L}\\p{N}])(${esc})(?![\\p{L}\\p{N}])`, `${flags}u`);
+}
+
+/**
+ * Marks the first mention of each glossary term in an article with a pop-up definition. Text inside links, headings,
+ * code, buttons and existing pop-ups is left alone. Runs at build time, so readers get plain HTML.
+ */
+export function addGlossaryPopups(html: string, terms: GlossaryTerm[]): string {
+  if (!terms.length) return html;
+  const done = new Set<string>();
+  const skip = /^(a|h[1-6]|code|pre|button|script|style|figcaption)$/i;
+  let depth = 0;
+  return html
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith("<")) {
+        const m = /^<(\/?)([a-z0-9]+)/i.exec(part);
+        if (m && skip.test(m[2]) && !part.endsWith("/>")) depth += m[1] ? -1 : 1;
+        return part;
+      }
+      if (depth > 0 || !part.trim()) return part;
+      // Inserted pop-ups are swapped for placeholders until the end, so a definition's own words are never matched.
+      const inserted: string[] = [];
+      let out = part;
+      for (const t of terms) {
+        if (done.has(t.slug)) continue;
+        for (const name of [t.term, ...t.aliases]) {
+          const re = termRegex(escapeHtml(name));
+          if (!re.test(out)) continue;
+          out = out.replace(re, (_all, pre: string, word: string) => {
+            inserted.push(
+              `<span class="gloss" tabindex="0">${word}<span class="gloss-pop" role="tooltip" data-pagefind-ignore><strong>${escapeHtml(t.term)}</strong> ${escapeHtml(t.short)} <a href="/glossary#${t.slug}">Glossary →</a></span></span>`,
+            );
+            return `${pre}\u0000${inserted.length - 1}\u0000`;
+          });
+          done.add(t.slug);
+          break;
+        }
+      }
+      return out.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => inserted[Number(i)]);
+    })
+    .join("");
 }
 
 /* ---------- static pages ---------- */

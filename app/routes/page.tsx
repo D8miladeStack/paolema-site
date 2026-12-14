@@ -2,6 +2,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/page";
 import { Breadcrumbs } from "~/components/ArticleBlocks";
 import { ContactCard, ContactForm } from "~/components/Contact";
+import { RequestForm } from "~/components/Research";
 import { Seo } from "~/components/Seo";
 import { getPage } from "~/lib/content.server";
 import { formatDate, requestPath } from "~/lib/format";
@@ -34,6 +35,7 @@ export default function StaticPage({ loaderData }: Route.ComponentProps) {
         {page.slug === "contact" && <ContactCard contact={settings.contact} />}
         <div className="prose" data-pagefind-body dangerouslySetInnerHTML={{ __html: page.html }} />
         {page.slug === "contact" && <ContactForm />}
+        {page.slug === "request-research" && <RequestForm />}
         {page.updated && <p className={s.updatedNote}>Last updated {formatDate(page.updated)}</p>}
       </div>
     </>
