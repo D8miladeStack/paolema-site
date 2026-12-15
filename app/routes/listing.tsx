@@ -20,10 +20,10 @@ const META: Record<string, { kind: ArticleKind; title: string; intro: string }> 
     title: "Explainers",
     intro: "How medical equipment works, what affects its accuracy and what to check, in plain language.",
   },
-  updates: {
+  "health-tips": {
     kind: "update",
-    title: "Research updates",
-    intro: "Regulation, safety notices, new evidence and practical notes on using medical equipment well.",
+    title: "Health tips",
+    intro: "Everyday health, from trusted sources. Short tips, news and safety notices from official health bodies, kept separate from our equipment research.",
   },
 };
 
@@ -55,7 +55,7 @@ export default function Listing({ loaderData }: Route.ComponentProps) {
           <div className={s.statRow}>
             <span className={s.stat}>
               <strong>{items.length}</strong>
-              {items.length === 1 ? "article" : "articles"}
+              {kind === "update" ? (items.length === 1 ? "health tip" : "health tips") : items.length === 1 ? "article" : "articles"}
             </span>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function Listing({ loaderData }: Route.ComponentProps) {
         {shown.length > 0 ? (
           <div className={s.cardGrid}>
             {shown.slice(0, limit).map((a) => (
-              <ArticleCard key={a.url} a={a} icon={iconOf(a.category)} tag={kind === "update" ? a.topic : undefined} />
+              <ArticleCard key={a.url} a={a} icon={iconOf(a.category)} />
             ))}
           </div>
         ) : (

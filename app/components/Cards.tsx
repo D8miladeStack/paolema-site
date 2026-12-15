@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { formatDate, img } from "~/lib/format";
-import type { ArticleSummary, Category, CategoryIcon } from "~/lib/types";
-import { KIND_LABEL } from "~/lib/types";
+import type { ArticleSummary, Category, CategoryIcon, TipType } from "~/lib/types";
+import { KIND_LABEL, TIP_TYPE_LABEL } from "~/lib/types";
 import { Icon } from "./Icon";
 import s from "./blocks.module.css";
 
@@ -35,6 +35,54 @@ export function Media({
   );
 }
 
+const TIP_ICON = { tip: "heart", news: "news", safety: "alert" } as const;
+const TIP_CLASS: Record<TipType, string> = { tip: s.tipTip, news: s.tipNews, safety: s.tipSafety };
+
+/** Coloured label for a health tip's type (Tip green, News blue, Safety notice red). */
+export function TipChip({ type, className }: { type: TipType; className?: string }) {
+  return <span className={`${s.tipChip} ${TIP_CLASS[type]} ${className ?? ""}`}>{TIP_TYPE_LABEL[type]}</span>;
+}
+
+/**
+ * Top of a health tip card or page: the photo, or a plain header in the type's colour. Safety notices always show the red
+ * warning banner instead, so a recall can never be mistaken for a tip.
+ */
+export function TipMedia({ a, className, big = false }: { a: Pick<ArticleSummary, "tipType" | "hero" | "heroAlt">; className?: string; big?: boolean }) {
+  const type = a.tipType ?? "news";
+  if (type === "safety") {
+    return (
+      <div className={`${s.tipBanner} ${big ? s.tipBannerBig : ""}`}>
+        <Icon name="alert" size={big ? 24 : 20} />
+        Safety notice
+      </div>
+    );
+  }
+  if (a.hero) return <Media src={a.hero} alt={a.heroAlt} className={className} />;
+  return (
+    <div className={`${s.tipPlain} ${TIP_CLASS[type]} ${big ? s.tipPlainBig : className ?? ""}`}>
+      <Icon name={TIP_ICON[type]} size={big ? 56 : 48} strokeWidth={1.4} />
+    </div>
+  );
+}
+
+function TipCard({ a }: { a: ArticleSummary }) {
+  const type = a.tipType ?? "news";
+  return (
+    <Link to={a.url} className={`${s.card} ${type === "safety" ? s.cardSafety : ""}`} prefetch="intent">
+      <TipMedia a={a} className={s.cardMedia} />
+      <div className={s.cardBody}>
+        {type !== "safety" && <TipChip type={type} className={s.tipChipCard} />}
+        <h3 className={s.cardTitle}>{a.title}</h3>
+        {a.dek && <p className={s.cardDek}>{a.dek}</p>}
+        <div className={s.cardMeta}>
+          <span>{a.sourceName ? `Source: ${a.sourceName}` : "Health tip"}</span>
+          <span>{formatDate(a.date)}</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export function ArticleCard({
   a,
   icon,
@@ -44,6 +92,7 @@ export function ArticleCard({
   icon?: CategoryIcon;
   tag?: string;
 }) {
+  if (a.kind === "update") return <TipCard a={a} />;
   const label = tag ?? a.badge ?? KIND_LABEL[a.kind];
   return (
     <Link to={a.url} className={s.card} prefetch="intent">
@@ -77,10 +126,12 @@ export function GuideRow({ a, index }: { a: ArticleSummary; index: number }) {
 }
 
 export function UpdateItem({ a }: { a: ArticleSummary }) {
+  const type = a.tipType ?? "news";
   return (
     <Link to={a.url} className={s.updateItem} prefetch="intent">
       <span className={s.updateMeta}>
-        {(a.topic ?? "Update").toUpperCase()} · {formatDate(a.date)}
+        <TipChip type={type} className={s.tipChipDark} />
+        {a.sourceName ? `Source: ${a.sourceName}` : formatDate(a.date)}
       </span>
       <span className={s.updateTitle}>{a.title}</span>
     </Link>

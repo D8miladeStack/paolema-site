@@ -12,7 +12,7 @@
 
 create table if not exists public.comments (
   id            uuid primary key default gen_random_uuid(),
-  article       text not null check (article ~ '^/(reviews|guides|updates)/[a-z0-9-]{1,120}$'),
+  article       text not null check (article ~ '^/(reviews|guides|health-tips|updates)/[a-z0-9-]{1,120}$'),
   parent_id     uuid references public.comments (id) on delete cascade,
   reply_to_name text check (char_length(reply_to_name) <= 60),
   kind          text not null default 'comment' check (kind in ('comment', 'question')),

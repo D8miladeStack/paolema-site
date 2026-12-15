@@ -1,0 +1,207 @@
+/* Explainer formats: How it works, Step by step, Checklist, Myth or fact. Each has its own accent colour. */
+
+.block {
+  padding: 22px 24px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+}
+.how {
+  --accent: var(--blue);
+  --accent-bg: var(--chip);
+  --accent-ink: var(--blue-dark);
+}
+.steps {
+  --accent: var(--good);
+  --accent-bg: var(--good-bg);
+  --accent-ink: var(--good-ink);
+}
+.checklist {
+  --accent: #c58a14;
+  --accent-bg: var(--note-bg);
+  --accent-ink: var(--note-ink);
+}
+.myths {
+  --accent: #7a4fd6;
+  --accent-bg: #f1ecfd;
+  --accent-ink: #4b2b96;
+}
+.title {
+  margin: 0 0 16px;
+  font-size: var(--fs-lg);
+  color: var(--ink);
+}
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  font-weight: 900;
+  font-size: var(--fs-sm);
+}
+.partText {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* How it works */
+.howGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.diagram {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--tint);
+}
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.parts,
+.stepList,
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.parts li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+/* Step by step */
+.stepList li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.stepList li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.stepBody {
+  display: grid;
+  gap: 6px;
+  line-height: 1.5;
+}
+.stepBody p {
+  margin: 0;
+  color: var(--muted);
+}
+.stepBody img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+}
+
+/* Checklist */
+.checkHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.checkCount {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.checkList label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.checkList input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.checkList input:checked + span strong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Myth or fact */
+.mythGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.myth {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.mythLine,
+.factLine {
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.mythLine {
+  color: var(--muted);
+}
+.mythTag,
+.factTag {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  margin-top: 2px;
+}
+.mythTag {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+.factTag {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.mythSource {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 640px) {
+  .block {
+    padding: 18px 16px 20px;
+  }
+  .howGrid {
+    grid-template-columns: 1fr;
+  }
+}

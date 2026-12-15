@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { formatDate, initials, img } from "~/lib/format";
 import type { Article, Author, Comparison, Faq, Heading, Pick, Settings } from "~/lib/types";
-import { RESEARCH_BASIS_LABEL } from "~/lib/types";
 import { Icon } from "./Icon";
 import s from "./article.module.css";
 
@@ -64,30 +63,10 @@ export function Byline({ a }: { a: Article }) {
       )}
       <span className={s.bylineRule} aria-hidden="true" />
       <span>
-        Last reviewed <time dateTime={a.lastReviewed}>{formatDate(a.lastReviewed)}</time> · {a.readMinutes} min read
+        {a.kind === "update" ? "Checked against source" : "Last reviewed"} <time dateTime={a.lastReviewed}>{formatDate(a.lastReviewed)}</time> ·{" "}
+        {a.readMinutes} min read
       </span>
     </div>
-  );
-}
-
-/**
- * Evidence label under the title: how the article was researched, whether it was tested hands-on, and when it was last
- * reviewed (PAOLEMA trust promise: say where information came from and what has not been tested).
- */
-export function EvidenceLabel({ a }: { a: Article }) {
-  const handsOn = a.researchBasis.includes("hands-on") || a.researchBasis.includes("lab");
-  return (
-    <p className={s.evidenceLabel} data-pagefind-ignore>
-      {a.researchBasis.map((b) => (
-        <span key={b} className={s.evidenceChip}>
-          {RESEARCH_BASIS_LABEL[b]}
-        </span>
-      ))}
-      {!handsOn && <span className={`${s.evidenceChip} ${s.evidenceChipMuted}`}>Not hands-on tested</span>}
-      <Link to="/methodology" className={s.evidenceMeta}>
-        How we research →
-      </Link>
-    </p>
   );
 }
 

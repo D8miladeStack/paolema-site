@@ -1,7 +1,7 @@
 ---
 title: Research methodology
 description: How PAOLEMA chooses topics, evaluates sources, labels manufacturer claims, compares equipment and corrects its work.
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 PAOLEMA is an independent medical-equipment research publication. This page explains how every article is researched, so you can judge our work for yourself.
@@ -30,15 +30,15 @@ Every article lists its references, so you can check them yourself.
 
 A manufacturer's figures, such as a stated accuracy, are claims until an independent source confirms them. In articles they appear in a box labelled **"Manufacturer claim · not independently verified"**, and we never present them as established facts.
 
-## How each article was researched
+## How our research is done
 
-Under every title, a label shows which methods were used:
+PAOLEMA uses three methods, and we only claim the ones we actually used:
 
-- **Desk research:** we studied documents, standards, regulator records and published research. Most PAOLEMA articles are desk research.
+- **Desk research:** we study documents, standards, regulator records and published research. Most PAOLEMA articles are desk research.
 - **Hands-on use:** someone at PAOLEMA used the device. We only say this when it happened.
 - **Independent lab testing:** an accredited laboratory measured the device. We only say this when we can show the results.
 
-When an article was not tested hands-on, the label says **"Not hands-on tested"**. Many articles also include a **"What the evidence shows"** box listing what is known, what is still uncertain and what we have not tested.
+Many articles include a **"What the evidence shows"** box listing what is known, what is still uncertain and what we have not tested ourselves.
 
 ## How we compare equipment
 
@@ -51,6 +51,15 @@ Medical devices are registered, cleared or certified by a regulator in each coun
 ## Our structure
 
 Most articles follow the same path, adapted to the topic: introduction, what the equipment is, how it works, applications, specifications, capabilities and limits, comparison where fair, evidence, things to consider, and references. Not every article needs every section.
+
+## Health tips
+
+Health tips are a lighter section for everyday health, separate from our equipment research. Each tip:
+
+- comes from one official health body, such as the WHO, NHS, CDC, NCDC or NAFDAC, named and linked so you can read the original;
+- gives no dosing, diagnosis or treatment instructions, and makes no cure or miracle claims;
+- promotes no product;
+- is checked again when its source changes, with the date shown.
 
 ## Independence and money
 

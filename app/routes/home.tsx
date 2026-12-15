@@ -91,7 +91,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {featured && (
             <Link to={featured.url} className={s.featureCard} prefetch="intent">
               <Media src={featured.hero} alt={featured.heroAlt} icon={iconOf(featured.category)} className={s.featureMedia} iconSize={120}>
-                <span className={s.featureTag}>{featured.kind === "review" ? "Featured review" : featured.kind === "guide" ? "Featured explainer" : "Featured update"}</span>
+                <span className={s.featureTag}>{featured.kind === "review" ? "Featured review" : featured.kind === "guide" ? "Featured explainer" : "Featured health tip"}</span>
               </Media>
               <div className={s.featureBody}>
                 <span className={s.featureCat}>{featured.categoryName ?? featured.topic}</span>
@@ -168,14 +168,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </div>
         </div>
         <aside className={s.updatesPanel} aria-labelledby="updates-title">
-          <span className="eyebrow eyebrow--cyan">Research updates</span>
-          <h2 id="updates-title">What's changing in medical devices</h2>
+          <span className="eyebrow eyebrow--cyan">Health tips</span>
+          <h2 id="updates-title">Everyday health, from trusted sources</h2>
           {updates.map((u) => (
             <UpdateItem key={u.slug} a={u} />
           ))}
-          {updates.length === 0 && <p className={s.emptyNoteLight}>New research updates are on the way.</p>}
-          <Link to="/updates" className={s.updatesAll}>
-            All research updates →
+          {updates.length === 0 && <p className={s.emptyNoteLight}>New health tips are on the way.</p>}
+          <Link to="/health-tips" className={s.updatesAll}>
+            All health tips →
           </Link>
         </aside>
       </section>

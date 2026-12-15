@@ -1,10 +1,18 @@
 ---
 title: About PAOLEMA
 description: PAOLEMA is an independent, global research publication that helps readers understand medical equipment.
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
-PAOLEMA is an independent medical-equipment research and information publication. We investigate products and technologies, explain how they work, interpret their specifications and set out what they can and cannot do.
+PAOLEMA is an independent health and medical-equipment research website. We research medical equipment, explain how it works and set out what the evidence does and does not show.
+
+## What kind of site is PAOLEMA?
+
+PAOLEMA is not a personal blog. It is a research publication, closer to a consumer-research or health-information site than a collection of opinions.
+
+- **Researched, not just written:** every article lists its references, has an evidence box showing what is and isn't established, and keeps a record of corrections and updates.
+- **Built with readers:** you can request a topic, see what we're researching next on [Coming up](/research-pipeline), and join the discussion in moderated comments.
+- **Checks you can do yourself:** reviews link to official regulator databases, so you can confirm a device's approval status for yourself.
 
 ## Our vision
 
@@ -24,7 +32,7 @@ To help readers understand medical products through accurate, independent and ac
 
 - **Explainers** on how equipment works and what affects its accuracy.
 - **Reviews and evidence-aware comparisons**, made only when the evidence supports a fair comparison.
-- **Research updates** on regulation, safety notices and new evidence.
+- **Health tips:** a lighter section for everyday health, always sourced from official health bodies such as the WHO, and kept separate from our equipment research.
 
 ## Who we serve
 
@@ -32,6 +40,6 @@ Readers anywhere in the world: people researching medical equipment, healthcare 
 
 ## How we work
 
-Every article is sourced, labelled with how it was researched and dated when reviewed. Read our [research methodology](/methodology).
+Every article is sourced, reviewed and dated. Read our [research methodology](/methodology).
 
 PAOLEMA is an information publication: we do not sell products, run a shop or give medical advice. Read our [medical disclaimer](/medical-disclaimer) and [terms of use](/terms).

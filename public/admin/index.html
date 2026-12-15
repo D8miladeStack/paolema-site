@@ -48,36 +48,178 @@
       ["reviews", "guides", "updates", "pages"].forEach(function (c) {
         CMS.registerPreviewTemplate(c, ArticlePreview);
       });
+
+      // Boxes for the Body editor (toolbar → +). Each is saved as a labelled quote that the site turns into a coloured box.
+      function esc(t) {
+        return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+      }
+      function quoteBox(id, label, hint) {
+        CMS.registerEditorComponent({
+          id: id,
+          label: label,
+          fields: [{ name: "text", label: label, widget: "text", hint: hint }],
+          pattern: new RegExp("^> \\*\\*" + label + ":\\*\\* ?(.*(?:\\n>.*)*)$"),
+          fromBlock: function (m) {
+            return { text: m[1].split("\n").map(function (l) { return l.replace(/^> ?/, ""); }).join("\n").trim() };
+          },
+          toBlock: function (o) {
+            return "> **" + label + ":** " + String(o.text || "").trim().split("\n").join("\n> ");
+          },
+          toPreview: function (o) {
+            return '<blockquote class="pv-box"><strong>' + label + "</strong><br>" + esc(o.text) + "</blockquote>";
+          },
+        });
+      }
+      quoteBox("tip", "Tip", "A short, practical tip. Shown in a green box.");
+      quoteBox("warning", "Warning", "Something readers must not miss. Shown in an amber box.");
+      quoteBox("claim", "Manufacturer claim", "The maker's own words or figures you haven't verified. Shown as a labelled claim.");
+      CMS.registerEditorComponent({
+        id: "takeaways",
+        label: "Key takeaways",
+        fields: [{ name: "points", label: "Takeaways", widget: "list", field: { name: "point", label: "Point", widget: "string" }, hint: "2–5 short points. Shown in a blue box." }],
+        pattern: /^> \*\*Key takeaways:\*\*\n>\n((?:> - .*(?:\n|$))+)/,
+        fromBlock: function (m) {
+          return { points: m[1].trim().split("\n").map(function (l) { return l.replace(/^> - /, ""); }) };
+        },
+        toBlock: function (o) {
+          var pts = o.points && o.points.toJS ? o.points.toJS() : o.points || [];
+          return "> **Key takeaways:**\n>\n" + pts.map(function (p) { return "> - " + p; }).join("\n");
+        },
+        toPreview: function (o) {
+          var pts = o.points && o.points.toJS ? o.points.toJS() : o.points || [];
+          return '<blockquote class="pv-box"><strong>Key takeaways</strong><ul>' + pts.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></blockquote>";
+        },
+      });
     </script>
     <script>
-      // "Comments" button in the admin top bar, next to Workflow. It opens the comments moderation screen
-      // (/admin/comments). If Decap's top bar changes in a future version, a small floating button is used instead.
+      // PAOLEMA additions to the Decap admin (Decap 3.18 has no options for these, so they are added to the page):
+      //  1. a "Comments" button in the top bar, next to Workflow, with its own icon and a count of comments waiting;
+      //  2. on phones, a floating Comments button (Decap's top bar can scroll out of view);
+      //  3. "Site settings": gear icon, separated at the bottom of the menu, opening the settings form directly.
+      // Everything is re-applied whenever Decap re-renders, and fails quietly if Decap's markup ever changes.
       (function () {
-        var added = false;
-        function addButton() {
-          if (added || document.getElementById("paolema-comments-link")) return;
-          var workflow = document.querySelector('header a[href*="#/workflow"]');
+        var SVG = 'xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"';
+        var BUBBLE = '<svg ' + SVG + '><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2ZM6 9h12v2H6V9Zm8 5H6v-2h8v2Zm4-6H6V6h12v2Z"/></svg>';
+        var GEAR = '<svg ' + SVG + '><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>';
+        var waiting = null; // number of comments held or hidden, when the moderator is signed in on this device
+
+        var css = document.createElement("style");
+        css.textContent =
+          ".paolema-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#e5484d;color:#fff;font:700 11px/1 Lato,system-ui,sans-serif}" +
+          "#paolema-comments-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:8px;background:#2258f2;color:#fff;font:700 15px Lato,system-ui,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(9,33,61,.28)}" +
+          "#paolema-comments-fab svg{width:20px;height:20px}" +
+          "@media (max-width:799px){#paolema-comments-fab{display:inline-flex}}" +
+          "li.paolema-settings-item{margin-top:8px;padding-top:8px;border-top:1px solid #dfe3eb}";
+        document.head.appendChild(css);
+
+        function countBadge() {
+          if (!waiting) return null;
+          var b = document.createElement("span");
+          b.className = "paolema-count";
+          b.textContent = waiting > 99 ? "99+" : String(waiting);
+          b.setAttribute("aria-label", waiting + " waiting");
+          return b;
+        }
+
+        function headerButton() {
+          var workflow = document.querySelector('header a[href="#/workflow"]');
           if (!workflow) return;
-          var link = workflow.cloneNode(true);
+          var li = document.getElementById("paolema-comments-item");
+          if (li && li.isConnected) return;
+          var link = workflow.cloneNode(true); // keeps Decap's button styling
           link.id = "paolema-comments-link";
           link.href = "/admin/comments/";
           link.removeAttribute("aria-current");
-          var label = link.querySelector("span:last-child") || link;
-          label.textContent = "Comments";
-          workflow.parentNode.insertBefore(link, workflow.nextSibling);
-          added = true;
+          link.classList.remove("header-link-active");
+          while (link.firstChild) link.removeChild(link.firstChild);
+          var icon = workflow.querySelector("span");
+          if (icon) {
+            icon = icon.cloneNode(false); // same icon wrapper and size as Decap's own icons
+            icon.innerHTML = BUBBLE;
+            link.appendChild(icon);
+          }
+          link.appendChild(document.createTextNode("Comments"));
+          var badge = countBadge();
+          if (badge) link.appendChild(badge);
+          li = document.createElement("li");
+          li.id = "paolema-comments-item";
+          li.appendChild(link);
+          var workflowItem = workflow.closest("li");
+          workflowItem.parentNode.insertBefore(li, workflowItem.nextSibling);
         }
-        new MutationObserver(addButton).observe(document.documentElement, { childList: true, subtree: true });
-        setTimeout(function () {
-          if (added) return;
-          var a = document.createElement("a");
-          a.id = "paolema-comments-link";
-          a.href = "/admin/comments/";
-          a.textContent = "Comments";
-          a.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#2258f2;color:#fff;font:700 14px Lato,system-ui,sans-serif;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(9,33,61,.25)";
-          document.body.appendChild(a);
-          added = true;
-        }, 8000);
+
+        function floatingButton() {
+          var fab = document.getElementById("paolema-comments-fab");
+          if (!fab) {
+            fab = document.createElement("a");
+            fab.id = "paolema-comments-fab";
+            fab.href = "/admin/comments/";
+            document.body.appendChild(fab);
+          }
+          fab.innerHTML = BUBBLE + "Comments";
+          var badge = countBadge();
+          if (badge) fab.appendChild(badge);
+        }
+
+        function settingsLink() {
+          var a = document.querySelector('a[data-testid="settings"]');
+          if (!a || a.getAttribute("data-paolema") === "1") return;
+          a.setAttribute("data-paolema", "1");
+          a.href = "#/collections/settings/entries/site";
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation(); // stop Decap's own link handler, which would open the one-item list
+            location.hash = "#/collections/settings/entries/site";
+          });
+          var icon = a.querySelector("span");
+          if (icon) icon.innerHTML = GEAR;
+          var li = a.closest("li");
+          if (li) li.classList.add("paolema-settings-item");
+        }
+
+        var busy = false;
+        function apply() {
+          if (busy) return;
+          busy = true;
+          try { headerButton(); settingsLink(); } catch (e) { /* Decap changed: leave the page as it is */ }
+          busy = false;
+        }
+        // Any other way into the one-item settings list (e.g. a bookmark) goes straight to the form instead.
+        function skipSettingsList() {
+          if (/^#\/collections\/settings\/?$/.test(location.hash)) location.replace("#/collections/settings/entries/site");
+        }
+        window.addEventListener("hashchange", skipSettingsList);
+        skipSettingsList();
+        new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
+        document.addEventListener("DOMContentLoaded", floatingButton);
+        if (document.body) floatingButton();
+
+        // Number waiting: only when the moderator is already signed in on the Comments screen on this device.
+        function readSession() {
+          var raw = null;
+          try { raw = sessionStorage.getItem("paolema-admin-session") || localStorage.getItem("paolema-admin-session"); } catch (e) {}
+          try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+        }
+        function refreshCount() {
+          var s = readSession();
+          if (!s || !s.access_token || s.expires_at < Date.now() / 1000) return;
+          fetch("/admin/community.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+            if (!cfg || !cfg.supabaseUrl) return;
+            return fetch(cfg.supabaseUrl + "/rest/v1/comments?select=id&status=in.(held,hidden)", {
+              headers: { apikey: cfg.supabaseKey, Authorization: "Bearer " + s.access_token, Prefer: "count=exact", Range: "0-0" },
+            }).then(function (r) {
+              var m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+              if (!r.ok || !m) return;
+              waiting = Number(m[1]);
+              var old = document.getElementById("paolema-comments-item");
+              if (old) old.remove();
+              apply();
+              floatingButton();
+            });
+          }).catch(function () {});
+        }
+        refreshCount();
+        setInterval(refreshCount, 120000);
       })();
     </script>
   </body>

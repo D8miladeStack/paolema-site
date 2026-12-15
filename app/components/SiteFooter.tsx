@@ -41,7 +41,7 @@ export function SiteFooter({ settings, categories }: { settings: Settings; categ
           <span className={s.footerHead}>Read</span>
           <Link to="/reviews">Reviews</Link>
           <Link to="/guides">Explainers</Link>
-          <Link to="/updates">Research updates</Link>
+          <Link to="/health-tips">Health tips</Link>
           {settings.features.library && <Link to="/library">Research library</Link>}
           {settings.features.glossary && <Link to="/glossary">Glossary</Link>}
           {settings.features.saveForLater && <Link to="/saved">Saved for later</Link>}

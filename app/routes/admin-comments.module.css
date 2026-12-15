@@ -307,16 +307,120 @@
   height: 22px;
   cursor: pointer;
 }
+/* ---------- phone and small tablet ---------- */
+.mobileBar {
+  display: none;
+}
 @media (max-width: 760px) {
-  .board {
-    grid-template-columns: 1fr;
-  }
-  .side {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .bar {
+    padding: 10px 14px;
+    padding-top: max(10px, env(safe-area-inset-top));
   }
   .barNav {
     display: none;
+  }
+  .board {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .side {
+    display: none;
+  }
+  .mobileBar {
+    position: sticky;
+    top: 52px;
+    z-index: 4;
+    display: grid;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -14px;
+    padding: 0 14px;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chipBtn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .chipBtn span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .chipBtn[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .chipBtn[aria-pressed="true"] span {
+    color: var(--on-navy);
+  }
+  .chipBtn.toneBad:not([aria-pressed="true"]) {
+    border-color: #f0c4c4;
+    background: var(--bad-bg);
+    color: var(--bad-ink);
+  }
+  .chipBtn.toneNote:not([aria-pressed="true"]) {
+    border-color: var(--note-line);
+    background: var(--note-bg);
+    color: var(--note-ink);
+  }
+  .selects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .selects select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+  }
+  .main {
+    padding: 14px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools input {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .cardActions :global(.btn) {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+  .textarea {
+    width: 100%;
+    font-size: 16px; /* stops iPhone zooming into the reply box */
   }
 }
 .insightTitle {
@@ -341,4 +445,48 @@
 }
 .insightList strong {
   color: var(--blue);
+}
+
+/* ---------- newsletter ---------- */
+.nlTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 640px;
+}
+.nlTotal {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.nlTotal strong {
+  font-size: var(--fs-2xl);
+  margin-right: 4px;
+}
+.weekList {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  padding: 0;
+  list-style: none;
+}
+.weekList li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+}
+.weekList li > span:first-child {
+  color: var(--muted);
+}
+.weekBar {
+  height: 12px;
+  min-width: 2px;
+  border-radius: 6px;
+  background: var(--blue);
+}
+.weekList strong {
+  text-align: right;
 }

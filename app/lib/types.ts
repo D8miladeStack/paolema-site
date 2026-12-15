@@ -3,13 +3,33 @@ export type ArticleKind = "review" | "guide" | "update";
 export const KIND_PATH: Record<ArticleKind, string> = {
   review: "reviews",
   guide: "guides",
-  update: "updates",
+  update: "health-tips",
 };
 
 export const KIND_LABEL: Record<ArticleKind, string> = {
   review: "Product review",
   guide: "Explainer",
-  update: "Research update",
+  update: "Health tip",
+};
+
+/** Explainers: Classic (the original look, no extra block) or one of four formats with its own block near the top. */
+export type ExplainerFormat = "classic" | "how" | "steps" | "checklist" | "myths";
+
+export const FORMAT_LABEL: Record<ExplainerFormat, string> = {
+  classic: "Classic",
+  how: "How it works",
+  steps: "Step by step",
+  checklist: "Checklist",
+  myths: "Myth or fact",
+};
+
+/** Health tips come in three types, each with its own colour and blocks. Older entries without a type show as News. */
+export type TipType = "tip" | "news" | "safety";
+
+export const TIP_TYPE_LABEL: Record<TipType, string> = {
+  tip: "Tip",
+  news: "News",
+  safety: "Safety notice",
 };
 
 /** On/off switches set in admin → Site settings → Features. Off means the feature's pages, links and buttons don't appear. */
@@ -93,6 +113,10 @@ export interface ArticleSummary {
   readMinutes: number;
   author?: string;
   featured?: boolean;
+  /** Health tips only. */
+  tipType?: TipType;
+  /** Health tips only: the official body the tip comes from. */
+  sourceName?: string;
 }
 
 export interface Article extends ArticleSummary {
@@ -119,6 +143,20 @@ export interface Article extends ArticleSummary {
   sources: { label: string; url: string }[];
   /** Dated notes of what changed after publication (Editorial policy: visible corrections). */
   corrections: { date: string; note: string }[];
+  /** Explainers: the chosen format and its block. Empty lists mean no block (a plain explainer). */
+  format?: ExplainerFormat;
+  explainer?: {
+    diagram?: string;
+    diagramAlt: string;
+    parts: { name: string; text: string }[];
+    steps: { title: string; text: string; image?: string; imageAlt: string }[];
+    checklist: { item: string; why: string }[];
+    myths: { myth: string; fact: string; source: string }[];
+  };
+  /** Health tips: link to the original page at the source. */
+  sourceUrl?: string;
+  /** Health tips by type: Tip → steps; News → what happened / what it means; Safety notice → who is affected / what to do. */
+  tip?: { steps: string[]; whatHappened: string; whatItMeans: string; whoAffected: string; whatToDo: string };
 }
 
 export interface Category {

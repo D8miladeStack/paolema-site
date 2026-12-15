@@ -11,7 +11,7 @@ create table if not exists public.pipeline_votes (
 
 create table if not exists public.article_feedback (
   id         uuid primary key default gen_random_uuid(),
-  article    text not null check (article ~ '^/(reviews|guides|updates)/[a-z0-9-]{1,120}$'),
+  article    text not null check (article ~ '^/(reviews|guides|health-tips|updates)/[a-z0-9-]{1,120}$'),
   helpful    boolean not null,
   note       text check (note is null or char_length(note) <= 1000),
   client_id  text not null check (char_length(client_id) between 8 and 64),

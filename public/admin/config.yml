@@ -57,16 +57,6 @@ collections:
       - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Feature on home page, name: featured, widget: boolean, default: false, required: false }
-      - label: Research basis
-        name: researchBasis
-        widget: select
-        multiple: true
-        default: [desk]
-        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
-        options:
-          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
-          - { label: "Hands-on use", value: hands-on }
-          - { label: "Independent lab testing", value: lab }
       - { label: Regulatory status checked for all models discussed, name: regChecked, widget: boolean, default: false, required: false }
       - label: Models discussed
         name: picks
@@ -151,7 +141,7 @@ collections:
   - name: guides
     label: Explainers
     label_singular: Explainer
-    description: How equipment works, what affects its accuracy and what to check.
+    description: "How equipment works, what affects its accuracy and what to check. Pick a Format: Classic keeps the original look; or fill the boxes for How it works → Parts · Step by step → Steps · Checklist → Checklist items · Myth or fact → Myths. Leave them empty for a plain explainer."
     folder: content/guides
     create: true
     slug: "{{slug}}"
@@ -162,6 +152,7 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Category, name: category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
       - { label: Summary (dek), name: dek, widget: text }
+      - { label: Format, name: format, widget: select, default: classic, options: [{ label: "Classic (the original explainer look)", value: classic }, { label: How it works, value: how }, { label: Step by step, value: steps }, { label: Checklist, value: checklist }, { label: Myth or fact, value: myths }], hint: "Classic = the original explainer look: no extra block, just your Key points, Body and the usual sections. Any other Format adds one coloured block near the top; fill only the boxes for that Format below. The site ignores boxes that don't match the Format you picked." }
       - { label: Hero image, name: hero, widget: image, required: false, choose_url: false }
       - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
@@ -169,18 +160,49 @@ collections:
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
       - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - label: Research basis
-        name: researchBasis
-        widget: select
-        multiple: true
-        default: [desk]
-        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
-        options:
-          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
-          - { label: "Hands-on use", value: hands-on }
-          - { label: "Independent lab testing", value: lab }
       - { label: Key points, name: keyPoints, widget: list, required: false, field: { label: Point, name: point, widget: string } }
-      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Typical sections (use only what fits): Introduction, What it is, How it works, Applications, Specifications, Capabilities and limits, Comparison, Evidence, Things to consider. To label a manufacturer claim, start a quote with: > Manufacturer claim: ..." }
+      - { label: "Diagram (How it works only)", name: diagram, widget: image, required: false, choose_url: false, hint: "A labelled picture of the device. Number the parts on the picture to match the Parts list below." }
+      - { label: "Diagram description (alt text)", name: diagramAlt, widget: string, required: false }
+      - label: "Parts (How it works only)"
+        name: parts
+        widget: list
+        required: false
+        summary: "{{fields.name}}"
+        hint: "Each part of the device and what it does, in order. Shown numbered next to the diagram."
+        fields:
+          - { label: Part, name: name, widget: string }
+          - { label: What it does, name: text, widget: text }
+      - label: "Steps (Step by step only)"
+        name: steps
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        hint: "One entry per step, in order. Shown as numbered steps."
+        fields:
+          - { label: Step, name: title, widget: string, hint: "Short instruction, e.g. Sit and rest for 5 minutes." }
+          - { label: Details, name: text, widget: text, required: false }
+          - { label: Image, name: image, widget: image, required: false, choose_url: false }
+          - { label: Image description (alt text), name: imageAlt, widget: string, required: false }
+      - label: "Checklist items (Checklist only)"
+        name: checklist
+        widget: list
+        required: false
+        summary: "{{fields.item}}"
+        hint: "Things readers should check. Readers can tick them on the page (ticks are not saved)."
+        fields:
+          - { label: Check, name: item, widget: string, hint: "e.g. The seal on the box is unbroken." }
+          - { label: Why it matters, name: why, widget: string, required: false }
+      - label: "Myths (Myth or fact only)"
+        name: myths
+        widget: list
+        required: false
+        summary: "{{fields.myth}}"
+        hint: "One card per common belief. The fact must be backed by one of your References."
+        fields:
+          - { label: Myth, name: myth, widget: string, hint: "What people often believe." }
+          - { label: Fact, name: fact, widget: text, hint: "What the evidence shows." }
+          - { label: Source name, name: source, widget: string, required: false, hint: "e.g. US FDA" }
+      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Toolbar → + → Key takeaways, Tip, Warning or Manufacturer claim adds a coloured box; Image → fill Title to show a caption under the picture. Starting outlines — How it works: what it is, how it works, what affects it, limits. Step by step: before you start, the steps, common mistakes, when to get help. Checklist: why it matters, the checks, what to do if one fails. Myth or fact: why the myths spread, what the evidence says, what to do." }
       - { label: "Evidence box: what we know", name: evidenceKnown, widget: list, required: false, hint: "Shown in the 'What the evidence shows' box. One point per line, each backed by a reference.", field: { label: Point, name: point, widget: string } }
       - { label: "Evidence box: still uncertain", name: evidenceUncertain, widget: list, required: false, field: { label: Point, name: point, widget: string } }
       - { label: "Evidence box: not tested by us", name: evidenceUntested, widget: list, required: false, field: { label: Point, name: point, widget: string } }
@@ -213,58 +235,46 @@ collections:
       - { label: SEO title (optional), name: seoTitle, widget: string, required: false }
       - { label: SEO description (optional), name: seoDescription, widget: text, required: false }
 
-  # ------------------------------------------------------------------ Research updates (stored in content/updates)
+  # ------------------------------------------------------------------ Health tips (stored in content/updates, shown at /health-tips)
   - name: updates
-    label: Research updates
-    label_singular: Research update
+    label: Health tips
+    label_singular: Health tip
+    description: "Short, sourced everyday-health information from official health bodies (WHO, NHS, CDC, NCDC, NAFDAC…), kept separate from PAOLEMA's equipment research. Pick a Type, then fill the boxes for that Type: Tip → Steps · News → What happened + What it means for you · Safety notice → Who is affected + What to do now."
     folder: content/updates
     create: true
     slug: "{{slug}}"
-    preview_path: "updates/{{slug}}"
-    summary: "{{topic}}: {{title}}"
+    preview_path: "health-tips/{{slug}}"
+    summary: "{{tipType}}: {{title}}"
     sortable_fields: [date, title]
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Topic, name: topic, widget: select, options: [Regulation, Home care, Labs, Safety notice, Industry, Events] }
-      - { label: Summary (dek), name: dek, widget: text }
+      - { label: Type, name: tipType, widget: select, default: tip, options: [{ label: Tip, value: tip }, { label: News, value: news }, { label: Safety notice, value: safety }], hint: "Tip = practical advice (green) · News = something a health body announced (blue) · Safety notice = recall or warning (red banner)." }
+      - { label: Summary (dek), name: dek, widget: text, hint: "One or two sentences shown under the title and on cards." }
+      - { label: Source organisation, name: sourceName, widget: string, hint: "The official health body this comes from, e.g. World Health Organization, NHS, CDC, NCDC, NAFDAC. One source per tip." }
+      - { label: Source link, name: sourceUrl, widget: string, hint: "Link to the original page on the source's own website (starts with https://)." }
+      - { label: Hero image (optional), name: hero, widget: image, required: false, choose_url: false, hint: "Leave empty for a plain header in the Type's colour. Safety notices always show the red banner instead of a photo." }
+      - { label: Hero image description (alt text), name: heroAlt, widget: string, required: false }
+      - { label: "Steps (Tip only)", name: steps, widget: list, required: false, hint: "2–7 short steps, one line each. Used only when Type is Tip.", field: { label: Step, name: step, widget: string } }
+      - { label: "What happened (News only)", name: whatHappened, widget: text, required: false, hint: "1–2 sentences. Used only when Type is News." }
+      - { label: "What it means for you (News only)", name: whatItMeans, widget: text, required: false, hint: "1–2 sentences. Used only when Type is News." }
+      - { label: "Who is affected (Safety notice only)", name: whoAffected, widget: text, required: false, hint: "Product, maker, batch or lot numbers, countries. Used only when Type is Safety notice." }
+      - { label: "What to do now (Safety notice only)", name: whatToDo, widget: text, required: false, hint: "Exactly what the source tells people to do: stop using, return, ask a pharmacist. Used only when Type is Safety notice." }
+      - { label: Body (optional), name: body, widget: markdown, required: false, hint: "Anything extra, shown under the boxes above. Rules: no dosing, diagnosis or treatment instructions; no cure or miracle claims; no product promotion." }
       - { label: Author, name: author, widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
-      - { label: Medical reviewer, name: reviewer, hint: "Leave empty unless a real, named health professional checked this article.", widget: relation, collection: authors, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
       - { label: Published date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this article off the site while you work on it. Untick and publish to make it live." }
-      - { label: Last reviewed date, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-      - label: Research basis
-        name: researchBasis
-        widget: select
-        multiple: true
-        default: [desk]
-        hint: "How this article was researched. Tick Hands-on use or Independent lab testing ONLY if it really happened. Shown under the title, with \"Not hands-on tested\" when neither is ticked."
-        options:
-          - { label: "Desk research (documents, standards, regulators, studies)", value: desk }
-          - { label: "Hands-on use", value: hands-on }
-          - { label: "Independent lab testing", value: lab }
-      - { label: Body, name: body, widget: markdown, hint: "Use ## headings for each section; they become the table of contents. Typical sections (use only what fits): Introduction, What it is, How it works, Applications, Specifications, Capabilities and limits, Comparison, Evidence, Things to consider. To label a manufacturer claim, start a quote with: > Manufacturer claim: ..." }
-      - { label: "Evidence box: what we know", name: evidenceKnown, widget: list, required: false, hint: "Shown in the 'What the evidence shows' box. One point per line, each backed by a reference.", field: { label: Point, name: point, widget: string } }
-      - { label: "Evidence box: still uncertain", name: evidenceUncertain, widget: list, required: false, field: { label: Point, name: point, widget: string } }
-      - { label: "Evidence box: not tested by us", name: evidenceUntested, widget: list, required: false, field: { label: Point, name: point, widget: string } }
-      - label: References
-        name: sources
-        widget: list
-        required: false
-        summary: "{{fields.label}}"
-        hint: "Prefer manuals, standards, regulators and peer-reviewed research. Every fact in the article should trace to one of these."
-        fields:
-          - { label: Source name, name: label, widget: string }
-          - { label: Link, name: url, widget: string }
-
+      - { label: Checked against source, name: lastReviewed, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "The date you last compared this tip with the source. Update it when the source changes." }
+      - { label: "Hidden draft (not shown on the site)", name: draft, widget: boolean, default: false, required: false, hint: "Tick to keep this tip off the site while you work on it. Untick and publish to make it live." }
       - label: Corrections and updates
         name: corrections
         widget: list
         required: false
         summary: "{{fields.date}} — {{fields.note}}"
-        hint: "Add a line whenever you change a fact, figure or model after publishing. Shown at the end of the article."
+        hint: "Add a line whenever you change something after publishing. Shown at the end of the tip."
         fields:
           - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
           - { label: What changed, name: note, widget: string }
+      - { label: SEO title (optional), name: seoTitle, widget: string, required: false }
+      - { label: SEO description (optional), name: seoDescription, widget: text, required: false }
 
   # ------------------------------------------------------------------ Categories
   # ------------------------------------------------------------------ Glossary
@@ -363,9 +373,10 @@ collections:
       - { label: Last updated, name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Body, name: body, widget: markdown }
 
-  # ------------------------------------------------------------------ Site settings
+  # ------------------------------------------------------------------ Site settings (always last in the menu)
   - name: settings
     label: Site settings
+    description: "Site-wide settings: features on or off, site identity, home page, contact, newsletter, analytics and advanced options. Click a section to open or close it."
     editor:
       preview: false
     files:
@@ -373,26 +384,10 @@ collections:
         label: Site settings
         file: content/settings.yml
         fields:
-          - { label: Site name, name: siteName, widget: string }
-          - { label: Tagline, name: tagline, widget: string }
-          - { label: Site URL, name: siteUrl, widget: string, hint: "e.g. https://paolema.com — used for canonical links and the sitemap." }
-          - { label: Site description (SEO), name: description, widget: text }
-          - { label: Home hero — eyebrow, name: heroEyebrow, widget: string }
-          - { label: Home hero — headline, name: heroTitle, widget: string }
-          - { label: Home hero — intro, name: heroIntro, widget: text }
-          - { label: Featured review, name: featuredReview, widget: relation, collection: reviews, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
-          - { label: Trust strip (4 items), name: trustStrip, widget: list, max: 4, hint: "Each item links to the Research methodology page.", field: { label: Item, name: item, widget: string } }
-          - label: Newsletter
-            name: newsletter
-            widget: object
-            fields:
-              - { label: Heading, name: title, widget: string }
-              - { label: Text, name: text, widget: text }
-              - { label: Form URL from MailerLite or Brevo, name: formAction, widget: string, required: false, hint: "Paste the form's action URL. Leave blank until the newsletter is set up." }
-              - { label: Email field name, name: emailField, widget: string, default: "fields[email]", hint: "MailerLite: fields[email] · Brevo: EMAIL" }
           - label: Features
             name: features
             widget: object
+            collapsed: false
             hint: "Switch features on or off. Off: their pages, links and buttons don't appear on the site."
             fields:
               - { label: "Comments and questions on articles", name: comments, widget: boolean, default: true, hint: "Moderate comments at /admin/comments (the Comments button at the top of this admin)." }
@@ -401,33 +396,78 @@ collections:
               - { label: "Request voting on the research pipeline", name: voting, widget: boolean, default: false, hint: "\"I want this\" button on planned topics. Totals appear on the Comments screen." }
               - { label: "Save for later (bookmark + /saved)", name: saveForLater, widget: boolean, default: false, hint: "Saved in each reader's own browser. No accounts." }
               - { label: "\"Was this useful?\" feedback on articles", name: feedback, widget: boolean, default: false, hint: "Results and notes appear on the Comments screen." }
-              - { label: "Email research updates (signup forms)", name: emailUpdates, widget: boolean, default: false, hint: "Turn on only after the newsletter form URL is set below; until then the signup forms and Subscribe button stay hidden." }
+              - { label: "Newsletter sign-up (article sidebar)", name: emailUpdates, widget: boolean, default: false, hint: "Turn on only after the MailerLite form URL is set in the Newsletter section below and the newsletter SQL has been run in Supabase. Shows the sign-up box in the sidebar of every article." }
               - { label: "Reading progress bar on articles", name: readingProgress, widget: boolean, default: true }
-          - label: Comments database (Supabase)
-            name: community
+          - label: Site identity
+            name: identity
             widget: object
             collapsed: true
-            hint: "Public connection details only. Never paste a secret or service_role key here."
+            summary: "{{fields.siteName}} · {{fields.siteUrl}}"
             fields:
-              - { label: Project URL, name: supabaseUrl, widget: string, required: false, hint: "e.g. https://abcd1234.supabase.co" }
-              - { label: Publishable key, name: supabaseKey, widget: string, required: false, hint: "Starts with sb_publishable_" }
-          - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: no seller links, affiliate note or Where to buy section appear. On: sellers added to picks are shown with the disclosure label." }
-          - { label: Cloudflare Web Analytics token (recommended), name: cfAnalyticsToken, widget: string, required: false, hint: "Cookie-free visitor counts, no cookie banner needed. Free at dash.cloudflare.com → Web Analytics → Add a site → copy the token from the snippet." }
-          - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX. Uses cookies: if you turn this on, add a cookie notice and mention it in the privacy policy." }
-          - label: Contact
+              - { label: Site name, name: siteName, widget: string }
+              - { label: Tagline, name: tagline, widget: string }
+              - { label: Site URL, name: siteUrl, widget: string, hint: "e.g. https://paolema.com — used for canonical links and the sitemap." }
+              - { label: Site description (SEO), name: description, widget: text }
+          - label: Home page
+            name: home
+            widget: object
+            collapsed: true
+            summary: "{{fields.heroTitle}}"
+            fields:
+              - { label: Home hero — eyebrow, name: heroEyebrow, widget: string }
+              - { label: Home hero — headline, name: heroTitle, widget: string }
+              - { label: Home hero — intro, name: heroIntro, widget: text }
+              - { label: Featured review, name: featuredReview, widget: relation, collection: reviews, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+              - { label: Trust strip (4 items), name: trustStrip, widget: list, max: 4, hint: "Each item links to the Research methodology page.", field: { label: Item, name: item, widget: string } }
+          - label: Contact and social
             name: contact
             widget: object
-            collapsed: false
+            collapsed: true
+            summary: "{{fields.email}}"
             fields:
               - { label: Company email, name: email, widget: string, required: false, hint: "Shown on the Contact page and in the footer. Leave blank to hide." }
               - { label: WhatsApp number, name: whatsapp, widget: string, required: false, hint: "With country code, e.g. +234 801 234 5678. Leave blank to hide the WhatsApp buttons." }
               - { label: WhatsApp greeting, name: whatsappMessage, widget: string, required: false, default: "Hello PAOLEMA, I have a question.", hint: "Pre-filled message when someone opens the chat." }
               - { label: WhatsApp channel link (optional), name: whatsappChannel, widget: string, required: false, hint: "https://whatsapp.com/channel/… Leave blank if you don't have a channel." }
-          - label: Social links
-            name: social
-            widget: list
-            required: false
-            summary: "{{fields.label}}"
+              - label: Social links
+                name: social
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Network, name: label, widget: string }
+                  - { label: Profile URL, name: url, widget: string, required: false }
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            collapsed: true
+            summary: "Sign-up box: {{fields.title}}"
             fields:
-              - { label: Network, name: label, widget: string }
-              - { label: Profile URL, name: url, widget: string, required: false }
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Form URL from MailerLite, name: formAction, widget: string, required: false, hint: "MailerLite → Forms → your embedded form → copy the form's action address (starts with https://assets.mailerlite.com/jsonp/…). Leave blank until the newsletter is set up." }
+              - { label: Email field name, name: emailField, widget: string, default: "fields[email]", hint: "MailerLite: fields[email] · Brevo: EMAIL" }
+          - label: Analytics
+            name: analytics
+            widget: object
+            collapsed: true
+            summary: "Cloudflare and Google visitor counts"
+            fields:
+              - { label: Cloudflare Web Analytics token (recommended), name: cfAnalyticsToken, widget: string, required: false, hint: "Cookie-free visitor counts, no cookie banner needed. Free at dash.cloudflare.com → Web Analytics → Add a site → copy the token from the snippet." }
+              - { label: Google Analytics 4 measurement ID, name: ga4Id, widget: string, required: false, hint: "e.g. G-XXXXXXXXXX. Uses cookies: if you turn this on, add a cookie notice and mention it in the privacy policy." }
+          - label: Advanced
+            name: advanced
+            widget: object
+            collapsed: true
+            summary: "Affiliate mode and comments database"
+            hint: "Change these only when a release plan says so."
+            fields:
+              - { label: "Affiliate mode (phase 2): show seller links", name: affiliateMode, widget: boolean, default: false, hint: "Off: no seller links, affiliate note or Where to buy section appear. On: sellers added to picks are shown with the disclosure label." }
+              - label: Comments database (Supabase)
+                name: community
+                widget: object
+                collapsed: true
+                hint: "Public connection details only. Never paste a secret or service_role key here."
+                fields:
+                  - { label: Project URL, name: supabaseUrl, widget: string, required: false, hint: "e.g. https://abcd1234.supabase.co" }
+                  - { label: Publishable key, name: supabaseKey, widget: string, required: false, hint: "Starts with sb_publishable_" }

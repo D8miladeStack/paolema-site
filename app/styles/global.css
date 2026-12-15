@@ -291,6 +291,61 @@ input {
 .prose img {
   border-radius: var(--radius);
 }
+/* Boxes added with the admin toolbar: Tip, Warning, Key takeaways. */
+.prose blockquote.callout {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  border: 1px solid var(--callout-line);
+  border-left: 4px solid var(--callout-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--callout-bg);
+  color: var(--ink-soft);
+}
+.prose blockquote.callout p,
+.prose blockquote.callout ul,
+.prose blockquote.callout ol {
+  margin: 0.4em 0 0;
+}
+.callout--tip {
+  --callout-bg: var(--good-bg);
+  --callout-line: #cdeadb;
+  --callout-accent: var(--good);
+  --callout-ink: var(--good-ink);
+}
+.callout--warning {
+  --callout-bg: var(--note-bg);
+  --callout-line: var(--note-line);
+  --callout-accent: #c58a14;
+  --callout-ink: var(--note-ink);
+}
+.callout--takeaways {
+  --callout-bg: var(--tint);
+  --callout-line: var(--line-strong);
+  --callout-accent: var(--blue);
+  --callout-ink: var(--blue-dark);
+}
+.callout-label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--callout-ink);
+}
+.prose figure.figure {
+  margin: 1.5em 0;
+}
+.prose figure.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose figure.figure figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);
