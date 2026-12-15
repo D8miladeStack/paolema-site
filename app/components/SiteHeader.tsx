@@ -7,7 +7,7 @@ import s from "./layout.module.css";
 const NAV: { to: string; label: string; match?: string }[] = [
   { to: "/reviews", label: "Reviews" },
   { to: "/guides", label: "Explainers" },
-  { to: "/updates", label: "Research updates" },
+  { to: "/health-tips", label: "Health tips" },
   { to: "/research-pipeline", label: "Coming up" },
   { to: "/about", label: "About us" },
 ];

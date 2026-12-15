@@ -8,7 +8,6 @@ import {
   DisclosureNote,
   Corrections,
   EvidenceBox,
-  EvidenceLabel,
   FaqList,
   hasLiveSellers,
   HowWeTested,
@@ -20,7 +19,9 @@ import {
   Toc,
   WhereToBuy,
 } from "~/components/ArticleBlocks";
-import { Media } from "~/components/Cards";
+import { Media, TipChip, TipMedia } from "~/components/Cards";
+import { SafetyNote, TipBlocks, TipSource } from "~/components/HealthTip";
+import { ExplainerBlock } from "~/components/Explainer";
 import { ShareLinks } from "~/components/Contact";
 import { RegulatoryCheck } from "~/components/RegulatoryCheck";
 import { RequestPrompt } from "~/components/Research";
@@ -32,11 +33,11 @@ import { Seo } from "~/components/Seo";
 import { addGlossaryPopups, getArticle, getArticles, getCategory, getGlossary, getSettings, summary } from "~/lib/content.server";
 import { absoluteUrl, formatDate, requestPath } from "~/lib/format";
 import type { ArticleKind } from "~/lib/types";
-import { KIND_LABEL, KIND_PATH } from "~/lib/types";
+import { FORMAT_LABEL, KIND_LABEL, KIND_PATH } from "~/lib/types";
 import { useRootData } from "~/root";
 import s from "./pages.module.css";
 
-const KIND_BY_PATH: Record<string, ArticleKind> = { reviews: "review", guides: "guide", updates: "update" };
+const KIND_BY_PATH: Record<string, ArticleKind> = { reviews: "review", guides: "guide", "health-tips": "update" };
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const segment = requestPath(request).split("/")[1] ?? "";
@@ -119,17 +120,31 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
         <Breadcrumbs items={crumbs} />
 
         <header className={s.articleHead} data-pagefind-body>
-          <span className={s.kindChip}>{a.kind === "update" && a.topic ? `${KIND_LABEL[a.kind]} · ${a.topic}` : KIND_LABEL[a.kind]}</span>
+          {a.kind === "update" ? (
+            <p className={s.tipHeadLine}>
+              <TipChip type={a.tipType ?? "news"} />
+              {a.sourceName && <span>Source: {a.sourceName}</span>}
+            </p>
+          ) : (
+            <span className={s.kindChip}>
+              {a.kind === "guide" && a.format && a.format !== "classic" ? `${KIND_LABEL[a.kind]} · ${FORMAT_LABEL[a.format]}` : KIND_LABEL[a.kind]}
+            </span>
+          )}
           <h1>{a.title}</h1>
           {a.dek && <p className={s.articleDek}>{a.dek}</p>}
           <Byline a={a} />
-          <EvidenceLabel a={a} />
           {settings.features.saveForLater && <SaveButton url={a.url} title={a.title} label={KIND_LABEL[a.kind]} />}
         </header>
 
         <div className={s.articleLayout}>
           <div className={s.articleMain} data-pagefind-body data-pagefind-meta={`kind:${KIND_LABEL[a.kind]}`}>
-            {a.kind !== "update" && (
+            {a.kind === "update" ? (
+              <>
+                <TipMedia a={a} className={s.articleHero} big />
+                <SafetyNote />
+                <TipBlocks a={a} />
+              </>
+            ) : (
               <Media src={a.hero} alt={a.heroAlt} icon={category?.icon} className={s.articleHero} iconSize={120} />
             )}
 
@@ -140,16 +155,18 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
 
             {a.picks.length > 0 && <PicksBox picks={a.picks} affiliateMode={settings.affiliateMode} />}
             {a.keyPoints.length > 0 && <KeyPoints points={a.keyPoints} />}
+            {a.kind === "guide" && <ExplainerBlock a={a} />}
             {(a.howWeTestedHtml || a.criteria.length > 0) && <HowWeTested html={a.howWeTestedHtml} criteria={a.criteria} />}
 
             {a.html && <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />}
 
             {a.comparison && <ComparisonTable data={a.comparison} />}
             {(a.pros.length > 0 || a.cons.length > 0) && <ProsCons pros={a.pros} cons={a.cons} />}
-            <EvidenceBox evidence={a.evidence} />
+            {a.kind !== "update" && <EvidenceBox evidence={a.evidence} />}
             {a.kind !== "update" && <RegulatoryCheck picks={a.picks} />}
             {a.kind === "review" && <WhereToBuy a={a} settings={settings} />}
             {a.faqs.length > 0 && <FaqList faqs={a.faqs} />}
+            {a.kind === "update" && <TipSource a={a} />}
             {a.sources.length > 0 && <Sources sources={a.sources} />}
             {a.corrections.length > 0 && <Corrections items={a.corrections} />}
 
@@ -181,9 +198,9 @@ export default function ArticlePage({ loaderData }: Route.ComponentProps) {
               <Toc headings={a.headings} />
               {settings.features.emailUpdates && (
                 <div className={s.sideNewsletter}>
-                  <strong>Research updates by email</strong>
-                  <span>New research and corrections. No spam.</span>
-                  <NewsletterForm newsletter={settings.newsletter} variant="stack" />
+                  <strong>{settings.newsletter.title}</strong>
+                  <span>{settings.newsletter.text}</span>
+                  <NewsletterForm newsletter={settings.newsletter} variant="stack" cfg={settings.community} article={a.url} />
                 </div>
               )}
               {related.length > 0 && (

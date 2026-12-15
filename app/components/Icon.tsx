@@ -14,7 +14,10 @@ type Name =
   | "external"
   | "mail"
   | "whatsapp"
-  | "link";
+  | "link"
+  | "heart"
+  | "news"
+  | "alert";
 
 const PATHS: Record<Name, React.ReactNode> = {
   diagnostic: (
@@ -95,6 +98,19 @@ const PATHS: Record<Name, React.ReactNode> = {
     </>
   ),
   link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10ZM9.5 11.5h1.5l1-2 1.5 4 1-2h1" />,
+  news: (
+    <>
+      <path d="M5 5h12v14H6a2 2 0 0 1-2-2V8M17 9h3v8a2 2 0 0 1-2 2" />
+      <path d="M8 9h6M8 12h6M8 15h4" />
+    </>
+  ),
+  alert: (
+    <>
+      <path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9.5v4.5M12 17.5h.01" />
+    </>
+  ),
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
 };
 

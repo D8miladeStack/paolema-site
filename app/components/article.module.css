@@ -478,36 +478,6 @@
   color: var(--muted);
 }
 
-/* ---------- evidence label (under the title) ---------- */
-.evidenceLabel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin: 14px 0 0;
-  font-size: var(--fs-xs);
-}
-.evidenceChip {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--blue-dark);
-  font-weight: 700;
-}
-.evidenceChipMuted {
-  background: var(--line-soft);
-  color: var(--muted);
-}
-.evidenceMeta {
-  color: var(--blue);
-  font-weight: 700;
-  text-decoration: none;
-}
-.evidenceMeta:hover {
-  text-decoration: underline;
-}
-
 /* ---------- what the evidence shows ---------- */
 .evidenceBox {
   margin: var(--gap-6, 32px) 0;

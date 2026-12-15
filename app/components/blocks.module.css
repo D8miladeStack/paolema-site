@@ -161,6 +161,71 @@
   line-height: 1.4;
 }
 
+/* ---------- health tips: type colours ---------- */
+
+.tipTip {
+  --tip-bg: var(--good-bg);
+  --tip-ink: var(--good-ink);
+}
+.tipNews {
+  --tip-bg: var(--chip);
+  --tip-ink: var(--blue-dark);
+}
+.tipSafety {
+  --tip-bg: var(--bad-bg);
+  --tip-ink: var(--bad-ink);
+}
+.tipChip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
+}
+.tipChipCard {
+  margin-bottom: -2px;
+}
+.tipChipDark {
+  margin-right: 8px;
+  padding: 3px 9px;
+  letter-spacing: 0;
+}
+.tipPlain {
+  display: grid;
+  place-items: center;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+}
+.tipPlainBig {
+  height: 140px;
+  border-radius: var(--radius-lg);
+}
+.tipBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+  font-weight: 900;
+  font-size: var(--fs-base);
+  border-bottom: 1px solid #f4cccc;
+}
+.tipBannerBig {
+  border: 1px solid #f4cccc;
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: var(--fs-md);
+}
+.cardSafety {
+  border-color: #f0c4c4;
+}
+
 /* ---------- category tile ---------- */
 
 .catTile {
@@ -301,6 +366,35 @@
 }
 .nl_stack {
   flex-direction: column;
+}
+.nlConsent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-basis: 100%;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.nlConsent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: var(--navy);
+}
+.nlConsent a {
+  color: inherit;
+  text-decoration: underline;
+}
+.nlDone {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--good-bg);
+  color: var(--good-ink);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
 }
 .nl_stack input[type="email"],
 .nl_stack :global(.btn) {

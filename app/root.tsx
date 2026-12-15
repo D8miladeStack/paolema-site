@@ -13,7 +13,6 @@ import {
 import type { Route } from "./+types/root";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-import { NewsletterBand } from "./components/NewsletterForm";
 import { getCategories, getSettings } from "./lib/content.server";
 import "./styles/global.css";
 
@@ -27,8 +26,6 @@ export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-  { rel: "manifest", href: "/site.webmanifest" },
   { rel: "alternate", type: "application/rss+xml", title: "PAOLEMA", href: "/feed.xml" },
 ];
 
@@ -82,6 +79,8 @@ function Analytics({ id }: { id?: string }) {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const data = useRouteLoaderData<typeof loader>("root");
+  // The Comments screen installs as its own home-screen app ("PAOLEMA Comments"); every other page uses the site's.
+  const commentsApp = useLocation().pathname.startsWith("/admin/comments");
   return (
     <html lang="en">
       <head>
@@ -91,6 +90,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
         <Meta />
         <Links />
+        <link rel="manifest" href={commentsApp ? "/admin/comments/manifest.webmanifest" : "/site.webmanifest"} />
+        <link rel="apple-touch-icon" href={commentsApp ? "/admin/comments/icon-180.png" : "/apple-touch-icon.png"} />
         <Analytics id={data?.settings.ga4Id} />
         <CloudflareAnalytics token={data?.settings.cfAnalyticsToken} />
       </head>
@@ -112,14 +113,13 @@ export default function App({ loaderData }: Route.ComponentProps) {
   const pathname = useLocation().pathname;
   if (pathname.startsWith("/admin/")) return <Outlet />;
   // Article pages already have the signup in their sidebar, so the bottom band is left out there to avoid showing it twice.
-  const isArticle = /^\/(reviews|guides|updates)\/[^/]+/.test(pathname);
   return (
     <>
-      <SiteHeader siteName={settings.siteName} showSubscribe={settings.features.emailUpdates} />
+      {/* Newsletter sign-up lives only in the article sidebar (decided Dec 2026): no header button, no bottom band. */}
+      <SiteHeader siteName={settings.siteName} />
       <main id="main">
         <Outlet />
       </main>
-      {settings.features.emailUpdates && !isArticle && <NewsletterBand newsletter={settings.newsletter} />}
       <SiteFooter settings={settings} categories={categories} />
     </>
   );

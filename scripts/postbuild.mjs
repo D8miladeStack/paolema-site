@@ -2,7 +2,7 @@
  * Runs after `react-router build`:
  *  1. copies the pre-rendered 404 page to 404.html (Netlify serves it for unknown URLs)
  *  2. writes sitemap.xml and robots.txt from the content folder
- *  3. writes feed.xml (RSS 2.0) with the latest 30 reviews, guides and updates
+ *  3. writes feed.xml (RSS 2.0) with the latest 30 reviews, explainers and health tips
  *  4. builds the Pagefind search index over the static HTML
  */
 import { execSync } from "node:child_process";
@@ -22,7 +22,9 @@ if (fs.existsSync(notFound)) {
 }
 
 // 2. sitemap.xml
-const settings = matter(`---\n${fs.readFileSync(path.join(CONTENT, "settings.yml"), "utf8")}\n---`).data;
+const rawSettings = matter(`---\n${fs.readFileSync(path.join(CONTENT, "settings.yml"), "utf8")}\n---`).data;
+// settings.yml may be grouped (identity, home, ...) or flat (older files): read both.
+const settings = { ...rawSettings, ...(rawSettings.identity || {}), ...(rawSettings.home || {}) };
 const site = String(settings.siteUrl || "").replace(/\/$/, "");
 
 function entries(folder, prefix) {
@@ -43,13 +45,13 @@ const urls = [
   { loc: "/" },
   { loc: "/reviews" },
   { loc: "/guides" },
-  { loc: "/updates" },
+  { loc: "/health-tips" },
   { loc: "/research-pipeline" },
   ...(settings.features?.library === true ? [{ loc: "/library" }] : []),
   ...(settings.features?.glossary === true ? [{ loc: "/glossary" }] : []),
   ...entries("reviews", "/reviews"),
   ...entries("guides", "/guides"),
-  ...entries("updates", "/updates"),
+  ...entries("updates", "/health-tips"),
   ...entries("categories", "/category"),
   ...entries("authors", "/authors"),
   ...entries("pages", ""),
@@ -74,7 +76,7 @@ const esc = (s) => String(s ?? "").replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">
 const feedItems = [
   ["reviews", "/reviews", "Review"],
   ["guides", "/guides", "Explainer"],
-  ["updates", "/updates", "Research update"],
+  ["updates", "/health-tips", "Health tip"],
 ]
   .flatMap(([folder, prefix, kind]) => {
     const dir = path.join(CONTENT, folder);
@@ -104,5 +106,15 @@ const rss =
 fs.writeFileSync(path.join(OUT, "feed.xml"), rss);
 console.log(`postbuild: feed.xml with ${feedItems.length} items`);
 
-// 4. search index
+// 4. public comments-database details for the admin's "comments waiting" count (both values are public by design)
+{
+  const c = (rawSettings.advanced && rawSettings.advanced.community) || rawSettings.community || {};
+  const url = String(c.supabaseUrl || "").trim().replace(/\/$/, "");
+  const key = String(c.supabaseKey || "").trim();
+  const ok = /^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url) && /^sb_publishable_/.test(key);
+  fs.mkdirSync(path.join(OUT, "admin"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "admin", "community.json"), JSON.stringify(ok ? { supabaseUrl: url, supabaseKey: key } : {}));
+}
+
+// 5. search index
 execSync(`npx pagefind --site "${OUT}"`, { stdio: "inherit" });

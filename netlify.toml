@@ -38,4 +38,25 @@
   to = "/methodology"
   status = 301
 
+# Research updates became Health tips (Dec 2026). The blood pressure article moved to Explainers.
+[[redirects]]
+  from = "/updates/accurate-blood-pressure-readings-at-home"
+  to = "/guides/accurate-blood-pressure-readings-at-home"
+  status = 301
+
+[[redirects]]
+  from = "/updates/accurate-blood-pressure-readings-at-home/"
+  to = "/guides/accurate-blood-pressure-readings-at-home"
+  status = 301
+
+[[redirects]]
+  from = "/updates"
+  to = "/health-tips"
+  status = 301
+
+[[redirects]]
+  from = "/updates/*"
+  to = "/health-tips/:splat"
+  status = 301
+
 # Unknown URLs get the pre-rendered 404.html automatically (no redirect rule needed).

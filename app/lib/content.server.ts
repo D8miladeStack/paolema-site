@@ -20,7 +20,9 @@ import type {
   Page,
   PipelineTopic,
   ResearchBasis,
+  ExplainerFormat,
   Settings,
+  TipType,
 } from "./types";
 import { KIND_PATH } from "./types";
 
@@ -90,22 +92,31 @@ function markdown(src: string): { html: string; headings: Heading[] } {
         const rel = external ? ' rel="noopener" target="_blank"' : "";
         return `<a href="${escapeHtml(href)}"${rel}>${text}</a>`;
       },
+      blockquote(this: { parser: { parse(t: Tokens.Generic[]): string } }, token: Tokens.Blockquote) {
+        const inner = this.parser.parse(token.tokens);
+        // A quote that starts with a label becomes a coloured box (the admin's toolbar inserts these):
+        // "Manufacturer claim:" keeps a maker's statement apart from independently established facts (Research Methodology);
+        // "Tip:", "Warning:" and "Key takeaways:" are writing aids for explainers.
+        const label = /^[*_\s]*(manufacturer claim|tip|warning|key takeaways)[*_\s]*:/i.exec(token.text.trim())?.[1]?.toLowerCase();
+        if (!label) return `<blockquote>${inner}</blockquote>\n`;
+        const strip = new RegExp(`^(<p>)\\s*(?:<(?:strong|em)>)?\\s*${label}\\s*:?\\s*(?:<\\/(?:strong|em)>)?\\s*:?\\s*`, "i");
+        const body = inner.replace(strip, "$1").replace(/^<p>\s*<\/p>\s*/, "");
+        const box: Record<string, [string, string]> = {
+          "manufacturer claim": ["claim", "Manufacturer claim · not independently verified"],
+          tip: ["callout callout--tip", "Tip"],
+          warning: ["callout callout--warning", "Warning"],
+          "key takeaways": ["callout callout--takeaways", "Key takeaways"],
+        };
+        const [cls, title] = box[label];
+        const labelClass = label === "manufacturer claim" ? "claim-label" : "callout-label";
+        return `<blockquote class="${cls}"><span class="${labelClass}">${title}</span>${body}</blockquote>\n`;
+      },
       image(token: Tokens.Image) {
         const src = safeHref(token.href);
         if (!src) return escapeHtml(token.text);
-        return `<img src="${escapeHtml(img(src, 1200) ?? src)}" alt="${escapeHtml(token.text)}" loading="lazy" decoding="async" />`;
-      },
-      blockquote(this: { parser: { parse(t: Tokens.Generic[]): string } }, token: Tokens.Blockquote) {
-        const inner = this.parser.parse(token.tokens);
-        // A quote that starts with "Manufacturer claim:" is shown as a labelled claim box, so readers can tell
-        // a maker's statement from independently established facts (Research Methodology).
-        const claim = /^[*_\s]*manufacturer claim[*_\s]*:/i.test(token.text.trim());
-        return claim
-          ? `<blockquote class="claim"><span class="claim-label">Manufacturer claim · not independently verified</span>${inner.replace(
-              /^(<p>)\s*(?:<(?:strong|em)>)?\s*manufacturer claim\s*:?\s*(?:<\/(?:strong|em)>)?\s*:?\s*/i,
-              "$1",
-            )}</blockquote>\n`
-          : `<blockquote>${inner}</blockquote>\n`;
+        const tag = `<img src="${escapeHtml(img(src, 1200) ?? src)}" alt="${escapeHtml(token.text)}" loading="lazy" decoding="async" />`;
+        // The image's Title (set in the admin's Image button) becomes a caption under the picture.
+        return token.title ? `<figure class="figure">${tag}<figcaption>${escapeHtml(token.title)}</figcaption></figure>` : tag;
       },
       html(token: Tokens.HTML | Tokens.Tag) {
         return escapeHtml(token.text);
@@ -171,10 +182,28 @@ function normaliseWhatsApp(v: unknown): string | undefined {
   return /^\d{8,15}$/.test(n) ? n : undefined;
 }
 
+/**
+ * settings.yml is grouped into sections for the admin (identity, home, contact.social, analytics, advanced).
+ * Older files were flat. Both shapes are accepted and flattened here, so a stale file can never break the build.
+ */
+export function flattenSettings(d: Record<string, any>): Record<string, any> {
+  const pick = (o: unknown) => (o && typeof o === "object" && !Array.isArray(o) ? (o as Record<string, any>) : {});
+  const contact = pick(d.contact);
+  return {
+    ...d,
+    ...pick(d.identity),
+    ...pick(d.home),
+    ...pick(d.analytics),
+    ...pick(d.advanced),
+    social: contact.social ?? d.social,
+    contact,
+  };
+}
+
 export function getSettings(): Settings {
   if (settingsCache && !import.meta.env.DEV) return settingsCache;
   const raw = fs.readFileSync(path.join(ROOT, "settings.yml"), "utf8");
-  const d = matter(`---\n${raw}\n---`).data as Record<string, any>;
+  const d = flattenSettings(matter(`---\n${raw}\n---`).data as Record<string, any>);
   settingsCache = {
     siteName: d.siteName ?? "PAOLEMA",
     tagline: d.tagline ?? "",
@@ -321,6 +350,32 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
   if (strings(d.evidenceKnown).length || strings(d.evidenceUncertain).length || strings(d.evidenceUntested).length)
     toc.push({ id: "what-the-evidence-shows", text: "What the evidence shows" });
   if (kind !== "update") toc.push({ id: "check-regulatory-status", text: "Check the regulatory status" });
+  const format: ExplainerFormat | undefined =
+    kind === "guide" ? (["classic", "how", "steps", "checklist", "myths"].includes(d.format) ? d.format : "classic") : undefined;
+  const txt = (v: unknown) => String(v ?? "").trim();
+  const explainer =
+    kind === "guide"
+      ? {
+          diagram: d.diagram || undefined,
+          diagramAlt: txt(d.diagramAlt),
+          parts: arr<any>(d.parts).map((x) => ({ name: txt(x?.name), text: txt(x?.text) })).filter((x) => x.name),
+          steps: arr<any>(d.steps)
+            .map((x) => ({ title: txt(x?.title), text: txt(x?.text), image: x?.image || undefined, imageAlt: txt(x?.imageAlt) }))
+            .filter((x) => x.title),
+          checklist: arr<any>(d.checklist).map((x) => ({ item: txt(x?.item), why: txt(x?.why) })).filter((x) => x.item),
+          myths: arr<any>(d.myths).map((x) => ({ myth: txt(x?.myth), fact: txt(x?.fact), source: txt(x?.source) })).filter((x) => x.myth && x.fact),
+        }
+      : undefined;
+  // The format's block goes first in "On this page", when it has content.
+  const formatToc: Record<ExplainerFormat, [string, number]> = {
+    classic: ["", 0],
+    how: ["How it works", explainer?.parts.length ?? 0],
+    steps: ["Step by step", explainer?.steps.length ?? 0],
+    checklist: ["Checklist", explainer?.checklist.length ?? 0],
+    myths: ["Myth or fact", explainer?.myths.length ?? 0],
+  };
+  if (format && formatToc[format][1] > 0) toc.unshift({ id: "format-block", text: formatToc[format][0] });
+  const tipType: TipType | undefined = kind === "update" ? (["tip", "news", "safety"].includes(d.tipType) ? d.tipType : "news") : undefined;
   if (arr(d.faqs).length) toc.push({ id: "faqs", text: "Frequently asked questions" });
 
   return {
@@ -337,9 +392,37 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
     heroAlt: d.heroAlt || "",
     date: iso(d.date),
     lastReviewed: iso(d.lastReviewed) || iso(d.date),
-    readMinutes: readMinutes(body + " " + (d.howWeTested ?? "")),
+    readMinutes: readMinutes(
+      [
+        body,
+        d.howWeTested,
+        d.whatHappened,
+        d.whatItMeans,
+        d.whoAffected,
+        d.whatToDo,
+        ...(kind === "update" ? strings(d.steps) : arr<any>(d.steps).flatMap((x) => [x?.title, x?.text])),
+        ...arr<any>(d.parts).flatMap((x) => [x?.name, x?.text]),
+        ...arr<any>(d.checklist).flatMap((x) => [x?.item, x?.why]),
+        ...arr<any>(d.myths).flatMap((x) => [x?.myth, x?.fact]),
+      ].filter(Boolean).join(" "),
+    ),
     author: d.author || undefined,
     featured: Boolean(d.featured),
+    tipType,
+    format,
+    explainer,
+    sourceName: kind === "update" ? String(d.sourceName ?? "").trim() || undefined : undefined,
+    sourceUrl: kind === "update" ? safeWebUrl(d.sourceUrl) || undefined : undefined,
+    tip:
+      kind === "update"
+        ? {
+            steps: strings(d.steps),
+            whatHappened: String(d.whatHappened ?? "").trim(),
+            whatItMeans: String(d.whatItMeans ?? "").trim(),
+            whoAffected: String(d.whoAffected ?? "").trim(),
+            whatToDo: String(d.whatToDo ?? "").trim(),
+          }
+        : undefined,
     html,
     headings: toc,
     authorProfile: getAuthor(d.author),
@@ -373,8 +456,8 @@ function toArticle(kind: ArticleKind, slug: string, d: Record<string, any>, body
 }
 
 export function summary(a: Article): ArticleSummary {
-  const { kind, slug, url, title, dek, category, categoryName, topic, badge, hero, heroAlt, date, lastReviewed, readMinutes, author, featured } = a;
-  return { kind, slug, url, title, dek, category, categoryName, topic, badge, hero, heroAlt, date, lastReviewed, readMinutes, author, featured };
+  const { kind, slug, url, title, dek, category, categoryName, topic, badge, hero, heroAlt, date, lastReviewed, readMinutes, author, featured, tipType, sourceName } = a;
+  return { kind, slug, url, title, dek, category, categoryName, topic, badge, hero, heroAlt, date, lastReviewed, readMinutes, author, featured, tipType, sourceName };
 }
 
 export function getArticles(kind: ArticleKind): Article[] {

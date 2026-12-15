@@ -463,6 +463,16 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.tipHeadLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--muted);
+}
 .articleHead h1 {
   font-size: var(--fs-3xl);
   line-height: 1.12;

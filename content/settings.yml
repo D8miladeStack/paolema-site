@@ -1,22 +1,3 @@
-siteName: PAOLEMA
-tagline: A new light for every choice.
-siteUrl: https://paolema.netlify.app
-description: Independent research, explainers and evidence-aware reviews of medical equipment.
-heroEyebrow: Research · Understand · Choose better
-heroTitle: Understand medical equipment before you choose it.
-heroIntro: "Independent research on medical equipment: what it is, how it works, what the specifications mean and what the evidence does and doesn't show."
-featuredReview: ""
-trustStrip:
-  - How we use evidence
-  - Sources cited, claims labelled
-  - No sponsors, no affiliate links
-  - Every page dated & corrected
-newsletter:
-  title: Research updates by email
-  text: New research, explainers and corrections. No spam, unsubscribe anytime.
-  formAction: ""
-  emailField: fields[email]
-affiliateMode: false
 features:
   comments: true
   library: false
@@ -26,22 +7,45 @@ features:
   feedback: false
   emailUpdates: false
   readingProgress: true
-community:
-  supabaseUrl: "https://eiwsdymefjdumngenmal.supabase.co"
-  supabaseKey: "sb_publishable_vc_YPizNmpMObTExVKe-GQ_0fzzsZzk"
-ga4Id: ""
-cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
-social:
-  - label: YouTube
-    url: ""
-  - label: Instagram
-    url: ""
-  - label: TikTok
-    url: ""
-  - label: Pinterest
-    url: ""
+identity:
+  siteName: PAOLEMA
+  tagline: A new light for every choice.
+  siteUrl: https://paolema.netlify.app
+  description: Independent research, explainers and evidence-aware reviews of medical equipment.
+home:
+  heroEyebrow: Research · Understand · Choose better
+  heroTitle: Understand medical equipment before you choose it.
+  heroIntro: "Independent research on medical equipment: what it is, how it works, what the specifications mean and what the evidence does and doesn't show."
+  featuredReview: ""
+  trustStrip:
+    - How we use evidence
+    - Sources cited, claims labelled
+    - No sponsors, no affiliate links
+    - Every page dated & corrected
 contact:
   email: "paolemahq@gmail.com"
   whatsapp: "+234 802 383 5697"
   whatsappMessage: "Hello PAOLEMA, I have a question."
   whatsappChannel: ""
+  social:
+    - label: YouTube
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: TikTok
+      url: ""
+    - label: Pinterest
+      url: ""
+newsletter:
+  title: Research updates by email
+  text: New research, health tips and corrections. No spam.
+  formAction: ""
+  emailField: fields[email]
+analytics:
+  cfAnalyticsToken: "de74faef56d249719909dfc95b17ab80"
+  ga4Id: ""
+advanced:
+  affiliateMode: false
+  community:
+    supabaseUrl: "https://eiwsdymefjdumngenmal.supabase.co"
+    supabaseKey: "sb_publishable_vc_YPizNmpMObTExVKe-GQ_0fzzsZzk"

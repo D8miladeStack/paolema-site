@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Route } from "./+types/admin-comments";
 import { LogoMark } from "~/components/LogoMark";
-import type { AdminComment, CommunityConfig, FeedbackRow, Session } from "~/lib/community";
+import type { AdminComment, CommunityConfig, FeedbackRow, Session, SubscriberRow } from "~/lib/community";
 import {
   REPORT_REASONS,
   addWord,
   adminFeedback,
+  adminSubscribers,
   adminVotes,
   adminDelete,
   adminList,
@@ -33,18 +34,31 @@ export async function loader() {
 }
 
 export function meta() {
-  return [{ title: "Comments · PAOLEMA admin" }, { name: "robots", content: "noindex, nofollow" }];
+  return [
+    { title: "Comments · PAOLEMA admin" },
+    { name: "robots", content: "noindex, nofollow" },
+    { name: "apple-mobile-web-app-capable", content: "yes" },
+    { name: "mobile-web-app-capable", content: "yes" },
+    { name: "apple-mobile-web-app-title", content: "PAOLEMA Comments" },
+    { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+  ];
 }
 
-type View = "all" | "questions" | "comments" | "replies" | "held" | "flagged" | "words" | "insights";
+type View = "all" | "questions" | "comments" | "replies" | "held" | "flagged" | "words" | "insights" | "newsletter";
 
-const VIEWS: { id: Exclude<View, "words">; label: string; tone?: "bad" | "note" }[] = [
-  { id: "all", label: "All" },
-  { id: "questions", label: "Questions" },
-  { id: "comments", label: "Comments" },
-  { id: "replies", label: "Replies" },
-  { id: "held", label: "Held for review", tone: "note" },
-  { id: "flagged", label: "Hidden or reported", tone: "bad" },
+const VIEWS: { id: Exclude<View, "words" | "insights" | "newsletter">; label: string; short: string; tone?: "bad" | "note" }[] = [
+  { id: "all", label: "All", short: "All" },
+  { id: "held", label: "Held for review", short: "Held", tone: "note" },
+  { id: "flagged", label: "Hidden or reported", short: "Reported", tone: "bad" },
+  { id: "questions", label: "Questions", short: "Questions" },
+  { id: "comments", label: "Comments", short: "Comments" },
+  { id: "replies", label: "Replies", short: "Replies" },
+];
+
+const TOOLS: { id: "words" | "insights" | "newsletter"; label: string }[] = [
+  { id: "words", label: "Blocked words" },
+  { id: "insights", label: "Votes and feedback" },
+  { id: "newsletter", label: "Newsletter" },
 ];
 
 function matches(c: AdminComment, v: View) {
@@ -258,14 +272,60 @@ function Board({ cfg, session, onSession }: { cfg: CommunityConfig; session: Ses
             <span>{n}</span>
           </button>
         ))}
-        <h2>Settings</h2>
-        <button type="button" className={`${s.sideItem} ${view === "words" ? s.sideActive : ""}`} onClick={() => setView("words")}>
-          <span>Blocked words</span>
-        </button>
-        <button type="button" className={`${s.sideItem} ${view === "insights" ? s.sideActive : ""}`} onClick={() => setView("insights")}>
-          <span>Votes and feedback</span>
-        </button>
+        <h2>Settings and lists</h2>
+        {TOOLS.map((t) => (
+          <button key={t.id} type="button" className={`${s.sideItem} ${view === t.id ? s.sideActive : ""}`} onClick={() => setView(t.id)}>
+            <span>{t.label}</span>
+          </button>
+        ))}
       </aside>
+
+      {/* Phones and small tablets: filter chips and drop-downs replace the sidebar. */}
+      <div className={s.mobileBar}>
+        <div className={s.chips} role="group" aria-label="Show">
+          {VIEWS.map((v) => {
+            const n = all.filter((c) => matches(c, v.id)).length;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={view === v.id}
+                className={`${s.chipBtn} ${v.tone === "bad" && n ? s.toneBad : ""} ${v.tone === "note" && n ? s.toneNote : ""}`}
+                onClick={() => setView(v.id)}
+              >
+                {v.short} <span>{n}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className={s.selects}>
+          <label>
+            <span className="visually-hidden">Article</span>
+            <select value={article ?? ""} onChange={(e) => setArticle(e.target.value || null)}>
+              <option value="">All articles ({all.length})</option>
+              {byArticle.map(([path, n]) => (
+                <option key={path} value={path}>
+                  {articleTitle(path)} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span className="visually-hidden">More</span>
+            <select
+              value={TOOLS.some((t) => t.id === view) ? view : ""}
+              onChange={(e) => setView((e.target.value || "all") as View)}
+            >
+              <option value="">More…</option>
+              {TOOLS.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
 
       <main className={s.main}>
         {error && <p className={s.error}>{error}</p>}
@@ -273,6 +333,8 @@ function Board({ cfg, session, onSession }: { cfg: CommunityConfig; session: Ses
           <Words cfg={cfg} withSession={withSession} />
         ) : view === "insights" ? (
           <Insights cfg={cfg} withSession={withSession} />
+        ) : view === "newsletter" ? (
+          <Newsletter cfg={cfg} withSession={withSession} />
         ) : (
           <>
             <div className={s.tools}>
@@ -532,6 +594,96 @@ function Insights({ cfg, withSession }: { cfg: CommunityConfig; withSession: <T>
           </div>
         );
       })}
+    </section>
+  );
+}
+
+/** Newsletter sign-ups kept in Supabase (PAOLEMA's own copy; MailerLite holds who is still subscribed). */
+function Newsletter({ cfg, withSession }: { cfg: CommunityConfig; withSession: <T>(fn: (s: Session) => Promise<T>) => Promise<T> }) {
+  const [rows, setRows] = useState<SubscriberRow[] | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    withSession((s2) => adminSubscribers(cfg, s2))
+      .then(setRows)
+      .catch((e: Error) => setError(/does not exist|schema cache/i.test(e.message) ? "The newsletter list isn't set up yet: run the later-release SQL in Supabase." : e.message));
+  }, [cfg, withSession]);
+
+  const list = rows ?? [];
+  // Sign-ups per week for the last 8 weeks (weeks start on Monday).
+  const weeks = useMemo(() => {
+    const start = (d: Date) => {
+      const x = new Date(d);
+      x.setHours(0, 0, 0, 0);
+      x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+      return x;
+    };
+    const now = start(new Date());
+    return Array.from({ length: 8 }, (_, i) => {
+      const from = new Date(now);
+      from.setDate(from.getDate() - 7 * (7 - i));
+      const to = new Date(from);
+      to.setDate(to.getDate() + 7);
+      return { from, n: list.filter((r) => new Date(r.created_at) >= from && new Date(r.created_at) < to).length };
+    });
+  }, [list]);
+  const max = Math.max(1, ...weeks.map((w) => w.n));
+  const byArticle = useMemo(() => {
+    const m = new Map<string, number>();
+    list.forEach((r) => m.set(r.article || "(unknown page)", (m.get(r.article || "(unknown page)") ?? 0) + 1));
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }, [list]);
+
+  function download() {
+    const cell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    const csv = ["email,signed_up,page", ...list.map((r) => [r.email, r.created_at.slice(0, 10), r.article ?? ""].map(cell).join(","))].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `paolema-newsletter-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <section className={s.words}>
+      <h2>Newsletter</h2>
+      <p className={s.muted}>
+        Your own copy of every sign-up. MailerLite sends the emails and is the record of who has confirmed or unsubscribed.
+      </p>
+      {error && <p className={s.error}>{error}</p>}
+      {rows && (
+        <>
+          <div className={s.nlTop}>
+            <p className={s.nlTotal}>
+              <strong>{list.length}</strong> {list.length === 1 ? "sign-up" : "sign-ups"}
+            </p>
+            <button type="button" className="btn btn--primary" onClick={download} disabled={!list.length}>
+              Download list (CSV)
+            </button>
+          </div>
+          <h3 className={s.insightTitle}>Sign-ups per week</h3>
+          <ul className={s.weekList}>
+            {weeks.map((w) => (
+              <li key={w.from.toISOString()}>
+                <span>{w.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+                <span className={s.weekBar} style={{ width: `${(w.n / max) * 100}%` }} />
+                <strong>{w.n}</strong>
+              </li>
+            ))}
+          </ul>
+          <h3 className={s.insightTitle}>By page</h3>
+          {byArticle.length === 0 && <p className={s.muted}>No sign-ups yet.</p>}
+          <ul className={s.insightList}>
+            {byArticle.map(([path, n]) => (
+              <li key={path}>
+                <span>{path.startsWith("/") ? articleTitle(path) : path}</span>
+                <strong>{n}</strong>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {!rows && !error && <p className={s.muted}>Loading…</p>}
     </section>
   );
 }

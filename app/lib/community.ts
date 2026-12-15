@@ -132,6 +132,28 @@ export function reportComment(cfg: CommunityConfig, commentId: string, reason: R
   });
 }
 
+/* ---------------------------------------------------------------- newsletter */
+
+/** Keeps PAOLEMA's own copy of a newsletter sign-up (MailerLite sends the emails and the confirmation). */
+export function newsletterSignup(cfg: CommunityConfig, email: string, article: string, consent: boolean) {
+  return call<null>(cfg, "/rest/v1/rpc/newsletter_signup", {
+    method: "POST",
+    body: JSON.stringify({ p_email: email, p_article: article, p_consent: consent, p_client: clientId() }),
+  });
+}
+
+export interface SubscriberRow {
+  email: string;
+  article: string | null;
+  created_at: string;
+}
+
+export function adminSubscribers(cfg: CommunityConfig, s: Session) {
+  return call<SubscriberRow[]>(cfg, "/rest/v1/newsletter_subscribers?select=email,article,created_at&order=created_at.desc&limit=100000", {
+    token: s.access_token,
+  });
+}
+
 /* ---------------------------------------------------------------- votes and feedback */
 
 export async function topicVotes(cfg: CommunityConfig): Promise<Record<string, number>> {
@@ -181,10 +203,27 @@ export interface Session {
 
 const SESSION_KEY = "paolema-admin-session";
 
+/**
+ * True when the Comments screen runs as the installed home-screen app. There the moderator stays signed in until they
+ * press Sign out (kept in localStorage); in a normal browser tab, signing in lasts until the tab is closed.
+ */
+function installedApp(): boolean {
+  try {
+    return window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
+  } catch {
+    return false;
+  }
+}
+
 function saveSession(s: Session | null) {
   try {
-    if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
-    else sessionStorage.removeItem(SESSION_KEY);
+    if (s) {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      if (installedApp()) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    } else {
+      sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_KEY);
+    }
   } catch {
     /* private mode: stay signed in for this page only */
   }
@@ -192,7 +231,7 @@ function saveSession(s: Session | null) {
 
 export function loadSession(): Session | null {
   try {
-    const raw = sessionStorage.getItem(SESSION_KEY);
+    const raw = sessionStorage.getItem(SESSION_KEY) ?? (installedApp() ? localStorage.getItem(SESSION_KEY) : null);
     return raw ? (JSON.parse(raw) as Session) : null;
   } catch {
     return null;

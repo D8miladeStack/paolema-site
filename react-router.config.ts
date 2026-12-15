@@ -24,7 +24,7 @@ export default {
         "/404",
         ...slugsIn("reviews").map((s) => `/reviews/${s}`),
         ...slugsIn("guides").map((s) => `/guides/${s}`),
-        ...slugsIn("updates").map((s) => `/updates/${s}`),
+        ...slugsIn("updates").map((s) => `/health-tips/${s}`),
         ...slugsIn("categories").map((s) => `/category/${s}`),
         ...slugsIn("authors").map((s) => `/authors/${s}`),
       ];

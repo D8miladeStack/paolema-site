@@ -15,7 +15,7 @@ export async function loader() {
 }
 
 const KINDS: ArticleKind[] = ["review", "guide", "update"];
-const PLURAL: Record<ArticleKind, string> = { review: "Reviews", guide: "Explainers", update: "Research updates" };
+const PLURAL: Record<ArticleKind, string> = { review: "Reviews", guide: "Explainers", update: "Health tips" };
 
 /** Research Library: everything PAOLEMA has published, filterable by type, category and words in the title. */
 // Typed with useLoaderData, not +types: this route is only generated while its feature is switched on.
@@ -39,7 +39,7 @@ export default function Library() {
 
   const usedCats = categories.filter((c) => articles.some((a) => a.category === c.slug));
   const title = "Research Library";
-  const description = "Everything PAOLEMA has published: explainers, reviews and research updates, by equipment, technology and topic.";
+  const description = "Everything PAOLEMA has published: explainers, reviews and health tips, by equipment, technology and topic.";
 
   return (
     <>

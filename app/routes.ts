@@ -26,11 +26,11 @@ export default [
 
   route("reviews", "routes/listing.tsx", { id: "reviews-index" }),
   route("guides", "routes/listing.tsx", { id: "guides-index" }),
-  route("updates", "routes/listing.tsx", { id: "updates-index" }),
+  route("health-tips", "routes/listing.tsx", { id: "updates-index" }),
 
   ...(hasPublished("reviews") ? [route("reviews/:slug", "routes/article.tsx", { id: "review" })] : []),
   ...(hasPublished("guides") ? [route("guides/:slug", "routes/article.tsx", { id: "guide" })] : []),
-  ...(hasPublished("updates") ? [route("updates/:slug", "routes/article.tsx", { id: "update" })] : []),
+  ...(hasPublished("updates") ? [route("health-tips/:slug", "routes/article.tsx", { id: "update" })] : []),
 
   route("category/:slug", "routes/category.tsx"),
   route("authors/:slug", "routes/author.tsx"),

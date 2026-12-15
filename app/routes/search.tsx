@@ -73,7 +73,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <Seo siteUrl={settings.siteUrl} siteName={settings.siteName} title={q ? `Search: ${q}` : "Search"} description="Search PAOLEMA research, explainers, reviews and research updates." path="/search" noindex />
+      <Seo siteUrl={settings.siteUrl} siteName={settings.siteName} title={q ? `Search: ${q}` : "Search"} description="Search PAOLEMA research, explainers, reviews and health tips." path="/search" noindex />
       <section className={s.pageHero}>
         <div className={`container ${s.pageHeroInner}`}>
           <div className={s.pageHeroCopy}>
@@ -82,7 +82,7 @@ export default function SearchPage() {
             <Form method="get" action="/search" role="search" className={s.bigSearch}>
               <Icon name="search" size={22} />
               <label htmlFor="search-q" className="visually-hidden">
-                Search reviews, guides and updates
+                Search reviews, explainers and health tips
               </label>
               <input id="search-q" name="q" type="search" defaultValue={q} key={q} placeholder="Try “blood pressure monitor” or “glucometer”" autoFocus />
               <button type="submit" className="btn btn--primary">
@@ -94,7 +94,7 @@ export default function SearchPage() {
       </section>
 
       <div className={`container ${s.searchBody}`} aria-live="polite">
-        {hydrated && !q && <p className={s.empty}>Type a device, brand or question to search every review, guide and update.</p>}
+        {hydrated && !q && <p className={s.empty}>Type a device, brand or question to search every review, explainer and health tip.</p>}
         {q && unavailable && <p className={s.empty}>Search is available on the live site once it has been built and deployed.</p>}
         {q && !unavailable && hits === null && <p className={s.empty}>Searching…</p>}
         {q && hits && hits.length === 0 && (
