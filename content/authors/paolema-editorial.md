@@ -1,6 +1,6 @@
 ---
 name: PAOLEMA Editorial
-role: Seinor product writer
+role: Senior product writer
 photo: ""
 credentials: Content Researcher
 clinician: false
